@@ -4,6 +4,7 @@ import type { BandChoice } from '../game/types.ts';
 import { bagPool, sanitizeBag, serializeBag, type BagName, type BagPools, type BagState } from '../game/bag.ts';
 import { parseDifficulty } from '../game/difficulty.ts';
 import { parseCamView, type CamView } from '../app/camView.ts';
+import { sanitizeSceneBag, serializeSceneBag, type SceneBag } from '../app/sceneBag.ts';
 
 export function get(key: string): string | null {
   try {
@@ -168,4 +169,13 @@ export function loadCamView(): CamView {
 
 export function saveCamView(v: CamView): void {
   if (parseCamView(v) !== null) set(STORAGE_KEYS.cameraView, v);
+}
+
+/** v11c: 놀이 배경 장면 더미(없거나 이상하면 null → 새로 섞음, spec 20.3). 막혀 있어도 예외 없음 */
+export function loadSceneBag(): SceneBag | null {
+  return sanitizeSceneBag(get(STORAGE_KEYS.sceneBag));
+}
+
+export function saveSceneBag(bag: SceneBag): void {
+  set(STORAGE_KEYS.sceneBag, serializeSceneBag(bag));
 }

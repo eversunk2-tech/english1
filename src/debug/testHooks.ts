@@ -56,6 +56,8 @@ export interface TestState {
   plans: { word: string; band: string; level: 'base' | 'up'; fallMs: number; cards: number }[];
   /** v8: 이번 판이 쓰는 더미, 더미마다 남은 수·풀 크기, 저장 여부(seed 모드면 false) (spec 5.6.1·12.2) */
   bag: { names: BagName[]; remaining: Record<BagName, number>; sizes: Record<BagName, number>; persist: boolean };
+  /** v11c: 이번 판 배경 장면 id(없으면 null), 켜진 자리 수(spec 20.8) */
+  bg: { scene: string | null; lit: number };
 }
 
 export interface LayoutProbe {

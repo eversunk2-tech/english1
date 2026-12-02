@@ -1,0 +1,494 @@
+{
+ "① 스티커(20절, 정답 순간 새로 생김)": [
+  {
+   "name": "star",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "balloon",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "kite",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "bird",
+   "word": true,
+   "info": [
+    "qu",
+    "animal",
+    "새"
+   ]
+  },
+  {
+   "name": "rainbow",
+   "word": true,
+   "info": [
+    "ve",
+    "nature",
+    "무지개"
+   ]
+  },
+  {
+   "name": "tree",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "나무"
+   ]
+  },
+  {
+   "name": "house",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "flag",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "flower",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "꽃"
+   ]
+  },
+  {
+   "name": "fireworks",
+   "word": false,
+   "info": null
+  }
+ ],
+ "배경 정지 그림(10장면 전체)": [
+  {
+   "name": "moon",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "달"
+   ]
+  },
+  {
+   "name": "star",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "hill",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "house",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "roof",
+   "word": true,
+   "info": [
+    "ve",
+    "home",
+    "지붕"
+   ]
+  },
+  {
+   "name": "window",
+   "word": true,
+   "info": [
+    "qu",
+    "home",
+    "창문"
+   ]
+  },
+  {
+   "name": "tree",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "나무"
+   ]
+  },
+  {
+   "name": "village",
+   "word": true,
+   "info": [
+    "qu",
+    "place",
+    "마을"
+   ]
+  },
+  {
+   "name": "sea",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "바다"
+   ]
+  },
+  {
+   "name": "ocean",
+   "word": true,
+   "info": [
+    "ve",
+    "nature",
+    "대양, 바다"
+   ]
+  },
+  {
+   "name": "seaweed",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "coral",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "jellyfish",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "sand",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "rock",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "planet",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "행성"
+   ]
+  },
+  {
+   "name": "crater",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "space",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "forest",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "숲"
+   ]
+  },
+  {
+   "name": "lantern",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "mountain",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "산"
+   ]
+  },
+  {
+   "name": "snow",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "눈"
+   ]
+  },
+  {
+   "name": "cabin",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "aurora",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "desert",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "사막"
+   ]
+  },
+  {
+   "name": "dune",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "cactus",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "tent",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "campfire",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "ferris wheel",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "circus tent",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "island",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "섬"
+   ]
+  },
+  {
+   "name": "crystal",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "waterfall",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "garden",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "fence",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "hedge",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "flower",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "꽃"
+   ]
+  },
+  {
+   "name": "bud",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "building",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "city",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "road",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "night",
+   "word": true,
+   "info": [
+    "qu",
+    "time",
+    "밤"
+   ]
+  },
+  {
+   "name": "sky",
+   "word": false,
+   "info": null
+  }
+ ],
+ "움직이는 것(장면마다 하나)": [
+  {
+   "name": "hot-air balloon",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "bubble",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "comet",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "firefly",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "aurora",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "kite",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "ferris wheel",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "butterfly",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "blimp",
+   "word": false,
+   "info": null
+  }
+ ],
+ "② 인형 캐릭터": [
+  {
+   "name": "bear",
+   "word": true,
+   "info": [
+    "qu",
+    "animal",
+    "곰"
+   ]
+  },
+  {
+   "name": "rabbit",
+   "word": true,
+   "info": [
+    "qu",
+    "animal",
+    "토끼"
+   ]
+  },
+  {
+   "name": "penguin",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "robot",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "fox",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "panda",
+   "word": false,
+   "info": null
+  }
+ ],
+ "④ 켜지는 것(새 물건 아님 — 이미 있는 것이 빛남)": [
+  {
+   "name": "window",
+   "word": true,
+   "info": [
+    "qu",
+    "home",
+    "창문"
+   ]
+  },
+  {
+   "name": "coral",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "jellyfish",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "star",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "lantern",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "cabin",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "crystal",
+   "word": false,
+   "info": null
+  },
+  {
+   "name": "flower",
+   "word": true,
+   "info": [
+    "qu",
+    "nature",
+    "꽃"
+   ]
+  },
+  {
+   "name": "tent",
+   "word": false,
+   "info": null
+  }
+ ]
+}

@@ -242,6 +242,8 @@ export class Screens {
     challenge: string | null;
     wrongCount: number;
     wrongDeducted: number;
+    /** v11c: 그 판 장면 축소판(SVG 문자열 — 앱이 만든 그림, 글자 없음)과 켜진 수. 배경을 그리지 않은 판이면 null(spec 20.5) */
+    bg?: { svg: string; lit: number; total: number } | null;
     debug: boolean;
     onAgain: () => void;
     onHome: () => void;
@@ -279,6 +281,15 @@ export class Screens {
           h('div', { class: 'big-score', id: 'result-score' }, h('span', { lang: 'en' }, S.score), h('b', {}, String(o.score))),
           h('div', { class: 'result-line', id: 'result-correct' }, `${S.resultCorrectLabel} `, h('b', {}, S.resultCorrect(o.correct, o.total))),
           h('div', { class: 'result-line', id: 'result-best' }, `${S.resultBest} `, h('b', {}, String(o.best))),
+          o.bg
+            ? h('div', { class: 'bg-done', id: 'bg-done' },
+                svg(o.bg.svg, 'bg-thumb'),
+                h('div', { class: 'bg-done-text' },
+                  h('span', { class: 'bg-done-title' }, keepWords(S.bgDoneTitle)),
+                  h('b', { class: 'bg-done-count', id: 'bg-done-count' }, S.bgDoneCount(o.bg.lit, o.bg.total)),
+                ),
+              )
+            : h('span', {}),
           o.newRecord ? h('div', { class: 'new-record', id: 'new-record', lang: 'en' }, S.newRecord) : h('span', {}),
           o.challenge ? h('p', { class: 'challenge', id: 'challenge' }, keepWords(o.challenge)) : h('span', {}),
           o.showGrabCard ? h('button', { type: 'button', class: 'grab-card small', id: 'again-card', lang: 'en', onclick: () => o.onAgain() }, S.playAgainCard) : h('span', {}),

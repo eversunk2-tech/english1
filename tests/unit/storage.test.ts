@@ -7,13 +7,16 @@ import {
   loadBest,
   loadCamView,
   loadDifficulty,
+  loadSceneBag,
   migrateBest,
   migrateRecentToBags,
   migrateVeryHardBag,
   saveBest,
   saveCamView,
   saveDifficulty,
+  saveSceneBag,
 } from '../../src/platform/storage.ts';
+import { SCENE_IDS } from '../../src/app/sceneBag.ts';
 import { BagStore } from '../../src/platform/bagStore.ts';
 import { drawAnswers, type BagName } from '../../src/game/bag.ts';
 import { mulberry32 } from '../../src/game/rng.ts';
@@ -180,6 +183,33 @@ describe('storage v11 카메라 화면 (spec 19.3-5)', () => {
     };
     expect(() => saveCamView('hidden')).not.toThrow();
     expect(loadCamView()).toBe('small');
+  });
+});
+
+describe('storage v11c 장면 더미 (spec 20.3)', () => {
+  it('없으면 null, 저장·다시 읽기(catchword.sceneBag = {"v":1,"order":[…10],"i":n})', () => {
+    expect(loadSceneBag()).toBe(null);
+    const bag = { v: 1 as const, order: [...SCENE_IDS].reverse(), i: 4 };
+    saveSceneBag(bag);
+    expect(JSON.parse(store.getItem('catchword.sceneBag')!)).toEqual(bag);
+    expect(loadSceneBag()).toEqual(bag);
+  });
+
+  it('이상한 저장값이면 null(새로 섞음)', () => {
+    for (const bad of ['x', '{}', '{"v":1,"order":[],"i":0}', JSON.stringify({ v: 1, order: [...SCENE_IDS], i: 11 })]) {
+      store.setItem('catchword.sceneBag', bad);
+      expect(loadSceneBag(), bad).toBe(null);
+    }
+  });
+
+  it('저장이 막혀 있어도 예외 없음(읽기는 null)', () => {
+    g.window = {
+      get localStorage(): never {
+        throw new Error('blocked');
+      },
+    };
+    expect(() => saveSceneBag({ v: 1, order: [...SCENE_IDS], i: 1 })).not.toThrow();
+    expect(loadSceneBag()).toBe(null);
   });
 });
 

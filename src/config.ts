@@ -229,6 +229,8 @@ export const STORAGE_KEYS = deepFreeze({
   difficulty: 'catchword.difficulty',
   /** v11: 카메라 화면 small|large|hidden (spec 19.3-5) */
   cameraView: 'catchword.cameraView',
+  /** v11c: 놀이 배경 장면 더미 {"v":1,"order":[장면 id 10개],"i":다음 자리} (spec 20.3) */
+  sceneBag: 'catchword.sceneBag',
 } as const);
 
 /**
@@ -244,4 +246,223 @@ export const CAMVIEW = deepFreeze({
   HANDCHECK_SCALE: 1.4,
   GLOVE_MIN_UNIT_RATIO: 0.075,
   GLOVE_RING_R: 22,
+} as const);
+
+
+// ───── v11c 놀이 배경 10장면 + 장면이 살아나기 (spec 20) ─────
+
+/** 켜지는 자리 모양(spec 20.2·20.5) */
+export type SpotKind = 'window' | 'glow' | 'jelly' | 'star' | 'lantern' | 'cabin' | 'crystal' | 'bloom';
+/** 움직이는 것의 방향(H3 — 아래로는 없음) */
+export type MoverDir = 'left' | 'right' | 'up' | 'spin';
+
+/**
+ * 켜지는 자리 하나(정해진 순서로 켬). 자리 = 시안 mock-v11c.js sceneParts의 비율.
+ * x = x·W + dx·s (+ 관람차면 바퀴 둘레 a바퀴 자리), y = bandH + y·ph + hy·H + dy·s, 크기 r·s(빛무리 반지름 = 크기 × HALO).
+ * color = 켜진 색(빛무리도 같은 색), base = 꺼진 색(없으면 모양별 기본).
+ */
+export interface SpotDef {
+  kind: SpotKind;
+  x: number;
+  y: number;
+  r: number;
+  color: string;
+  base?: string;
+  dx?: number;
+  dy?: number;
+  hy?: number;
+  /** 관람차 칸: 바퀴 중심(x, y)에서 a바퀴(0~1) 돈 자리 */
+  a?: number;
+  /** 빌딩 창: 세로로 긴 창 */
+  tall?: boolean;
+}
+
+export interface SceneDef {
+  id: string;
+  mover: { name: string; dir: MoverDir; loopS: number };
+  spots: SpotDef[];
+}
+
+const WIN = '#ffd27a';
+const WIN_OFF = '#1e1a30';
+/** 마을 집 창문: 집 fx의 땅 높이(언덕 물결 sin)를 따라간다 — 시안 house() 자리 */
+const villageWin = (fx: number, side: -1 | 1): SpotDef => ({
+  kind: 'window',
+  x: fx,
+  y: 0.66,
+  hy: 0.03 * Math.sin(6 * Math.PI * fx + 2.1),
+  dx: side * 17.4,
+  dy: -21,
+  r: 10.15,
+  color: WIN,
+  base: WIN_OFF,
+});
+const CABIN_COLORS = ['#ff7a5a', '#ffd25a', '#7ad0ff', '#9aff8a', '#ff8ad8'] as const;
+const BLOOM_COLORS = ['#ff8ab5', '#ffd25a', '#b49bff', '#ff9a6a', '#8ae0ff'] as const;
+/** 도시 밤 빌딩: [왼쪽 x, 너비, 높이(놀이 영역 비)] — 바닥 y = 0.86 */
+export const CITY_BUILDINGS = Object.freeze(
+  (
+    [
+  [0, 0.1, 0.48],
+  [0.1, 0.09, 0.36],
+  [0.19, 0.11, 0.58],
+  [0.3, 0.08, 0.42],
+  [0.38, 0.1, 0.62],
+  [0.48, 0.09, 0.38],
+  [0.57, 0.11, 0.54],
+  [0.68, 0.08, 0.45],
+  [0.76, 0.1, 0.6],
+  [0.86, 0.07, 0.4],
+  [0.93, 0.07, 0.52],
+    ] as const
+  ).map((b) => Object.freeze([b[0], b[1], b[2]] as const)),
+);
+/** 빌딩 i(1~10)의 창 하나 — 높이 비 fy */
+const cityWin = (i: number, fy: number): SpotDef => {
+  const b = CITY_BUILDINGS[i]!;
+  return { kind: 'window', x: b[0] + b[1] / 2, y: fy, r: 9, tall: true, color: WIN, base: '#1a1a30' };
+};
+
+/**
+ * 10장면(spec 20.2 표, id 순서 = 기본 목록). 자리 비율·색은 시안 sceneParts 값.
+ * 바뀐 것(Build, 20.2 "겹치면 자리 비율만 옮긴다"·H5 3%): 작은 창(손 확인 1.4배)과 겹치던 자리를 옮기고,
+ * 빛무리 포함 넓이가 놀이 영역 3%를 넘던 모양(산호·해파리·관람차 칸·크리스털·꽃·숲 등불)은 크기를 줄였다.
+ */
+export const PLAY_BG = deepFreeze({
+  SCENES: [
+    {
+      id: 'village',
+      mover: { name: 'hot-air balloon', dir: 'right', loopS: 150 },
+      // 집 5채 × 창 2: 집마다 왼쪽 창을 먼저, 그다음 오른쪽 창(시안 순서 0,2,4,6,8,1,3,5,7,9)
+      spots: [
+        villageWin(0.16, -1), villageWin(0.33, -1), villageWin(0.5, -1), villageWin(0.67, -1), villageWin(0.84, -1),
+        villageWin(0.16, 1), villageWin(0.33, 1), villageWin(0.5, 1), villageWin(0.67, 1), villageWin(0.84, 1),
+      ],
+    },
+    {
+      id: 'undersea',
+      mover: { name: 'bubble', dir: 'up', loopS: 120 },
+      // 산호 5 + 해파리 5 번갈아
+      spots: [
+        { kind: 'glow', x: 0.34, y: 0.83, r: 12, color: '#ff7aa8', base: '#4a2a3a' },
+        { kind: 'jelly', x: 0.18, y: 0.3, r: 13, color: '#9be7ff', base: '#2a3a55' },
+        { kind: 'glow', x: 0.48, y: 0.79, r: 12, color: '#ff7aa8', base: '#4a2a3a' },
+        { kind: 'jelly', x: 0.42, y: 0.18, r: 13, color: '#9be7ff', base: '#2a3a55' },
+        { kind: 'glow', x: 0.61, y: 0.84, r: 12, color: '#ff7aa8', base: '#4a2a3a' },
+        { kind: 'jelly', x: 0.6, y: 0.4, r: 13, color: '#9be7ff', base: '#2a3a55' },
+        { kind: 'glow', x: 0.74, y: 0.81, r: 12, color: '#ff7aa8', base: '#4a2a3a' },
+        { kind: 'jelly', x: 0.78, y: 0.24, r: 13, color: '#9be7ff', base: '#2a3a55' },
+        { kind: 'glow', x: 0.88, y: 0.8, r: 12, color: '#ff7aa8', base: '#4a2a3a' },
+        { kind: 'jelly', x: 0.9, y: 0.5, r: 13, color: '#9be7ff', base: '#2a3a55' },
+      ],
+    },
+    {
+      id: 'space',
+      mover: { name: 'comet', dir: 'right', loopS: 150 },
+      // 별자리(국자 + 꼬리) 10점 — 켜질 때 앞 별과 선으로 이음
+      spots: (
+        [
+          [0.12, 0.2], [0.2, 0.14], [0.29, 0.18], [0.36, 0.28], [0.3, 0.4],
+          [0.42, 0.46], [0.52, 0.4], [0.6, 0.5], [0.52, 0.6], [0.66, 0.66],
+        ] as const
+      ).map(([x, y]): SpotDef => ({ kind: 'star', x, y, r: 9, color: '#e8f4ff' })),
+    },
+    {
+      id: 'forest',
+      mover: { name: 'firefly', dir: 'right', loopS: 150 },
+      spots: (
+        [
+          [0.06, 0.55], [0.2, 0.6], [0.36, 0.5], [0.52, 0.66], [0.68, 0.52],
+          [0.84, 0.62], [0.33, 0.72], [0.44, 0.76], [0.76, 0.76], [0.94, 0.7],
+        ] as const
+      ).map(([x, y]): SpotDef => ({ kind: 'lantern', x, y, r: 12, color: '#ffc04a' })),
+    },
+    {
+      id: 'snowpeak',
+      mover: { name: 'aurora', dir: 'right', loopS: 150 },
+      // 산길 등불 8 + 산장 창문 2(7·8번째)
+      spots: [
+        { kind: 'lantern', x: 0.1, y: 0.6, r: 9, color: '#ffc04a' },
+        { kind: 'lantern', x: 0.2, y: 0.52, r: 9, color: '#ffc04a' },
+        { kind: 'lantern', x: 0.31, y: 0.63, r: 9, color: '#ffc04a' },
+        { kind: 'lantern', x: 0.38, y: 0.78, r: 9, color: '#ffc04a' },
+        { kind: 'lantern', x: 0.47, y: 0.72, r: 9, color: '#ffc04a' },
+        { kind: 'lantern', x: 0.55, y: 0.66, r: 9, color: '#ffc04a' },
+        { kind: 'window', x: 0.62, y: 0.8, dx: -15.6, dy: -24, r: 7.8, color: WIN, base: WIN_OFF },
+        { kind: 'window', x: 0.62, y: 0.8, dx: 15.6, dy: -24, r: 7.8, color: WIN, base: WIN_OFF },
+        { kind: 'lantern', x: 0.76, y: 0.84, r: 9, color: '#ffc04a' },
+        { kind: 'lantern', x: 0.88, y: 0.9, r: 9, color: '#ffc04a' },
+      ],
+    },
+    {
+      id: 'desert',
+      mover: { name: 'kite', dir: 'right', loopS: 150 },
+      // 텐트 등불 3 + 모닥불 4 + 언덕 등불 3(시안 순서 0,3,7,1,4,8,2,5,9,6)
+      spots: [
+        { kind: 'window', x: 0.3, y: 0.84, dy: -12, r: 6, color: WIN, base: WIN_OFF },
+        { kind: 'lantern', x: 0.38, y: 0.93, r: 9, color: '#ff9a3a' },
+        { kind: 'lantern', x: 0.22, y: 0.56, r: 8, color: '#ffc04a' },
+        { kind: 'window', x: 0.5, y: 0.8, dy: -12, r: 6, color: WIN, base: WIN_OFF },
+        { kind: 'lantern', x: 0.55, y: 0.92, r: 9, color: '#ff9a3a' },
+        { kind: 'lantern', x: 0.56, y: 0.62, r: 8, color: '#ffc04a' },
+        { kind: 'window', x: 0.7, y: 0.85, dy: -12, r: 6, color: WIN, base: WIN_OFF },
+        { kind: 'lantern', x: 0.74, y: 0.92, r: 9, color: '#ff9a3a' },
+        { kind: 'lantern', x: 0.78, y: 0.68, r: 8, color: '#ffc04a' },
+        { kind: 'lantern', x: 0.92, y: 0.9, r: 9, color: '#ff9a3a' },
+      ],
+    },
+    {
+      id: 'fairground',
+      mover: { name: 'ferris wheel', dir: 'spin', loopS: 180 },
+      // 관람차 칸 10개(5가지 색) — 바퀴 중심 (0.62, 0.42)
+      spots: Array.from({ length: 10 }, (_, i): SpotDef => ({
+        kind: 'cabin',
+        x: 0.62,
+        y: 0.42,
+        a: i / 10,
+        r: 12,
+        color: CABIN_COLORS[i % 5]!,
+      })),
+    },
+    {
+      id: 'skyisland',
+      mover: { name: 'hot-air balloon', dir: 'right', loopS: 150 },
+      // 섬 위 크리스털 10개(시안 순서 0,2,5,7,1,3,6,8,4,9)
+      spots: (
+        [
+          [0.14, 0.4], [0.48, 0.58], [0.8, 0.34], [0.31, 0.82], [0.24, 0.39],
+          [0.56, 0.56], [0.89, 0.33], [0.4, 0.81], [0.64, 0.59], [0.6, 0.66],
+        ] as const
+      ).map(([x, y]): SpotDef => ({ kind: 'crystal', x, y, dy: -10, r: 12, color: '#b49bff', base: '#3a3460' })),
+    },
+    {
+      id: 'garden',
+      mover: { name: 'butterfly', dir: 'right', loopS: 150 },
+      // 꽃봉오리 10개가 핌(5가지 색) — 왼쪽 아래(작은 창 자리)는 비우고 위 잔디에 셋
+      spots: (
+        [
+          [0.1, 0.56], [0.22, 0.58], [0.34, 0.84], [0.43, 0.88], [0.52, 0.82],
+          [0.58, 0.58], [0.61, 0.87], [0.7, 0.82], [0.79, 0.87], [0.88, 0.82],
+        ] as const
+      ).map(([x, y], i): SpotDef => ({ kind: 'bloom', x, y, r: 12, color: BLOOM_COLORS[i % 5]! })),
+    },
+    {
+      id: 'citynight',
+      mover: { name: 'blimp', dir: 'right', loopS: 150 },
+      // 빌딩 10채(1~10번)에 창문 불 하나씩
+      spots: [
+        cityWin(1, 0.58), cityWin(2, 0.4), cityWin(3, 0.6), cityWin(4, 0.42), cityWin(5, 0.66),
+        cityWin(6, 0.5), cityWin(7, 0.62), cityWin(8, 0.44), cityWin(9, 0.66), cityWin(10, 0.5),
+      ],
+    },
+  ] as SceneDef[],
+  /** 정답 판정 뒤 켜기 시작(ms, H6) */
+  SPOT_DELAY_MS: 250,
+  /** 켜짐 투명도 전환(ms, H6) */
+  SPOT_FADE_MS: 300,
+  /** 빛무리 반지름 = 크기 × HALO, 가운데 투명도 HALO_ALPHA → 바깥 0 */
+  HALO: 2,
+  HALO_ALPHA: 0.32,
+  /** 결과 화면 축소판 배율(가로·세로 화면) */
+  THUMB_SCALE: { land: 0.15, port: 0.17 },
 } as const);

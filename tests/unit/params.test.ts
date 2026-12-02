@@ -42,4 +42,13 @@ describe('params (spec 11·12.2)', () => {
     expect(parseParams('?camview=').camView).toBe(null);
     expect(parseParams('').camView).toBe(null);
   });
+
+  it('v11c ?scene=<장면 id>는 ?test=1이 함께 있을 때만, 이상한 값은 null(spec 20.3)', () => {
+    expect(parseParams('?test=1&scene=space').scene).toBe('space');
+    expect(parseParams('?scene=space&test=1').scene).toBe('space');
+    expect(parseParams('?scene=space').scene).toBe(null);
+    expect(parseParams('?test=1&scene=xx').scene).toBe(null);
+    expect(parseParams('?test=1&scene=Space').scene).toBe(null);
+    expect(parseParams('?test=1').scene).toBe(null);
+  });
 });

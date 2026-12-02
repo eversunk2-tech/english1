@@ -148,4 +148,12 @@ describe('strings (spec 6·8.2·9)', () => {
     expect(S.camViewHidden).toBe('숨기기');
     expect(spec.includes('라벨 `카메라 화면`, 칸 `작게` / `크게` / `숨기기`')).toBe(true);
   });
+
+  it('v11c 결과 축소판 새 문구 2개가 spec 20.5와 같다', () => {
+    expect(S.bgDoneTitle).toBe('오늘 완성한 그림');
+    expect(S.bgDoneCount(7, 10)).toBe('7 / 10');
+    expect(S.bgDoneCount(0, 10)).toBe('0 / 10');
+    expect(spec.includes('**"오늘 완성한 그림"** / **"{n} / 10"**')).toBe(true);
+    expect(spec.includes("`bgDoneTitle: '오늘 완성한 그림'`")).toBe(true);
+  });
 });

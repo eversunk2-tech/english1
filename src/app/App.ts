@@ -1,5 +1,5 @@
 // 화면 상태 기계(start → loading → handcheck → countdown → playing ⇄ paused → result, error)와 rAF 루프 하나(spec 11).
-import { CAMVIEW, GAME } from '../config.ts';
+import { CAMVIEW, GAME, PLAY_BG } from '../config.ts';
 import questionsData from '../data/questions.json';
 import veryhardData from '../data/veryhard.json';
 import clueExtra from '../data/vocab/clue-extra.json';
@@ -7,9 +7,9 @@ import { Camera } from '../camera/camera.ts';
 import { classifyCameraError, type AppError, type ErrorKind } from '../camera/errors.ts';
 import { buildGamePlans } from '../game/questions.ts';
 import { BAG_NAMES, drawGame, drawSpecFor, remainingCount, returnUnshown, specBagNames, type BagName, type BagPools, type BagState } from '../game/bag.ts';
-import { mulberry32, randomSeed } from '../game/rng.ts';
+import { mulberry32, randomSeed, type Rng } from '../game/rng.ts';
 import { Session, type SessionEvent } from '../game/session.ts';
-import { cardMetrics } from '../game/layout.ts';
+import { bandHeight, cardMetrics } from '../game/layout.ts';
 import { grabTarget, hitMargin, cardAt, type HitCard } from '../game/hitTest.ts';
 import type { BandChoice, QuestionsFile, Rect, Viewport } from '../game/types.ts';
 import { MediapipeSource, type MediapipeStats } from '../hand/mediapipeSource.ts';
@@ -21,6 +21,7 @@ import type { HandFrame, HandSource, Point2 } from '../hand/tracker.ts';
 import { CanvasLayer, cachedCardFontSize, drawCards, drawCursors, drawGloves, drawMiniDots, makeMeasure, type DrawCard, type DrawCursor, type DrawGlove } from '../render/canvasRenderer.ts';
 import { gloveShape } from '../render/glove.ts';
 import { Effects } from '../render/effects.ts';
+import { moverSvg, sceneSvg } from '../render/playBg.ts';
 import { Hud } from '../ui/hud.ts';
 import { Screens } from '../ui/screens.ts';
 import { h, ICONS, svg } from '../ui/dom.ts';
@@ -33,6 +34,7 @@ import {
   loadBest,
   loadCamView,
   loadDifficulty,
+  loadSceneBag,
   loadSound,
   migrateBest,
   migrateRecentToBags,
@@ -40,6 +42,7 @@ import {
   saveBest,
   saveCamView,
   saveDifficulty,
+  saveSceneBag,
   saveSound,
 } from '../platform/storage.ts';
 import { BagStore } from '../platform/bagStore.ts';
@@ -49,6 +52,7 @@ import { Recorder } from '../debug/recorder.ts';
 import { installTestHooks, type TestState } from '../debug/testHooks.ts';
 import type { Params } from './params.ts';
 import { miniDot, miniRect, type CamView } from './camView.ts';
+import { nextScene, type SceneBag, type SceneId } from './sceneBag.ts';
 
 export type ScreenName = 'start' | 'loading' | 'handcheck' | 'countdown' | 'playing' | 'paused' | 'result' | 'error';
 export type Mode = 'camera' | 'pointer' | 'replay';
@@ -69,6 +73,7 @@ interface Els {
   hud: HTMLElement;
   screens: HTMLElement;
   badge: HTMLElement;
+  playBg: HTMLElement;
 }
 
 function getEls(): Els {
@@ -85,6 +90,7 @@ function getEls(): Els {
     hud: q('hud'),
     screens: q('screens'),
     badge: q('camera-badge'),
+    playBg: q('play-bg'),
   };
 }
 
@@ -138,6 +144,16 @@ export class App {
   private readonly miniFrame: HTMLElement;
   /** 지금 보이는 작은 창의 실제 사각형(창 속 점 자리). 창이 없으면 null */
   private miniBox: Rect | null = null;
+  /** v11c 놀이 배경(spec 20.3·20.5): 이번 판 장면, 켜진 자리 수, 켜질 시각(앱 시계) */
+  scene: SceneId | null = null;
+  private lit = 0;
+  private pendingLights: number[] = [];
+  /** 장면 더미 — ?test=1&seed=면 그 씨앗(문제 더미와 다른 흐름)으로 섞고 저장하지 않음, ?test=1&scene=이면 고정 */
+  private sceneBag: SceneBag | null;
+  private readonly sceneRng: Rng;
+  private readonly scenePersist: boolean;
+  /** 지금 그린 장면·화면 크기(바뀔 때만 다시 만든다, spec 20.7) */
+  private bgKey = '';
 
   constructor(params: Params) {
     this.params = params;
@@ -168,6 +184,10 @@ export class App {
     this.els.app.dataset.camview = this.camView;
     this.applySound();
     this.seedBase = params.seed ?? randomSeed();
+    // v11c 장면 더미(spec 20.3): 씨앗이면 mulberry32((seed ^ 0x5ce9e) >>> 0) — 문제 더미 난수와 다른 흐름(H1)
+    this.sceneRng = params.seed !== null ? mulberry32((params.seed ^ 0x5ce9e) >>> 0) : Math.random;
+    this.scenePersist = params.seed === null && params.scene === null;
+    this.sceneBag = this.scenePersist ? loadSceneBag() : null;
     if (params.debug) {
       this.debug = new DebugOverlay(this.els.app);
       if (params.record) this.recorder = new Recorder(this.els.app);
@@ -374,8 +394,10 @@ export class App {
     this.showHandcheck();
   }
 
-  private showHandcheck(): void {
+  private showHandcheck(freshScene = true): void {
     this.endSession();
+    // v11c: 새 판이 손 확인 화면에 들어갈 때 다음 장면(spec 20.3)
+    if (freshScene || this.scene === null) this.newScene();
     const touch = this.mode === 'pointer';
     this.screens.handcheck(touch, () => {
       // START 카드 누르기: 터치 모드에서 바로 3·2·1, 카메라 모드에서도 터치로 시작할 수 있게 둔다
@@ -500,6 +522,7 @@ export class App {
   /** 결과 화면의 [다시 하기]·AGAIN: 끝난 판을 먼저 지우고 3·2·1(review M1) */
   private againFromResult(): void {
     this.endSession();
+    this.newScene();
     this.beginCountdown(() => this.startGame());
   }
 
@@ -533,7 +556,7 @@ export class App {
     else if (this.screen === 'countdown') {
       // 놀던 판을 이어 하려던 3·2·1이면 멈춤, 새 판을 시작하려던 3·2·1이면 START 화면으로(review M1)
       if (this.session && this.session.phase !== 'finished') this.pauseGame('hidden');
-      else this.showHandcheck();
+      else this.showHandcheck(false); // 아직 시작하지 않은 판 — 장면은 그대로
     }
   }
 
@@ -546,6 +569,11 @@ export class App {
     if (newRecord) saveBest(this.band, d, s.score);
     const wrong = s.wrongSummary;
     this.lastResult = { best: Math.max(best, s.score), newRecord };
+    // 아직 켜지지 않은 불(정답 뒤 250ms 안)을 마저 켠다 — 켜진 수 = 맞힌 문제 수(spec 20.5)
+    while (this.pendingLights.length > 0) {
+      this.pendingLights.shift();
+      this.lightNext();
+    }
     releaseWakeLock();
     this.hud.clearTransient();
     this.screens.result({
@@ -561,6 +589,7 @@ export class App {
       challenge: s.firstTryCount >= 8 ? CHALLENGE_LINES[d] : null,
       wrongCount: wrong.count,
       wrongDeducted: wrong.deducted,
+      bg: this.bgThumb(s.correctCount),
       debug: this.params.debug,
       onAgain: () => {
         this.primeAudio();
@@ -624,6 +653,12 @@ export class App {
         break;
     }
     this.effects.update(dt);
+    // v11c: 정답 250ms 뒤 다음 자리 켜기(앱 시계 — 수동 시계에서도 같은 때, H6)
+    // 놀이 중일 때만 켠다(일시정지·카운트다운 중이면 미뤄 두었다가 놀이로 돌아오면 켠다 — 켜진 수 = 맞힌 수 유지)
+    while (this.screen === 'playing' && this.pendingLights.length > 0 && this.pendingLights[0]! <= this.now + 1e-6) {
+      this.pendingLights.shift();
+      this.lightNext();
+    }
   }
 
   private pollHands(): GrabEvent[] {
@@ -784,6 +819,7 @@ export class App {
           }
           this.sfx.correct();
           this.speech.say(e.q.word);
+          this.pendingLights.push(this.now + PLAY_BG.SPOT_DELAY_MS);
           this.hud.flash(e.firstTry ? S.great : S.goodJob, 'good', 1200);
           if (e.combo >= GAME.COMBO_FROM) this.hud.showCombo(S.combo(e.combo));
           this.hud.setProgress(s.index + 1, s.total, s.score);
@@ -825,7 +861,78 @@ export class App {
     this.hud.resize(W, H);
     this.session?.setViewport(this.vp);
     this.applyCamView();
+    this.renderPlayBg();
     this.render(performance.now());
+  }
+
+  // ───────────── v11c 놀이 배경(spec 20) ─────────────
+
+  /** 새 판: 다음 장면을 꺼내고(씨앗·고정이면 저장 안 함) 모두 끈다 */
+  private newScene(): void {
+    if (this.params.scene) {
+      this.scene = this.params.scene;
+    } else {
+      const r = nextScene(this.sceneBag, this.sceneRng);
+      this.sceneBag = r.bag;
+      this.scene = r.scene;
+      if (this.scenePersist) saveSceneBag(r.bag);
+    }
+    this.lit = 0;
+    this.pendingLights = [];
+    this.bgKey = '';
+    this.renderPlayBg();
+  }
+
+  /** 장면 SVG 하나 + 움직이는 것 하나를 만든다 — 새 장면이거나 화면 크기가 바뀔 때만(spec 20.7) */
+  private renderPlayBg(): void {
+    const el = this.els.playBg;
+    const sc = this.scene;
+    const { W, H } = this.vp;
+    const key = sc ? `${sc}:${W}x${H}` : '';
+    if (key === this.bgKey) return;
+    this.bgKey = key;
+    if (!sc) {
+      el.textContent = '';
+      return;
+    }
+    const bandH = bandHeight(H);
+    const m = moverSvg(sc, W, H, bandH, { lit: this.lit });
+    const b = m.motion.box;
+    el.innerHTML = sceneSvg(sc, W, H, bandH, { lit: this.lit }) + `<div class="pb-mover" data-dir="${m.motion.dir}">${m.svg}</div>`;
+    const mv = el.querySelector<HTMLElement>('.pb-mover');
+    if (mv) {
+      const st = mv.style;
+      st.left = `${b.x}px`;
+      st.top = `${b.y}px`;
+      st.width = `${b.w}px`;
+      st.height = `${b.h}px`;
+      st.setProperty('--pb-from', `${m.motion.from}px`);
+      st.setProperty('--pb-to', `${m.motion.to}px`);
+      st.animationDuration = `${m.motion.duration}s`;
+      st.animationDelay = `${m.motion.delay}s`;
+    }
+  }
+
+  /** 다음 자리 하나 켜기(새 요소 없이 data-on만 — H2) */
+  private lightNext(): void {
+    if (this.lit >= PLAY_BG.SCENES[0]!.spots.length) return;
+    this.els.playBg.querySelector(`[data-spot="${this.lit}"]`)?.setAttribute('data-on', '');
+    this.lit += 1;
+  }
+
+  /**
+   * 결과 화면 축소판(spec 20.5·5.8): 그 판 장면에 맞힌 수만큼 켠 모습, 놀이 영역만 0.15배(가로)·0.17배(세로).
+   * 카메라 "크게"(전체 영상)면 놀이 중 배경을 그리지 않았으므로 축소판·문구도 없다(사용자 결정 "네, 숨기기").
+   */
+  private bgThumb(correct: number): { svg: string; lit: number; total: number } | null {
+    const sc = this.scene;
+    if (!sc) return null;
+    if (this.mode === 'camera' && this.camView === 'large') return null;
+    const { W, H } = this.vp;
+    const k = H > W ? PLAY_BG.THUMB_SCALE.port : PLAY_BG.THUMB_SCALE.land;
+    const total = PLAY_BG.SCENES[0]!.spots.length;
+    const lit = Math.min(total, correct);
+    return { svg: sceneSvg(sc, W, H, bandHeight(H), { idp: 'pt', lit, thumbScale: k }), lit, total };
   }
 
   private cursors(): DrawCursor[] {
@@ -985,6 +1092,7 @@ export class App {
         ? s.plans.map((p) => ({ word: p.answer.word, band: p.answer.band, level: p.level, fallMs: p.fallMs, cards: p.options.length }))
         : [],
       bag: this.bagInfo(),
+      bg: { scene: this.scene, lit: this.lit },
     };
   }
 

@@ -1,0 +1,262 @@
+{
+ "village-lit0-land": {
+  "median": 14.4,
+  "p5": 7.5,
+  "under3pct": 0.1
+ },
+ "village-lit10-land": {
+  "median": 14.4,
+  "p5": 7.5,
+  "under3pct": 0.5
+ },
+ "undersea-lit0-land": {
+  "median": 12.9,
+  "p5": 11.3,
+  "under3pct": 0.0
+ },
+ "undersea-lit10-land": {
+  "median": 12.8,
+  "p5": 10.6,
+  "under3pct": 0.8
+ },
+ "space-lit0-land": {
+  "median": 18.0,
+  "p5": 13.4,
+  "under3pct": 0.0
+ },
+ "space-lit10-land": {
+  "median": 17.9,
+  "p5": 13.4,
+  "under3pct": 0.3
+ },
+ "forest-lit0-land": {
+  "median": 13.9,
+  "p5": 8.5,
+  "under3pct": 0.0
+ },
+ "forest-lit10-land": {
+  "median": 13.9,
+  "p5": 8.5,
+  "under3pct": 0.4
+ },
+ "snowpeak-lit0-land": {
+  "median": 9.1,
+  "p5": 7.2,
+  "under3pct": 0.0
+ },
+ "snowpeak-lit10-land": {
+  "median": 9.1,
+  "p5": 7.2,
+  "under3pct": 0.1
+ },
+ "desert-lit0-land": {
+  "median": 15.2,
+  "p5": 9.9,
+  "under3pct": 0.0
+ },
+ "desert-lit10-land": {
+  "median": 15.2,
+  "p5": 9.9,
+  "under3pct": 0.1
+ },
+ "fairground-lit0-land": {
+  "median": 15.8,
+  "p5": 14.3,
+  "under3pct": 0.0
+ },
+ "fairground-lit10-land": {
+  "median": 15.8,
+  "p5": 13.0,
+  "under3pct": 0.8
+ },
+ "skyisland-lit0-land": {
+  "median": 12.8,
+  "p5": 11.2,
+  "under3pct": 0.0
+ },
+ "skyisland-lit10-land": {
+  "median": 12.8,
+  "p5": 11.2,
+  "under3pct": 0.3
+ },
+ "garden-lit0-land": {
+  "median": 14.1,
+  "p5": 9.8,
+  "under3pct": 0.2
+ },
+ "garden-lit10-land": {
+  "median": 14.4,
+  "p5": 9.8,
+  "under3pct": 1.0
+ },
+ "citynight-lit0-land": {
+  "median": 15.1,
+  "p5": 13.2,
+  "under3pct": 0.0
+ },
+ "citynight-lit10-land": {
+  "median": 15.1,
+  "p5": 12.7,
+  "under3pct": 0.4
+ },
+ "village-char10-land": {
+  "median": 14.4,
+  "p5": 7.4,
+  "under3pct": 3.0
+ },
+ "undersea-char10-land": {
+  "median": 12.9,
+  "p5": 9.5,
+  "under3pct": 1.0
+ },
+ "space-char10-land": {
+  "median": 17.9,
+  "p5": 13.3,
+  "under3pct": 2.7
+ },
+ "garden-char10-land": {
+  "median": 14.8,
+  "p5": 9.8,
+  "under3pct": 2.5
+ },
+ "fairground-char10-land": {
+  "median": 15.8,
+  "p5": 9.8,
+  "under3pct": 3.5
+ },
+ "stickers10-land": {
+  "median": 14.3,
+  "p5": 12.2,
+  "under3pct": 1.1
+ },
+ "village-lit0-port": {
+  "median": 14.5,
+  "p5": 7.5,
+  "under3pct": 0.1
+ },
+ "village-lit10-port": {
+  "median": 14.4,
+  "p5": 7.5,
+  "under3pct": 0.5
+ },
+ "undersea-lit0-port": {
+  "median": 12.9,
+  "p5": 11.3,
+  "under3pct": 0.0
+ },
+ "undersea-lit10-port": {
+  "median": 12.9,
+  "p5": 10.7,
+  "under3pct": 0.7
+ },
+ "space-lit0-port": {
+  "median": 18.0,
+  "p5": 13.4,
+  "under3pct": 0.0
+ },
+ "space-lit10-port": {
+  "median": 18.0,
+  "p5": 13.4,
+  "under3pct": 0.2
+ },
+ "forest-lit0-port": {
+  "median": 13.9,
+  "p5": 8.5,
+  "under3pct": 0.0
+ },
+ "forest-lit10-port": {
+  "median": 13.9,
+  "p5": 8.5,
+  "under3pct": 0.4
+ },
+ "snowpeak-lit0-port": {
+  "median": 9.1,
+  "p5": 7.2,
+  "under3pct": 0.0
+ },
+ "snowpeak-lit10-port": {
+  "median": 9.1,
+  "p5": 7.2,
+  "under3pct": 0.1
+ },
+ "desert-lit0-port": {
+  "median": 15.2,
+  "p5": 9.9,
+  "under3pct": 0.0
+ },
+ "desert-lit10-port": {
+  "median": 15.2,
+  "p5": 9.9,
+  "under3pct": 0.1
+ },
+ "fairground-lit0-port": {
+  "median": 15.9,
+  "p5": 14.0,
+  "under3pct": 0.0
+ },
+ "fairground-lit10-port": {
+  "median": 15.8,
+  "p5": 12.8,
+  "under3pct": 0.8
+ },
+ "skyisland-lit0-port": {
+  "median": 13.0,
+  "p5": 11.2,
+  "under3pct": 0.0
+ },
+ "skyisland-lit10-port": {
+  "median": 12.9,
+  "p5": 11.2,
+  "under3pct": 0.3
+ },
+ "garden-lit0-port": {
+  "median": 12.9,
+  "p5": 9.8,
+  "under3pct": 0.2
+ },
+ "garden-lit10-port": {
+  "median": 13.1,
+  "p5": 9.8,
+  "under3pct": 0.9
+ },
+ "citynight-lit0-port": {
+  "median": 15.5,
+  "p5": 13.2,
+  "under3pct": 0.0
+ },
+ "citynight-lit10-port": {
+  "median": 15.1,
+  "p5": 13.1,
+  "under3pct": 0.3
+ },
+ "village-char10-port": {
+  "median": 14.4,
+  "p5": 7.5,
+  "under3pct": 2.9
+ },
+ "undersea-char10-port": {
+  "median": 12.9,
+  "p5": 9.5,
+  "under3pct": 1.0
+ },
+ "space-char10-port": {
+  "median": 18.0,
+  "p5": 13.4,
+  "under3pct": 2.6
+ },
+ "garden-char10-port": {
+  "median": 14.6,
+  "p5": 9.8,
+  "under3pct": 2.3
+ },
+ "fairground-char10-port": {
+  "median": 15.8,
+  "p5": 9.8,
+  "under3pct": 3.4
+ },
+ "stickers10-port": {
+  "median": 14.4,
+  "p5": 12.2,
+  "under3pct": 1.0
+ }
+}

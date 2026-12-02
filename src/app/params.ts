@@ -2,6 +2,7 @@
 import type { BandChoice } from '../game/types.ts';
 import type { Difficulty } from '../config.ts';
 import { parseCamView, type CamView } from './camView.ts';
+import { isSceneId, type SceneId } from './sceneBag.ts';
 
 export type InputParam = 'camera' | 'pointer' | 'replay';
 
@@ -19,6 +20,8 @@ export interface Params {
   difficulty: Difficulty | null;
   /** v11: ?camview=small|large|hidden — 있으면 기억한 값보다 우선(저장도 함, spec 19.3-5). 이상한 값은 무시(null) */
   camView: CamView | null;
+  /** v11c: ?scene=<장면 id> — ?test=1이 함께 있을 때만, 이상한 값은 null(spec 20.3) */
+  scene: SceneId | null;
 }
 
 export function parseParams(search: string): Params {
@@ -43,5 +46,6 @@ export function parseParams(search: string): Params {
     manualClock: test && q.get('clock') === 'manual',
     difficulty: diff === 'easy' || diff === 'normal' || diff === 'hard' || diff === 'veryhard' ? diff : null,
     camView: parseCamView(q.get('camview')),
+    scene: test && isSceneId(q.get('scene')) ? (q.get('scene') as SceneId) : null,
   };
 }

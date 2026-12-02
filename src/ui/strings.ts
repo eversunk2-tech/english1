@@ -92,6 +92,9 @@ export const S = {
   resultCorrect: (n: number, total: number): string => `${n} / ${total}`,
   resultCorrectLabel: '맞힌 문제',
   resultBest: '최고 점수',
+  // v11c 결과 화면 축소판(spec 20.5)
+  bgDoneTitle: '오늘 완성한 그림',
+  bgDoneCount: (n: number, total: number): string => `${n} / ${total}`,
   newRecord: 'New record!',
   reviewWord: '단어',
   reviewKo: '뜻',
