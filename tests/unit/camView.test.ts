@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { miniDot, miniRect, parseCamView } from '../../src/app/camView.ts';
+import { gloveLayer, miniDot, miniRect, parseCamView } from '../../src/app/camView.ts';
 import { CAMVIEW, STORAGE_KEYS } from '../../src/config.ts';
 
 // spec 19.3-2: 높이 = clamp(120, 0.19·H, 200), 너비 = 높이·W/H, 왼쪽 아래 16px, 손 확인 ×1.4 — 기대값은 여기서 식으로 따로 계산한다
@@ -18,7 +18,10 @@ const SIZES = [
 
 describe('camView (spec 19.3)', () => {
   it('설정값과 저장 키', () => {
-    expect(CAMVIEW).toMatchObject({ DEFAULT: 'small', MINI_H_RATIO: 0.19, MINI_H_MIN: 120, MINI_H_MAX: 200, MINI_GAP: 16, HANDCHECK_SCALE: 1.4, GLOVE_MIN_UNIT_RATIO: 0.075, GLOVE_RING_R: 22 });
+    expect(CAMVIEW).toMatchObject({ DEFAULT: 'small', MINI_H_RATIO: 0.19, MINI_H_MIN: 120, MINI_H_MAX: 200, MINI_GAP: 16, HANDCHECK_SCALE: 1.4, GLOVE_UNIT_RATIO: 0.06, GLOVE_RING_R: 14, GLOVE_GHOST_ALPHA: 0.3 });
+    expect(CAMVIEW.GLOVE_OUTLINE_RATIO).toEqual({ open: 0.16, closed: 0.22, min: 4 });
+    expect('GLOVE_MIN_UNIT_RATIO' in CAMVIEW).toBe(false);
+    expect(Object.isFrozen(CAMVIEW.GLOVE_OUTLINE_RATIO)).toBe(true);
     expect(Object.isFrozen(CAMVIEW)).toBe(true);
     expect(STORAGE_KEYS.cameraView).toBe('catchword.cameraView');
   });
@@ -80,5 +83,11 @@ describe('camView (spec 19.3)', () => {
     expect(br.y).toBeCloseTo(r.y + r.h, 6);
     const tl = miniDot({ x: 0, y: 0 }, vp, r);
     expect(tl).toEqual({ x: r.x, y: r.y });
+  });
+
+  it('gloveLayer (v12 spec 21.3): 손 확인·3·2·1·놀이·일시정지 → stage, 결과 → top, 시작·준비·오류 → null', () => {
+    for (const sc of ['handcheck', 'countdown', 'playing', 'paused']) expect(gloveLayer(sc), sc).toBe('stage');
+    expect(gloveLayer('result')).toBe('top');
+    for (const sc of ['start', 'loading', 'error', '', 'other']) expect(gloveLayer(sc), sc).toBe(null);
   });
 });

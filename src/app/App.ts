@@ -18,7 +18,7 @@ import { PointerInput } from '../hand/pointerInput.ts';
 import { expireTracks, initialTracks, updateTracks, type GrabEvent, type TracksState } from '../hand/handTracks.ts';
 import type { DistanceHint } from '../hand/mapping.ts';
 import type { HandFrame, HandSource, Point2 } from '../hand/tracker.ts';
-import { CanvasLayer, cachedCardFontSize, drawCards, drawCursors, drawGloves, drawMiniDots, makeMeasure, type DrawCard, type DrawCursor, type DrawGlove } from '../render/canvasRenderer.ts';
+import { CanvasLayer, cachedCardFontSize, drawCards, drawCursors, drawGloveGhostIn, drawGloves, drawMiniDots, drawPalmRings, makeMeasure, type DrawCard, type DrawCursor, type DrawGlove } from '../render/canvasRenderer.ts';
 import { gloveShape } from '../render/glove.ts';
 import { Effects } from '../render/effects.ts';
 import { moverSvg, sceneSvg } from '../render/playBg.ts';
@@ -51,7 +51,7 @@ import { DebugOverlay } from '../debug/debugOverlay.ts';
 import { Recorder } from '../debug/recorder.ts';
 import { installTestHooks, type TestState } from '../debug/testHooks.ts';
 import type { Params } from './params.ts';
-import { miniDot, miniRect, type CamView } from './camView.ts';
+import { gloveLayer, miniDot, miniRect, type CamView } from './camView.ts';
 import { nextScene, type SceneBag, type SceneId } from './sceneBag.ts';
 
 export type ScreenName = 'start' | 'loading' | 'handcheck' | 'countdown' | 'playing' | 'paused' | 'result' | 'error';
@@ -144,6 +144,11 @@ export class App {
   private readonly miniFrame: HTMLElement;
   /** 지금 보이는 작은 창의 실제 사각형(창 속 점 자리). 창이 없으면 null */
   private miniBox: Rect | null = null;
+  /** v12 START 카드 비침 사각형(잰 값 캐시)과 다시 잴지 표시(spec 21.3-1) */
+  private startRect: Rect | null = null;
+  private startRectDirty = true;
+  /** 손 확인 안내 글(바뀌면 START 자리가 움직일 수 있어 다시 잼) */
+  private lastHandcheckText = '';
   /** v11c 놀이 배경(spec 20.3·20.5): 이번 판 장면, 켜진 자리 수, 켜질 시각(앱 시계) */
   scene: SceneId | null = null;
   private lit = 0;
@@ -238,6 +243,7 @@ export class App {
 
   private setScreen(s: ScreenName): void {
     this.screen = s;
+    this.startRectDirty = true;
     this.els.app.dataset.screen = s;
     const hudOn = s === 'playing' || s === 'paused' || (s === 'countdown' && this.session !== null);
     this.hud.show(hudOn);
@@ -747,6 +753,11 @@ export class App {
     const text = tracks.some((t) => t.gesture.confirmed === 'OPEN') ? S.handcheckGrab : S.handcheckShowPalm;
     const hint = tracks.length === 0 ? S.handNotVisible : this.hintText();
     this.screens.setHandcheck(text, hint);
+    const key = `${text}\u0000${hint ?? ''}`;
+    if (key !== this.lastHandcheckText) {
+      this.lastHandcheckText = key;
+      this.startRectDirty = true;
+    }
     if (this.grabOnDomCard(grabs)) this.beginCountdown(() => this.startGame());
   }
 
@@ -856,6 +867,7 @@ export class App {
     const W = Math.max(1, Math.round(window.innerWidth));
     const H = Math.max(1, Math.round(window.innerHeight));
     this.vp = { W, H };
+    this.startRectDirty = true;
     this.stage.resize(this.vp);
     this.cursorLayer.resize(this.vp);
     this.hud.resize(W, H);
@@ -953,6 +965,13 @@ export class App {
     this.stage.clear();
     const s = this.session;
     const cursors = this.cursors();
+    const handsOn = this.screen !== 'start' && this.screen !== 'loading' && this.screen !== 'error';
+    // v11: 작게·숨기기(카메라·재생) = 만화 손 + 작은 창 속 점, 크게·터치 = 지금 커서(spec 19.3)
+    const gloveMode = handsOn && this.mode !== 'pointer' && this.camView !== 'large';
+    // v12: 장갑은 #stage에 카드보다 먼저(카드 아래), 결과 화면만 맨 위(spec 21.3)
+    const layer = gloveMode ? gloveLayer(this.screen) : null;
+    const hands = gloveMode ? this.handShapes() : null;
+    if (hands && layer === 'stage') drawGloves(ctx, hands.gloves);
     if (s && (this.screen === 'playing' || this.screen === 'paused' || this.screen === 'countdown')) {
       const m = hitMargin(this.vp, this.mode === 'pointer');
       const cards = this.hitCards();
@@ -971,11 +990,17 @@ export class App {
         statusMs: c.statusMs,
         aimed: aimedIds.has(c.id),
       }));
-      drawCards(ctx, draw);
+      // v12 비침: 카드 아래에 그린 장갑을 떨어지는 카드 안에 옅게(spec 21.3-1)
+      drawCards(ctx, draw, hands && layer === 'stage' ? hands.gloves : undefined);
       this.effects.draw(ctx);
     }
     const cctx = this.cursorLayer.ctx;
     this.cursorLayer.clear();
+    // v12 START 카드 비침: 맨 위 층을 지운 직후(그 자리에 다른 그림이 없을 때), 카드 사각형으로 잘라 0.3(spec 21.3-1)
+    if (hands && layer === 'stage' && this.screen === 'handcheck' && hands.gloves.length > 0) {
+      const r = this.startCardRect();
+      if (r) drawGloveGhostIn(cctx, r, hands.gloves, CAMVIEW.GLOVE_GHOST_ALPHA);
+    }
     if (this.debug) {
       this.renderFps = this.debug.tickFrame(t);
       this.debug.drawTracks(cctx, this.tracks.tracks);
@@ -991,30 +1016,52 @@ export class App {
         bag: this.bagInfo(),
       });
     }
-    if (this.screen !== 'start' && this.screen !== 'loading' && this.screen !== 'error') {
-      // v11: 작게·숨기기(카메라·재생) = 큰 만화 손 + 작은 창 속 점, 크게·터치 = 지금 커서(spec 19.3)
-      if (this.mode !== 'pointer' && this.camView !== 'large') this.drawHands(cctx);
-      else drawCursors(cctx, cursors);
-    }
+    if (hands) {
+      if (layer === 'top') drawGloves(cctx, hands.gloves);
+      this.drawHandMarks(cctx, hands);
+    } else if (handsOn) drawCursors(cctx, cursors);
   }
 
-  private drawHands(ctx: CanvasRenderingContext2D): void {
-    const minUnit = CAMVIEW.GLOVE_MIN_UNIT_RATIO * Math.min(this.vp.W, this.vp.H);
+  /** 이번 프레임 손마다 장갑 모양(크기 = `GLOVE_UNIT_RATIO·min(W,H)` 고정, spec 21.2). 모양을 못 만든 손은 옛 커서로 */
+  private handShapes(): { gloves: DrawGlove[]; fallback: DrawCursor[] } {
+    const unit = CAMVIEW.GLOVE_UNIT_RATIO * Math.min(this.vp.W, this.vp.H);
     const gloves: DrawGlove[] = [];
-    const rings: DrawCursor[] = [];
+    const fallback: DrawCursor[] = [];
     for (const t of this.tracks.tracks) {
       const C = t.fist?.C ?? 0;
       const closed = t.gesture.confirmed === 'CLOSED';
-      const g = gloveShape(t.screenLandmarks, t.pos, t.raw, minUnit);
+      const g = gloveShape(t.screenLandmarks, t.pos, t.raw, unit);
       if (g) gloves.push({ id: t.id, pos: t.pos, pts: g.pts, unit: g.unit, angle: g.angle, C, closed, offscreen: t.offscreen });
-      else rings.push({ id: t.id, pos: t.pos, C, closed, offscreen: t.offscreen });
+      else fallback.push({ id: t.id, pos: t.pos, C, closed, offscreen: t.offscreen });
     }
-    drawGloves(ctx, gloves, CAMVIEW.GLOVE_RING_R);
-    if (rings.length > 0) drawCursors(ctx, rings);
+    return { gloves, fallback };
+  }
+
+  /** 맨 위 층(#cursor-layer): 판정 점 고리(반지름 14) + 모양 없는 손의 옛 커서 + 작은 창 속 점(spec 21.3, 19.3-2) */
+  private drawHandMarks(ctx: CanvasRenderingContext2D, hands: { gloves: readonly DrawGlove[]; fallback: readonly DrawCursor[] }): void {
+    drawPalmRings(
+      ctx,
+      hands.gloves.map((g) => ({ id: g.id, pos: g.pos, C: g.C, closed: g.closed, offscreen: g.offscreen })),
+      CAMVIEW.GLOVE_RING_R,
+    );
+    if (hands.fallback.length > 0) drawCursors(ctx, hands.fallback);
     const box = this.miniBox;
     if (box) {
       drawMiniDots(ctx, this.tracks.tracks.map((t) => ({ id: t.id, pos: miniDot(t.pos, this.vp, box), offscreen: t.offscreen })));
     }
+  }
+
+  /**
+   * 손 확인 START 카드 사각형(비침용, spec 21.3-1). 화면이 바뀔 때·크기가 바뀔 때·손 확인 안내 글이 바뀔 때만 다시 잰다
+   * (프레임마다 레이아웃을 읽지 않음, 21.4).
+   */
+  private startCardRect(): Rect | null {
+    if (this.startRectDirty) {
+      const b = this.screens.grabCardRect();
+      this.startRect = b && b.width > 0 && b.height > 0 ? { x: b.left, y: b.top, w: b.width, h: b.height } : null;
+      this.startRectDirty = false;
+    }
+    return this.startRect;
   }
 
   // ───────────── 테스트 훅 ─────────────

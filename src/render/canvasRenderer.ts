@@ -1,10 +1,11 @@
 // 카드·커서·겨냥 빛·입자 그리기(spec 4.5, 5.2). 카드는 stage 캔버스(설명 띠 아래 층),
-// 커서는 맨 위 cursor 캔버스(pointer-events 없음)에 그린다.
-import { GAME, PERF } from '../config.ts';
+// 커서는 맨 위 cursor 캔버스(pointer-events 없음)에 그린다. v12 장갑은 stage에 카드보다 먼저(카드 아래, spec 21.3).
+import { CAMVIEW, GAME, PERF } from '../config.ts';
 import type { Rect, Viewport } from '../game/types.ts';
 import { cardFontSize } from '../game/layout.ts';
 import type { Point2 } from '../hand/tracker.ts';
 import { reducedMotion, shakeOffset } from './effects.ts';
+import { GLOVE_FINGER_W, gloveBounds, gloveOutline, rectsOverlap } from './glove.ts';
 
 /** 캔버스 글꼴 — styles.css `--font`과 같은 시스템 글꼴 스택(외부 글꼴 없음, spec 17.4) */
 export const FONT_STACK = 'system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
@@ -153,12 +154,14 @@ function drawBadge(ctx: CanvasRenderingContext2D, cx: number, cy: number, kind: 
 }
 
 /**
- * 낱말 카드(spec 17.5-5, v6): 종이 몸통 → 4px 검은 테두리(카드 사각형 안쪽) → 검은 900 글자.
+ * 낱말 카드(spec 17.5-5, v6): 종이 몸통 → (v12 비침, 떨어지는 카드만 — 21.3-1) → 4px 검은 테두리(카드 사각형 안쪽) → 검은 900 글자.
+ * ghosts: 이번 프레임 장갑(#stage에 카드 아래로 그린 것). 없으면 비침 없음.
  * 사용자 결정(2026-11-27, "떨어지는 단어들은 그림자 없이"): 하드 섀도를 그리지 않고, 겨냥돼도 떠오르지 않고 제자리에 그린다
  * — 그린 자리 = 판정 사각형. 크기·위치·글자 크기 식·판정 사각형은 그대로.
  */
-export function drawCards(ctx: CanvasRenderingContext2D, cards: readonly DrawCard[]): void {
+export function drawCards(ctx: CanvasRenderingContext2D, cards: readonly DrawCard[], ghosts?: readonly DrawGlove[]): void {
   const still = reducedMotion();
+  const ghostGloves = ghostList(ghosts);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   for (const c of cards) {
@@ -207,6 +210,10 @@ export function drawCards(ctx: CanvasRenderingContext2D, cards: readonly DrawCar
     ctx.fillStyle = bg;
     roundRect(ctx, r, CARD_RADIUS);
     ctx.fill();
+    // v12 비침(spec 21.3-1): 몸통 → 비침 → 테두리 → 글자. 떨어지는 카드만(정답·오답·흐려짐 제외)
+    if (c.status === 'falling' && ghostGloves.length > 0) {
+      drawGhostInCard(ctx, grow(r, -CARD_LINE), CARD_RADIUS - CARD_LINE, ghostGloves, CAMVIEW.GLOVE_GHOST_ALPHA);
+    }
     ctx.lineWidth = CARD_LINE;
     ctx.strokeStyle = INK;
     roundRect(ctx, grow(r, -CARD_LINE / 2), CARD_RADIUS - CARD_LINE / 2);
@@ -298,12 +305,12 @@ export function drawCursors(ctx: CanvasRenderingContext2D, cursors: readonly Dra
   ctx.globalAlpha = 1;
 }
 
-/** v11 큰 만화 손(spec 19.3-3) */
+/** v11 만화 손(spec 19.3-3, v12 21절) */
 export interface DrawGlove {
   id: number;
   /** 손바닥 중심(= 판정 점, 고리 자리) */
   pos: Point2;
-  /** gloveShape()로 옮기고 키운 21점 */
+  /** gloveShape()로 옮기고 크기를 맞춘 21점 */
   pts: readonly Point2[];
   unit: number;
   /** 손목 → 점9 방향(라디안) */
@@ -323,12 +330,13 @@ const GLOVE_FINGERS = [
   [13, 14, 15, 16],
   [17, 18, 19, 20],
 ] as const;
-/** 손가락 폭 = unit × (엄지, 검지, 중지, 약지, 새끼) */
-const GLOVE_FINGER_W = [0.36, 0.34, 0.35, 0.33, 0.28] as const;
-/** 검은 외곽선 두께: 편 손 14, 쥔 손 18 */
-const GLOVE_OUTLINE_OPEN = 14;
-const GLOVE_OUTLINE_CLOSED = 18;
 const GLOVE_KNUCKLES = [6, 10, 14, 18] as const;
+/** 화면 밖 손 투명도(spec 19.3-3 그대로) */
+const OFFSCREEN_ALPHA = 0.35;
+/** v12 판정 점 고리 선 = 반지름 22일 때 11/5/6px을 반지름 비율로(14 → 7/3.2/3.8, spec 21.5) */
+const RING_INK_K = 11 / 22;
+const RING_PAPER_K = 5 / 22;
+const RING_ARC_K = 6 / 22;
 
 function glovePath(ctx: CanvasRenderingContext2D, pts: readonly Point2[], idx: readonly number[], close: boolean): void {
   ctx.beginPath();
@@ -340,96 +348,185 @@ function glovePath(ctx: CanvasRenderingContext2D, pts: readonly Point2[], idx: r
   if (close) ctx.closePath();
 }
 
-/** 손바닥 고리(반지름 r): 검정 11px → 종이 5px → 쥠 정도(C)만큼 손 색 6px 호(위에서 시계 방향) */
-function drawPalmRing(ctx: CanvasRenderingContext2D, pos: Point2, r: number, C: number, color: string): void {
-  ctx.beginPath();
-  ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
-  ctx.lineWidth = 11;
-  ctx.strokeStyle = INK;
+/** 색 '#rrggbb' 두 개를 t만큼 섞기(a·(1−t) + b·t, sRGB 값 그대로 — 캔버스 알파 섞기와 같은 식) */
+export function mixHex(a: string, b: string, t: number): string {
+  const pa = parseInt(a.slice(1), 16);
+  const pb = parseInt(b.slice(1), 16);
+  const ch = (v: number, sh: number): number => (v >> sh) & 255;
+  const m = (sh: number): number => Math.round(ch(pa, sh) * (1 - t) + ch(pb, sh) * t);
+  return `rgb(${m(16)}, ${m(8)}, ${m(0)})`;
+}
+
+interface GlovePaint {
+  ink: string;
+  color: string;
+  sleeve: string;
+}
+
+/**
+ * 장갑 하나(spec 19.3-3, v12 21.2): ① 검은 외곽(손바닥 다각형 채움 + 선, 손가락 폴리라인 w + 외곽) ② 같은 모양을 손 색으로
+ * ③ 쥔 손 마디 선 ④ 손목 소매. 선 굵기는 unit 비율(외곽 0.16/0.22u 최소 4, 소매 0.07u 최소 2, 마디 0.05u 최소 1.5). 흐림·필터 없음.
+ */
+function paintGlove(ctx: CanvasRenderingContext2D, g: DrawGlove, paint: GlovePaint): void {
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  const out = gloveOutline(g.unit, g.closed);
+  const u = g.unit;
+  // ① 검은 외곽
+  ctx.fillStyle = paint.ink;
+  ctx.strokeStyle = paint.ink;
+  ctx.lineWidth = out;
+  glovePath(ctx, g.pts, GLOVE_PALM, true);
+  ctx.fill();
   ctx.stroke();
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = PAPER2;
-  ctx.stroke();
-  if (C > 0.01) {
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = color;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.arc(pos.x, pos.y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, C));
+  GLOVE_FINGERS.forEach((f, k) => {
+    ctx.lineWidth = GLOVE_FINGER_W[k]! * u + out;
+    glovePath(ctx, g.pts, f, false);
     ctx.stroke();
+  });
+  // ② 손 색
+  ctx.fillStyle = paint.color;
+  ctx.strokeStyle = paint.color;
+  glovePath(ctx, g.pts, GLOVE_PALM, true);
+  ctx.fill();
+  GLOVE_FINGERS.forEach((f, k) => {
+    ctx.lineWidth = GLOVE_FINGER_W[k]! * u;
+    glovePath(ctx, g.pts, f, false);
+    ctx.stroke();
+  });
+  // ③ 쥔 손: 마디 선(손목→점9에 수직, 길이 0.2u)
+  const perp = g.angle + Math.PI / 2;
+  if (g.closed) {
+    const hx = Math.cos(perp) * 0.1 * u;
+    const hy = Math.sin(perp) * 0.1 * u;
+    ctx.beginPath();
+    for (const i of GLOVE_KNUCKLES) {
+      const p = g.pts[i]!;
+      ctx.moveTo(p.x - hx, p.y - hy);
+      ctx.lineTo(p.x + hx, p.y + hy);
+    }
+    ctx.lineWidth = Math.max(1.5, 0.05 * u);
+    ctx.strokeStyle = paint.ink;
+    ctx.stroke();
+  }
+  // ④ 손목 소매: 점0에 폭 1.0u·높이 0.34u, 손가락 반대쪽으로
+  const w0 = g.pts[0]!;
+  ctx.save();
+  ctx.translate(w0.x, w0.y);
+  ctx.rotate(perp);
+  ctx.fillStyle = paint.sleeve;
+  roundRect(ctx, { x: -0.5 * u, y: -0.06 * u, w: u, h: 0.34 * u }, 0.12 * u);
+  ctx.fill();
+  ctx.lineWidth = Math.max(2, 0.07 * u);
+  ctx.strokeStyle = paint.ink;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function endGloves(ctx: CanvasRenderingContext2D): void {
+  ctx.globalAlpha = 1;
+  ctx.lineCap = 'butt';
+  ctx.lineJoin = 'miter';
+}
+
+/**
+ * 장갑들(spec 21.2·21.3): v12부터 고리는 여기서 그리지 않는다(맨 위 층 drawPalmRings).
+ * 놀이·손 확인·3·2·1·일시정지는 #stage에 카드보다 먼저(카드 아래), 결과 화면만 #cursor-layer(맨 위)에 그린다 — 부르는 쪽(App)이 고른다.
+ */
+export function drawGloves(ctx: CanvasRenderingContext2D, gloves: readonly DrawGlove[]): void {
+  for (const g of gloves) {
+    ctx.globalAlpha = g.offscreen ? OFFSCREEN_ALPHA : 1;
+    paintGlove(ctx, g, { ink: INK, color: trackColor(g.id), sleeve: PAPER2 });
+  }
+  endGloves(ctx);
+}
+
+/**
+ * 판정 점 고리(spec 21.3, 맨 위 층): 반지름 R, 검정 → 종이 → 쥠 정도(C)만큼 손 색 호(위에서 시계 방향), 쥔 손이면 가득.
+ * 선 굵기는 반지름 비율(R 14 → 검정 7·종이 3.2·호 3.8). 화면 밖 손은 투명도 0.35.
+ */
+export function drawPalmRings(ctx: CanvasRenderingContext2D, rings: readonly DrawCursor[], R: number): void {
+  for (const c of rings) {
+    ctx.globalAlpha = c.offscreen ? OFFSCREEN_ALPHA : 1;
+    const C = c.closed ? 1 : c.C;
+    ctx.beginPath();
+    ctx.arc(c.pos.x, c.pos.y, R, 0, Math.PI * 2);
+    ctx.lineWidth = RING_INK_K * R;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+    ctx.lineWidth = RING_PAPER_K * R;
+    ctx.strokeStyle = PAPER2;
+    ctx.stroke();
+    if (C > 0.01) {
+      ctx.lineWidth = RING_ARC_K * R;
+      ctx.strokeStyle = trackColor(c.id);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(c.pos.x, c.pos.y, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, C));
+      ctx.stroke();
+      ctx.lineCap = 'butt';
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+/** 비침에 쓰는 장갑 + 둘레 사각형(카드와 겹치는지 사각형끼리만 비교, spec 21.3-1 성능) */
+interface GhostGlove {
+  g: DrawGlove;
+  bounds: Rect;
+}
+
+function ghostList(gloves: readonly DrawGlove[] | undefined): GhostGlove[] {
+  if (!gloves || gloves.length === 0) return [];
+  return gloves.map((g) => ({ g, bounds: gloveBounds(g, gloveOutline(g.unit, g.closed)) }));
+}
+
+/**
+ * 떨어지는 카드 안 비침(spec 21.3-1 ②): 카드 안쪽(테두리 안 둥근 사각형)으로 clip하고, 겹치는 장갑만 같은 모양으로 다시 그린다.
+ * 카드 몸통은 불투명 종이(PAPER2)라, "장갑 그림 전체를 불투명도 a로 한 장처럼 얹은 것"과 같은 색이 되도록
+ * 색을 미리 종이와 섞어(종이·(1−a) + 색·a) 불투명하게 그린다 — 장갑 안 외곽선·손 색이 서로 겹쳐 더 진해지지 않는다(21.3-1 대비 표의 색 그대로).
+ * 화면 밖 손은 a × 0.35. 1번 → 2번 순서.
+ */
+function drawGhostInCard(ctx: CanvasRenderingContext2D, inner: Rect, radius: number, ghosts: readonly GhostGlove[], alpha: number): void {
+  let clipped = false;
+  for (const { g, bounds } of ghosts) {
+    if (!rectsOverlap(bounds, inner)) continue;
+    if (!clipped) {
+      ctx.save();
+      roundRect(ctx, inner, radius);
+      ctx.clip();
+      clipped = true;
+    }
+    const a = alpha * (g.offscreen ? OFFSCREEN_ALPHA : 1);
+    paintGlove(ctx, g, { ink: mixHex(PAPER2, INK, a), color: mixHex(PAPER2, trackColor(g.id), a), sleeve: PAPER2 });
+  }
+  if (clipped) {
+    ctx.restore();
     ctx.lineCap = 'butt';
+    ctx.lineJoin = 'miter';
   }
 }
 
 /**
- * 큰 만화 손(spec 19.3-3): ① 검은 외곽(손바닥 다각형 채움 + 선, 손가락 폴리라인 w + 외곽) ② 같은 모양을 손 색으로
- * ③ 손목 소매(종이 둥근 네모, 손목→점9에 수직) ④ 손바닥 중심 고리(반지름 ringR).
- * 쥔 손(판정 CLOSED) = 외곽선 14 → 18px + 둘째 마디(점 6·10·14·18) 짧은 마디 선 + 고리 가득. 흐림·필터 없음.
+ * DOM 큰 카드(손 확인 START) 비침(spec 21.3-1): 맨 위 층(#cursor-layer)에 카드 사각형(둥근 모서리 radius)으로 잘라 장갑을 불투명도 alpha로.
+ * 이 층은 이 자리에 다른 그림이 없을 때(지운 직후) 불러야 한다 — 장갑을 그린 뒤 그 자리 알파에 alpha를 곱해(destination-in)
+ * 장갑 그림 전체를 한 장처럼 옅게 한다(외곽선·손 색이 서로 겹쳐 진해지지 않음). 글자 위에도 옅게 얹힌다(대비 7.2 이상).
  */
-export function drawGloves(ctx: CanvasRenderingContext2D, gloves: readonly DrawGlove[], ringR: number): void {
-  for (const g of gloves) {
-    // 둥근 끝·둥근 이음(손마다 다시 — 고리 그리기가 lineCap을 되돌린다)
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    const color = trackColor(g.id);
-    const out = g.closed ? GLOVE_OUTLINE_CLOSED : GLOVE_OUTLINE_OPEN;
-    const u = g.unit;
-    ctx.globalAlpha = g.offscreen ? 0.35 : 1;
-    // ① 검은 외곽
-    ctx.fillStyle = INK;
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = out;
-    glovePath(ctx, g.pts, GLOVE_PALM, true);
-    ctx.fill();
-    ctx.stroke();
-    GLOVE_FINGERS.forEach((f, k) => {
-      ctx.lineWidth = GLOVE_FINGER_W[k]! * u + out;
-      glovePath(ctx, g.pts, f, false);
-      ctx.stroke();
-    });
-    // ② 손 색
-    ctx.fillStyle = color;
-    ctx.strokeStyle = color;
-    glovePath(ctx, g.pts, GLOVE_PALM, true);
-    ctx.fill();
-    GLOVE_FINGERS.forEach((f, k) => {
-      ctx.lineWidth = GLOVE_FINGER_W[k]! * u;
-      glovePath(ctx, g.pts, f, false);
-      ctx.stroke();
-    });
-    // 쥔 손: 마디 선(손목→점9에 수직, 길이 0.2u)
-    const perp = g.angle + Math.PI / 2;
-    if (g.closed) {
-      const hx = Math.cos(perp) * 0.1 * u;
-      const hy = Math.sin(perp) * 0.1 * u;
-      ctx.beginPath();
-      for (const i of GLOVE_KNUCKLES) {
-        const p = g.pts[i]!;
-        ctx.moveTo(p.x - hx, p.y - hy);
-        ctx.lineTo(p.x + hx, p.y + hy);
-      }
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = INK;
-      ctx.stroke();
-    }
-    // ③ 손목 소매: 점0에 폭 1.0u·높이 0.34u, 손가락 반대쪽으로
-    const w0 = g.pts[0]!;
-    ctx.save();
-    ctx.translate(w0.x, w0.y);
-    ctx.rotate(perp);
-    ctx.fillStyle = PAPER2;
-    roundRect(ctx, { x: -0.5 * u, y: -0.06 * u, w: u, h: 0.34 * u }, 0.12 * u);
-    ctx.fill();
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = INK;
-    ctx.stroke();
-    ctx.restore();
-    // ④ 손바닥 중심 고리
-    drawPalmRing(ctx, g.pos, ringR, g.closed ? 1 : g.C, color);
-  }
+export function drawGloveGhostIn(ctx: CanvasRenderingContext2D, rect: Rect, gloves: readonly DrawGlove[], alpha: number, radius = 14): void {
+  const hits = ghostList(gloves).filter((h) => rectsOverlap(h.bounds, rect));
+  if (hits.length === 0) return;
+  ctx.save();
+  roundRect(ctx, rect, radius);
+  ctx.clip();
+  drawGloves(
+    ctx,
+    hits.map((h) => h.g),
+  );
+  ctx.globalCompositeOperation = 'destination-in';
   ctx.globalAlpha = 1;
-  ctx.lineCap = 'butt';
-  ctx.lineJoin = 'miter';
+  ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
+  ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+  ctx.restore();
 }
 
 /** v11 작은 창 속 손 점(spec 19.3-2): 지름 14px 손 색 원 + 검은 3px 테두리, 화면 밖 손은 투명도 0.35 */

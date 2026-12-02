@@ -33,3 +33,13 @@ export function miniRect(vp: Viewport, screen: string): Rect | null {
 export function miniDot(pos: Point2, vp: Viewport, rect: Rect): Point2 {
   return { x: rect.x + (pos.x * rect.w) / Math.max(1, vp.W), y: rect.y + (pos.y * rect.h) / Math.max(1, vp.H) };
 }
+
+/**
+ * v12 장갑을 그리는 층(spec 21.3): 손 확인·3·2·1·놀이·일시정지 → `stage`(#stage, 카드보다 먼저 = 카드 아래),
+ * 결과 → `top`(#cursor-layer, 맨 위 — 결과 바탕이 불투명 종이라 아래에 그리면 안 보임), 그 밖(시작·준비·오류) → null(그리지 않음).
+ */
+export function gloveLayer(screen: string): 'stage' | 'top' | null {
+  if (screen === 'handcheck' || screen === 'countdown' || screen === 'playing' || screen === 'paused') return 'stage';
+  if (screen === 'result') return 'top';
+  return null;
+}

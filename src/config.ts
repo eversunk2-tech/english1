@@ -235,7 +235,7 @@ export const STORAGE_KEYS = deepFreeze({
 
 /**
  * v11 카메라 화면(spec 19.3): 작은 창 높이 = clamp(MINI_H_MIN, MINI_H_RATIO·H, MINI_H_MAX)px, 너비 = 높이·W/H,
- * 왼쪽 아래 MINI_GAP 띄움. 손 확인 화면은 ×HANDCHECK_SCALE. 큰 만화 손 최소 크기 = GLOVE_MIN_UNIT_RATIO·min(W,H), 손바닥 고리 반지름 GLOVE_RING_R.
+ * 왼쪽 아래 MINI_GAP 띄움. 손 확인 화면은 ×HANDCHECK_SCALE. 만화 손 크기 = GLOVE_UNIT_RATIO·min(W,H) 고정(v12 spec 21.2), 판정 점 고리 반지름 GLOVE_RING_R(맨 위 층).
  */
 export const CAMVIEW = deepFreeze({
   DEFAULT: 'small',
@@ -244,8 +244,14 @@ export const CAMVIEW = deepFreeze({
   MINI_H_MAX: 200,
   MINI_GAP: 16,
   HANDCHECK_SCALE: 1.4,
-  GLOVE_MIN_UNIT_RATIO: 0.075,
-  GLOVE_RING_R: 22,
+  /** v12 장갑 손 크기(정해진 값): unit = 0.06·min(W,H) — 거리와 상관없이 늘 같음(spec 21.2) */
+  GLOVE_UNIT_RATIO: 0.06,
+  /** v12 판정 점 고리 반지름(맨 위 층, spec 21.3) */
+  GLOVE_RING_R: 14,
+  /** v12 검은 외곽선 = 비율·unit(최소 min px, spec 21.2) */
+  GLOVE_OUTLINE_RATIO: { open: 0.16, closed: 0.22, min: 4 },
+  /** v12 카드 너머 비침 불투명도(spec 21.3-1) */
+  GLOVE_GHOST_ALPHA: 0.3,
 } as const);
 
 

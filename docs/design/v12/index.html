@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v12 장갑 손 시안</title>
+<style>
+:root{--paper:#f3ead8;--paper-2:#fffdf7;--ink:#141414;--yellow:#ffd400}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all}
+header{padding:24px 16px;border-bottom:4px solid var(--ink);background:var(--yellow)}
+h1{margin:0;font-size:30px;letter-spacing:-.02em} main{max-width:1240px;margin:0 auto;padding:16px}
+section{margin:28px 0;padding:16px;background:var(--paper-2);border:3px solid var(--ink);border-radius:10px}
+h2{margin:0 0 8px;font-size:20px} img{display:block;width:100%;height:auto;border:2px solid var(--ink)} a{color:#2b4bff;font-weight:700}
+</style></head><body>
+<header><h1>Catch the Word! — v12 시안: 장갑 손 작게 + 카드 뒤로</h1>
+<p>spec.md 21절 [사용자 승인 2026-12-02 — A+B + 카드 너머 비침], 갈림길 14.11(모두 ①). 지금 배포본(HEAD 3fc4e22 — 우주 장면) 위에 카드·손만 시안 그림으로 그렸다(카드 자리·글자는 실제 게임 그대로, 작은 창 속 교실은 그린 그림). "지금"은 책상 앞 태블릿처럼 손이 카메라에 가까울 때(손 크기 u ≈ 165px, 21.1 추정). 외부 요청 0.</p>
+<p>원본: <a href="mock-v12.js">mock-v12.js</a>(장갑·고리·층·비침) · capture.cjs · capture-ghost.cjs · compare.py</p></header>
+<main>
+<section><h2>★ 카드 너머 비침(사용자 덧붙임) — 편 손 반쯤 걸침 / 쥔 손 카드 위 / 글자 위를 지날 때 / 두 손 / 손 확인 START + 확대 · 가로</h2><a href="compare/ghost-land.png"><img src="compare/ghost-land.png" alt="카드 너머 비침"></a>
+<p>떨어지는 카드: 몸통 → 장갑 비침(0.3) → 테두리 → 글자(글자는 늘 위). START(DOM 카드): 맨 위 층에 카드 사각형으로 잘라 0.3. 글자 대비(WCAG 계산): 한 손 외곽선 8.1, 두 손 겹침 5.0, START 7.2. 낱장: <a href="shots/ghost-half-land.png">반쯤 걸침</a> · <a href="shots/ghost-fist-land.png">쥔 손</a> · <a href="shots/ghost-text-land.png">글자 위</a> · <a href="shots/ghost-two-land.png">두 손</a> · <a href="shots/ghost-handcheck-land.png">START</a></p></section>
+<section><h2>크기 비교(실제 px) — 옛 커서 / 새 장갑(화면 4종) / 지금 최소 / 지금 책상 앞</h2><a href="compare/size-compare.png"><img src="compare/size-compare.png" alt="크기 비교"></a></section>
+<section><h2>지금 vs ★ A+B(작게 + 카드 뒤) vs A만 vs B만 · 가로 1180×820</h2><a href="compare/now-vs-new-land.png"><img src="compare/now-vs-new-land.png" alt="가로 비교"></a>
+<p><a href="shots/now-play-land.png">지금</a> · <a href="shots/ab-play-land.png">A+B</a> · <a href="shots/a-play-land.png">A만</a> · <a href="shots/b-play-land.png">B만</a></p></section>
+<section><h2>세로 820×1180</h2><a href="compare/now-vs-new-port.png"><img src="compare/now-vs-new-port.png" alt="세로 비교"></a>
+<p><a href="shots/now-play-port.png">지금</a> · <a href="shots/ab-play-port.png">A+B</a> · <a href="shots/a-play-port.png">A만</a> · <a href="shots/b-play-port.png">B만</a></p></section>
+<section><h2>★ A+B 여러 순간 — 다가가는 중 / 카드 겨냥(편 손) / 쥔 손 / 손 확인 START / 결과 AGAIN / 옛 커서(크게) · 가로</h2><a href="compare/ab-states-land.png"><img src="compare/ab-states-land.png" alt="A+B 여러 순간 가로"></a>
+<p><a href="shots/ab-approach-land.png">다가감</a> · <a href="shots/ab-fist-land.png">쥔 손</a> · <a href="shots/ab-handcheck-land.png">손 확인</a> · <a href="shots/ab-result-land.png">결과</a> · <a href="shots/old-cursor-large-land.png">옛 커서</a></p></section>
+<section><h2>★ A+B 여러 순간 · 세로</h2><a href="compare/ab-states-port.png"><img src="compare/ab-states-port.png" alt="A+B 여러 순간 세로"></a></section>
+<section><h2>손 확인·결과 화면 — 지금 vs 새 · 가로</h2><a href="compare/screens-now-vs-new-land.png"><img src="compare/screens-now-vs-new-land.png" alt="화면 비교 가로"></a></section>
+<section><h2>손 확인·결과 화면 — 지금 vs 새 · 세로</h2><a href="compare/screens-now-vs-new-port.png"><img src="compare/screens-now-vs-new-port.png" alt="화면 비교 세로"></a></section>
+</main></body></html>
