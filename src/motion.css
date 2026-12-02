@@ -440,6 +440,11 @@
     animation: none;
   }
 
+  /* 결과 화면 흐르는 빛: 5초 창(data-live) 안에서만, 쉬면(data-rest) 꺼짐 — 시작 화면과 같은 규칙 */
+  #app[data-motion='on'] .screen-result[data-live]:not([data-rest]) #btn-again::after {
+    animation: sheen 7s 1.2s infinite;
+  }
+
   /* ───── B4. 다른 화면 들어오기(22.5-6) — 나가기 연출 없음, 놀이 화면 없음 ───── */
   #app[data-motion='on'] .screen-handcheck .hc-text {
     animation: v13-sticker-in 260ms var(--ease-pop) both;
@@ -518,7 +523,7 @@
 @keyframes v13-pick-ring {
   0% { opacity: 1; transform: scale(0.92); }
   60% { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.16); }
+  100% { opacity: 0; transform: scale(1.10); }
 }
 
 @keyframes v13-star-spin {

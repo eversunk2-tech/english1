@@ -170,6 +170,39 @@ test('E14 ⑧ 다시 들어오기: 결과 → 처음으로는 짧은 연출(intr
   await expect(page.locator('.screen-start')).not.toHaveClass(/\bintro-full\b/);
 });
 
+/** #btn-again::after에 도는 sheen 애니메이션 수 */
+const sheenCount = (page: Page): Promise<number> =>
+  page.evaluate(() => document.getAnimations().filter((a) => a instanceof CSSAnimation && a.animationName === 'sheen' && (a.effect as KeyframeEffect).target?.id === 'btn-again').length);
+
+test('E14 ⑧b 결과 화면 흐르는 빛: 5초 뒤 멈춤, 누르면 다시 움직임', async ({ page }, info) => {
+  test.setTimeout(120_000);
+  const touch = info.project.use.hasTouch === true;
+  await page.goto('./?input=pointer&seed=7&test=1&clock=manual&difficulty=easy&motion=1');
+  await page.waitForSelector('.screen-start');
+  await startTouchGame(page);
+  await playToResult(page, touch);
+  await expect(page.locator('.screen-result')).toHaveAttribute('data-live', '');
+  expect(await sheenCount(page)).toBe(1);
+  await page.waitForTimeout(5300);
+  await expect(page.locator('.screen-result')).toHaveAttribute('data-rest', '');
+  expect(await sheenCount(page)).toBe(0);
+  await page.locator('.result-table-wrap').click();
+  expect(await page.locator('.screen-result').getAttribute('data-rest')).toBeNull();
+  expect(await sheenCount(page)).toBe(1);
+});
+
+test('E14 ⑧c 움직임 줄이기: 결과 화면 흐르는 빛 0, 움직임 창 없음', async ({ page }, info) => {
+  test.setTimeout(120_000);
+  const touch = info.project.use.hasTouch === true;
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./?input=pointer&seed=7&test=1&clock=manual&difficulty=easy&motion=1');
+  await page.waitForSelector('.screen-start');
+  await startTouchGame(page);
+  await playToResult(page, touch);
+  expect(await page.locator('.screen-result').getAttribute('data-live')).toBeNull();
+  expect(await sheenCount(page)).toBe(0);
+});
+
 test('E14 ⑨ 겨냥 고리: 카드 사각형은 그대로, ::after가 보임', async ({ page }) => {
   await page.goto('./?input=pointer&test=1&motion=1');
   await page.click('#btn-touch');

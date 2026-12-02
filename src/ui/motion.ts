@@ -55,7 +55,7 @@ function cancelPulse(el: HTMLElement, cls: string): void {
   el.classList.remove(cls);
 }
 
-const PRESSABLE = '.btn, .seg, .pause-btn';
+const PRESSABLE = '.btn, .seg';
 const RELEASE_MS = 300;
 
 /**

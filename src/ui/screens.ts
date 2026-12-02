@@ -233,16 +233,21 @@ export class Screens {
     this.startVisits++;
     if (this.autoMotion && !reducedMotion()) {
       panel.classList.add(this.startVisits === 1 ? 'intro-full' : 'intro-short');
-      const win = new MotionWindow((st) => {
-        panel.toggleAttribute('data-live', st !== 'off');
-        panel.toggleAttribute('data-rest', st === 'rest');
-      });
-      const poke = (): void => win.poke();
-      panel.addEventListener('pointerdown', poke, true);
-      panel.addEventListener('keydown', poke, true);
-      this.motionWin = win;
-      win.start();
+      this.startMotionWindow(panel);
     }
+  }
+
+  /** 5초 움직임 창(spec 22.5-3): 시작·결과 화면 공용. 안에서 누르거나 키를 누르면 다시 5초 */
+  private startMotionWindow(panel: HTMLElement): void {
+    const win = new MotionWindow((st) => {
+      panel.toggleAttribute('data-live', st !== 'off');
+      panel.toggleAttribute('data-rest', st === 'rest');
+    });
+    const poke = (): void => win.poke();
+    panel.addEventListener('pointerdown', poke, true);
+    panel.addEventListener('keydown', poke, true);
+    this.motionWin = win;
+    win.start();
   }
 
   loading(text: string, sub?: string): void {
@@ -347,7 +352,7 @@ export class Screens {
       tr.style.setProperty('--ri', String(Math.min(i, 9)));
       return tr;
     });
-    this.set(
+    const panel = this.set(
       'result',
       h('div', { class: 'result-grid' },
         h('div', { class: 'result-summary' },
@@ -382,6 +387,8 @@ export class Screens {
         ),
       ),
     );
+    // v13b: 결과 화면 흐르는 빛도 5초 움직임 창(spec 22.5-3)
+    if (this.autoMotion && !reducedMotion()) this.startMotionWindow(panel);
   }
 
   error(err: AppError, onRetry: () => void, onTouch: () => void): void {

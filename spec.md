@@ -45,6 +45,7 @@
   - 2026-12-02 **Plan v13(버튼 움직임 + 시작 화면 모션그래픽 + 화면 들어오기) — 사용자 승인(2026-12-02, "추천대로 승인")**(지침 `docs/briefs/plan-brief-v13-motion.md`, 일시정지 → 이어서): 새 22절(조사 15곳·진단표·움직임 토큰·버튼 올림/누름/튕김/고른 칸 고리·시작 화면 첫 진입 1초와 다시 들어올 때 0.3초·5초 움직임 창(WCAG 2.2.2)·장식 빈 낱말 카드·제목 글자 나눔·손 확인/일시정지/오류/결과 들어오기·다듬기 2개·테스트 모드에서 저절로 움직이는 것 끔(`?motion=1`)·바뀌는 파일·E14 새·E11 덧붙임·사람 확인 19·Build M1~M6), 14.12(N1~N7 모두 ①), 15, 부록 C(v13 자료). 시안 `docs/design/v13/`(초안 `docs/design/v13/spec-draft.md`에서 옮김). 본문 연결 — 6.2·10·11·12.1·12.2(E11 덧붙임·E14 새)·12.4-19(새)·17.2·17.3·17.5·17.7·19.2(→ 22절 표시). 게임 규칙·판정·문구·배치 식·놀이 화면·21절은 그대로. 15절.
   - 2026-12-02 **21.3-1 숫자 바로잡기**(코디네이터 요청): 빨강 오답 카드 위 비침 외곽선 대비 3.9 → 3.2(테스트와 같은 식, 결론 같음). 15절.
   - 2026-12-02 **v13 덧붙임 — 일시정지 버튼은 누름 클래스 대상에서 뺌**(코디네이터 판단, Build 보고): 22.5-1 `.pause-btn` 줄과 누름 처리기 줄(`closest('.btn, .seg')`). 15절.
+  - 2026-12-02 **v13b — Review 29절 권장 3건**(지침 `docs/briefs/fix-brief-v13b.md`, 사용자 "네, 고쳐줘"): 결과 화면에도 5초 움직임 창(22.5-3·22.6), 누름 대상 `PRESSABLE = '.btn, .seg'`(22.5-1), 고른 칸 고리 퍼짐 1.16 → 1.10(22.4·22.5-1), E14 ⑦에 결과 화면 검사(22.9). 15절.
 
 ### v9 변경 요약 — Easy는 그대로, Normal·Hard·Very Hard를 빠르기·단어 수준·헷갈림 세 갈래로 조금씩 더 어렵게 (사용자 승인 2026-11-27 "추천대로 승인" — 본문에 반영됨, 근거는 18절)
 - **사용자 요청(원문)**: "easy 말고는 빠르기, 단어 수준 등 난이도를 좀더 올려줘. 실제로 우리반 6학년 학생들이 기존의 hard가 매우 쉽다고 했는데 지금도 very hard가 크게 어려운 느낌은 아니야. easy 외에는 난이도 다 조금 더 올려"
@@ -1539,6 +1540,7 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
 - 2026-12-02 **사용자 승인**(v13): 원문 **"추천대로 승인"** → 14.12 N1~N7 모두 ①. Plan이 22절 승인 표시·본문 연결(6.2·10·11·12.1·12.2·12.4-19·17.2·17.3·17.5·17.7·19.2), 바뀌는 파일·Build 단계를 v12 반영 HEAD `4d65ac7` 코드와 다시 맞춤(v12와 겹치는 파일 없음 — `App.ts`는 생성자 두 줄만). 바로 Build(22.10 M1~M6).
 - 2026-12-02 **코디네이터 요청(덤)**: 21.3-1 표의 "빨강 오답 카드 위 비침 외곽선" 대비 3.9 → **3.2**(`ghostContrast.test.ts`와 같은 식 — 빨강·0.7 + 검정·0.3 위 검은 글자). 4.5 아래라 그리지 않는다는 결론은 같다.
 - 2026-12-02 **코디네이터 판단**(v13, Build 보고 "22.5-1의 `.pause-btn`에도 `.is-pressed`"와 "누름 처리기는 `#screens`에"가 부딪힘 — 일시정지 버튼은 `#hud` 안): 일시정지 버튼은 놀이 화면 요소이므로 v13에서 바꾸지 않는다 — `.is-pressed` 대상에서 `.pause-btn`을 빼고 눌린 모양은 지금처럼 `:active`(22.5-1).
+- 2026-12-02 **사용자 결정**(v13b): 코디네이터 "남은 작은 개선점 3가지도 지금 고칠까요?" → 원문 **"네, 고쳐줘"** → Review 29절 권장 3건: ① 결과 화면 `#btn-again` 흐르는 빛도 5초 움직임 창(시작 화면과 같은 규칙·같은 방식) ② 누름 처리기 선택자에서 `.pause-btn` 뺌(맞는 요소가 없던 선택자) ③ 고른 칸 고리 퍼짐 1.16 → 1.10(아래 설명 글을 덮지 않게). 22.4·22.5-1·22.5-3·22.6·22.9.
 ---
 
 ## 16. v4 — Very Hard 모드 + 전체 난이도 올리기 [사용자 승인 2026-11-26]
@@ -2634,7 +2636,7 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
 | `--m-press` | 70ms ease-out | 누르는 순간 0.96 | NN/g 작은 피드백 약 100ms, 손가락 닿는 순간 바로(22.1-1·12) — 100보다 짧게 해 "바로" |
 | `--m-hover` | 140ms `--ease-out-quint` | 마우스 올림 떠오름·그늘 | 올림 150~200ms 관례, 자주 보므로 짧게 |
 | `--m-release` | 280ms(0.96 → 1.03 → 0.995 → 1) | 놓을 때 튕김 | 게임 버튼 트윈 0.2~0.4초(22.1-5), 스프링 느낌(22.1-6) |
-| `--m-pick` | 320ms `--ease-out-quint` | 고른 칸 노란 고리 퍼짐(0.92 → 1.16, 투명도 1 → 0) | 200~300ms대 상태 바뀜 |
+| `--m-pick` | 320ms `--ease-out-quint` | 고른 칸 노란 고리 퍼짐(0.92 → **1.10**, 투명도 1 → 0 — v13b: 1.16은 아래 설명 글을 약 0.2초 덮어 줄임) | 200~300ms대 상태 바뀜 |
 | `--m-enter` / `--m-stagger` | 360ms / 70ms | 시작 화면 덩어리 들어오기 / 덩어리 사이 | 들어오기 300ms 안팎(22.1-1), 덩어리 차례(22.1-3) |
 | `--m-enter-short` | 220ms(위로 8px) | 두 번째부터 다시 들어올 때 | 자주 보는 것은 짧게(22.1-1·2) |
 | `--m-letter` / `--m-letter-stagger` | 300ms / 28ms | 제목 글자 떨어짐 | 글자 8개 × 28 = 224ms 안에 모두 출발 |
@@ -2657,14 +2659,14 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
 | `.btn`(보조·노랑: `#btn-touch`·`#btn-home`·`#btn-resume`·`#btn-again`·`#btn-retry`) | `translateY(-2px)` + 아래 그늘 6 → 8px, 140ms. 아이콘 있으면 손 흔들기(−16° → 12° → 0, 420ms, 한 번) | `scale(.96)` + `--press-in`(지금 그대로), 70ms. 노란 버튼은 광택 띠 꺼짐(지금 그대로) | `.is-released` 280ms: 0.96 → 1.03 → 0.995 → 1. **튕기는 중에 다시 누르면 `.is-released`를 바로 지움**(끊김 없이 누름으로) | 지금 그대로(코발트 4px 바깥선, **움직임 없이 바로**) |
 | `.btn-big`(`#btn-camera`) | `translateY(-3px)` + 그늘 8 → 10px, 카메라 아이콘 셔터(0.75 → 1.15·−8° → 1, 360ms 한 번) | 같음 | 같음 | 같음 |
 | `.seg`(학년·소리·카메라 화면·난이도 칸) | **칸은 움직이지 않음**(E6). 안 고른 칸만 안쪽 흰 테두리 → **노란 3px + 흰 2px 안쪽 테두리**. Hard·Very Hard 별은 72° 돌며 1.15배 | `--press-in`(지금 그대로) — 크기·자리 그대로 | — | 같음 |
-| 고른 칸 바뀜(`aria-pressed`가 true가 되는 순간, `.just-picked` 420ms) | — | — | `::after` 고리(노랑 3px + 검정 2px 테 — 종이 위에서도 보이게)가 0.92 → 1.16으로 퍼지며 사라짐 320ms. Hard·Very Hard 별은 −144°·0.4배에서 돌아 들어옴(380ms, 둘째 별 60ms 늦게). 한 줄 설명(`#difficulty-desc`)은 바뀔 때 8px 밀려 들어옴(200ms, `.changed`) | — |
+| 고른 칸 바뀜(`aria-pressed`가 true가 되는 순간, `.just-picked` 420ms) | — | — | `::after` 고리(노랑 3px + 검정 2px 테 — 종이 위에서도 보이게)가 0.92 → **1.10**으로 퍼지며 사라짐 320ms(v13b, Review 29절 권장 3 — 1.16이면 아래 한 줄 설명을 약 0.2초 덮음). Hard·Very Hard 별은 −144°·0.4배에서 돌아 들어옴(380ms, 둘째 별 60ms 늦게). 한 줄 설명(`#difficulty-desc`)은 바뀔 때 8px 밀려 들어옴(200ms, `.changed`) | — |
 | `.pause-btn`(놀이 중 일시정지) | **바꾸지 않음**(놀이 화면 — M-d) | **바꾸지 않음** — `.is-pressed`를 붙이지 않고 눌린 모양은 지금처럼 `:active`(`#hud` 안이라 `#screens` 누름 처리기 밖, 코디네이터 판단 2026-12-02) | 없음 | 그대로 |
 | `.grab-card`(START·AGAIN, 손 확인·결과) | 상자 그대로. 안 겨냥일 때 안쪽 노란 5px 테두리(마우스만) | 상자 그대로(`:active` 변화 없음 — v6b M1) | — | 그대로 |
 | 겨냥(`.aimed`) | 지금의 `box-shadow` 노란 8px + 검정 3px 고리를 **`::after`로 옮겨** 1.1배·투명에서 1배로 "착" 조여짐(투명도 90ms, 크기 160ms `--ease-pop`). `.grab-card` 자신의 `box-shadow`는 안쪽 베벨만(E11 ⑥ 바깥 그림자 0 그대로) | | | |
 | `.word-btn`(복습표 단어) | 바꾸지 않음(글자 링크 모양) | | | |
 
 - **전환 속성**: `.btn`은 `transform`(280ms `--ease-pop` — 올림에서 내려올 때도 살짝 넘침)과 `box-shadow`(100ms)만 전환. 고르기 칸은 지금처럼 `box-shadow`만(배경·글자색 전환 금지 — review 22 R1).
-- **누름 클래스 붙이기**(`src/ui/motion.ts` `installPressFeedback(root)`, `Screens` 생성자에서 한 번): `#screens`에 `pointerdown`(캡처) → `closest('.btn, .seg')`(`.pause-btn`은 넣지 않음 — 놀이 화면 요소, 위 표)에 `.is-pressed`(그리고 `.is-released` 지움). `window`의 `pointerup`·`pointercancel`·`blur`와 `visibilitychange` → 모든 `.is-pressed`를 지우고 `.btn`이면 `.is-released`(움직임 끔이면 안 붙임)를 300ms. 화면이 바뀌어 요소가 없어져도 문제 없음(요소와 함께 사라짐). `pointerdown` 처리기는 `preventDefault`하지 않는다(클릭·포커스 그대로).
+- **누름 클래스 붙이기**(`src/ui/motion.ts` `installPressFeedback(root)`, `Screens` 생성자에서 한 번): `#screens`에 `pointerdown`(캡처) → `closest('.btn, .seg')`(코드 상수 `PRESSABLE = '.btn, .seg'` — `.pause-btn`은 넣지 않음: 놀이 화면 요소이고 `#hud` 안이라 이 처리기에 닿지 않음, 위 표·v13b Review 29절 권장 2)에 `.is-pressed`(그리고 `.is-released` 지움). `window`의 `pointerup`·`pointercancel`·`blur`와 `visibilitychange` → 모든 `.is-pressed`를 지우고 `.btn`이면 `.is-released`(움직임 끔이면 안 붙임)를 300ms. 화면이 바뀌어 요소가 없어져도 문제 없음(요소와 함께 사라짐). `pointerdown` 처리기는 `preventDefault`하지 않는다(클릭·포커스 그대로).
 - 고른 칸 바뀜(`.just-picked`)은 `screens.ts`의 각 `onclick`에서 새로 고른 칸에 붙인다(`motion.ts` `pulse(el, 'just-picked', 420)` — 클래스를 지웠다 다시 붙여 연달아 눌러도 다시 재생).
 
 #### 22.5-2 시작 화면 첫 진입 연출 (N2 ①, 시안 `compare/intro-frames-land.png`·`-port.png`, 영상 `video/new-start.gif`)
@@ -2698,6 +2700,7 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
   - 원·카드·`Word!`는 `animation-play-state: paused` — **그 자리에서 멈춤**(튀지 않음).
   - 셔터·흐르는 빛은 `animation: none`(꺼짐 — 반짝이는 중간에 멈춰 보이지 않게).
 - 화면이 바뀌면(`Screens.set`·`clear`) 타이머를 지운다. 움직임 끔(22.8)·움직임 줄이기면 `data-live`를 아예 켜지 않는다.
+- **결과 화면에도 같은 움직임 창**(v13b, Review 29절 권장 1 — `#btn-again` 흐르는 빛이 v6부터 끝없이 돌았음): `.screen-result`에 시작 화면과 **같은 방식**(`MotionWindow`·`data-live`/`data-rest`·`--m-play`)을 그대로 쓴다 — 들어올 때 `data-live` + 5000ms, 결과 화면 안 `pointerdown`·`keydown`이면 다시 5000ms, 끝나면 `data-rest`에서 `#btn-again` 흐르는 빛 꺼짐, 화면이 바뀌면 타이머 정리, 움직임 끔(`?test=1`, `&motion=1` 없음)·움직임 줄이기면 켜지 않음(시작 화면과 같음). 결과 화면의 들어오기 연출(22.5-6)은 그대로. 새 방식·새 토큰은 만들지 않는다.
 - 근거: WCAG 2.2.2 — 5초 안에 스스로 멈추면 "멈춤 수단"이 필요 없다(22.1-9). 누를 때 다시 움직이는 것은 사용자 동작이 일으킨 움직임(2.3.3 — 움직임 줄이기로 끔).
 
 #### 22.5-4 장식 카드 (N3 ①)
@@ -2740,7 +2743,7 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
 ### 22.6 접근성
 
 - **움직임 줄이기**(`prefers-reduced-motion: reduce`): v13의 모든 `animation`·`transform`·`transition`(올림·누름 크기·튕김·고리·별·들어오기·반복) 없음. 남는 것 = 색·그늘 바뀜(누름 `--press-in`, 올림 안쪽 노란 테두리, 고른 칸 코발트, 겨냥 고리 — 바로 나타남). JS는 `matchMedia`를 읽어 `.intro-*`·`data-live`·`.is-released`·`.just-picked`를 붙이지 않는다(바뀌면 다시 읽음, 17.7 렌더러와 같은 방식). 장식 카드·나눈 제목은 그 자리에 정지.
-- **WCAG 2.2.2**: 반복 움직임은 5초 창(N1 ①). 지금 흐르는 빛도 이 규칙 안으로 들어온다.
+- **WCAG 2.2.2**: 반복 움직임은 5초 창(N1 ①). 지금 흐르는 빛도 이 규칙 안으로 들어온다 — 시작 화면 `#btn-camera`, v13b부터 결과 화면 `#btn-again`도(22.5-3).
 - **깜빡임**: 초당 3회 넘는 깜빡임 없음(셔터 2.4초에 1번, 흐르는 빛 7초 주기).
 - **대비**: 배경색·글자색은 바뀌지 않는다(애니메이션은 `transform`·`opacity`만). 고른 칸 고리는 노랑 + 검은 테(종이 위 노랑만으로는 약함 — 시안에서 처음에 안 보여 고침). 들어오는 중 투명도가 1보다 작은 순간(최대 0.4초)은 "전환 중"이며 끝 모습의 대비는 모두 17.3 값 그대로.
 - **포커스**: `button:focus-visible` 코발트 4px 바깥선 그대로, 움직임 없음. 올림·누름 `transform`은 바깥선과 함께 움직여 어긋나지 않는다.
@@ -2789,7 +2792,7 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
   4. **0ms부터 누를 수 있음**: 페이지가 뜬 바로 뒤(연출 중) `[data-difficulty="hard"]`를 `page.evaluate`로 `click()` → `aria-pressed=true`.
   5. **고른 칸**: Hard를 누르면 그 칸에 `.just-picked`, 칸 사각형은 누르기 전과 같음(0px), 420ms 뒤 클래스 없음.
   6. **누름**: `#btn-touch` 위에서 `mouse.down()` → 바로 `.is-pressed`(클릭을 기다리지 않음), 120ms 뒤 계산된 `transform`이 `matrix(0.96, 0, 0, 0.96, 0, 0)`; 버튼 밖으로 옮겨 놓으면(`mouse.up()`) `.is-pressed` 없음·`.is-released` 생김, 300ms 뒤 `transform`이 `none`.
-  7. **움직임 창**: `page.clock.install()` 뒤 시작 화면 → `data-live`; `clock.runFor(5100)` → `data-rest`, `v13-spin`·`v13-bob` 애니메이션 `playState`가 `paused`; 시작 화면을 한 번 누르면 다시 `data-live`.
+  7. **움직임 창**: `page.clock.install()` 뒤 시작 화면 → `data-live`; `clock.runFor(5100)` → `data-rest`, `v13-spin`·`v13-bob` 애니메이션 `playState`가 `paused`; 시작 화면을 한 번 누르면 다시 `data-live`. (v13b) **결과 화면**: 터치로 한 판 → 결과 → `.screen-result[data-live]`, `#btn-again::after` 흐르는 빛이 돎; `clock.runFor(5100)` → `data-rest`, 흐르는 빛 `animation-name` `none`; 결과 화면을 누르면 다시 `data-live`·흐르는 빛 돎; 움직임 줄이기면 `data-live` 없음·흐르는 빛 없음.
   8. **다시 들어오기**: 터치로 한 판 → 결과 → 처음으로 → `.screen-start.intro-short`(`intro-full` 아님).
   9. **겨냥 고리**: 손 확인에서 `.grab-card`에 `aimed`를 붙여도 카드 사각형 그대로, `::after` 투명도 1로 감.
   10. **움직임 줄이기**: `reducedMotion: 'reduce'`면 `intro-*`·`data-live` 없음, v13 애니메이션 0, `#btn-touch`를 눌러도 계산된 `transform`이 `none`.
