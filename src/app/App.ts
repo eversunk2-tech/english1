@@ -922,12 +922,11 @@ export class App {
 
   /**
    * 결과 화면 축소판(spec 20.5·5.8): 그 판 장면에 맞힌 수만큼 켠 모습, 놀이 영역만 0.15배(가로)·0.17배(세로).
-   * 카메라 "크게"(전체 영상)면 놀이 중 배경을 그리지 않았으므로 축소판·문구도 없다(사용자 결정 "네, 숨기기").
+   * 카메라 방식(작게·크게·숨기기)과 상관없이 보인다(사용자 결정 "카메라 크게 놓고 해도 그림 안 숨기는 걸로 할게" — 앞 결정 "네, 숨기기"를 되돌림).
    */
   private bgThumb(correct: number): { svg: string; lit: number; total: number } | null {
     const sc = this.scene;
     if (!sc) return null;
-    if (this.mode === 'camera' && this.camView === 'large') return null;
     const { W, H } = this.vp;
     const k = H > W ? PLAY_BG.THUMB_SCALE.port : PLAY_BG.THUMB_SCALE.land;
     const total = PLAY_BG.SCENES[0]!.spots.length;

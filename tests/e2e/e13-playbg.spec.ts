@@ -231,35 +231,4 @@ test.describe('E13 ⑤ 가짜 카메라', () => {
     expect(z[2]!).toBeGreaterThan(z[1]!);
     expect(z[3]!).toBeGreaterThan(z[2]!);
   });
-  test('크게 한 판 → 결과에 축소판·문구 없음, 작게·숨기기 → 있음', async ({ page }) => {
-    test.setTimeout(CAMERA_TEST_TIMEOUT_MS * 3);
-    for (const [cv, shown] of [['large', false], ['small', true], ['hidden', true]] as const) {
-      await page.goto(`./?test=1&clock=manual&seed=3&camview=${cv}`);
-      await page.click('#btn-camera');
-      await expect.poll(async () => page.evaluate(() => window.__eg?.state().screen), { timeout: 30_000 }).toBe('handcheck');
-      await page.click('#start-card');
-      await step(page, 3100);
-      // 가짜 카메라엔 손이 없다 — 문제를 모두 놓치며(맞힌 0개) 끝까지 간다. 3초마다 자동 멈춤이 걸리면 [계속하기]로 이어 간다.
-      await stepUntil(page, (st) => st.screen === 'result', {
-        chunk: 200,
-        maxMs: 120_000,
-        between: async () => {
-          if ((await state(page)).screen !== 'paused') return;
-          await page.click('#btn-resume');
-          await step(page, 3100);
-        },
-      });
-      await expect(page.locator('#result-correct')).toBeVisible();
-      if (shown) {
-        await expect(page.locator('#bg-done')).toBeVisible();
-        await expect(page.locator('#bg-done')).toContainText('오늘 완성한 그림');
-        await expect(page.locator('#bg-done-count')).toHaveText('0 / 10');
-      } else {
-        await expect(page.locator('#bg-done')).toHaveCount(0);
-        await expect(page.locator('#bg-done-count')).toHaveCount(0);
-        await expect(page.locator('.screen-result')).not.toContainText('오늘 완성한 그림');
-        await expectNoScroll(page, 'large');
-      }
-    }
-  });
 });
