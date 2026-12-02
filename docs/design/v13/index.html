@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v13 움직임 시안 모음</title>
+<style>
+:root{--paper:#f3ead8;--paper-2:#fffdf7;--ink:#141414;--yellow:#ffd400;--cobalt:#2b4bff}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all}
+header{padding:24px 16px;border-bottom:4px solid var(--ink);background:var(--yellow)}
+h1{margin:0;font-size:30px;letter-spacing:-.02em} main{max-width:1240px;margin:0 auto;padding:16px}
+section{margin:28px 0;padding:16px;background:var(--paper-2);border:3px solid var(--ink);border-radius:10px;overflow-x:auto}
+h2{margin:0 0 8px;font-size:20px} img,video{display:block;max-width:100%;height:auto;border:2px solid var(--ink)} a{color:var(--cobalt);font-weight:700}
+.big{display:inline-block;margin:8px 0;padding:12px 20px;border:3px solid var(--ink);border-radius:10px;background:var(--yellow);color:var(--ink);text-decoration:none;font-size:20px;font-weight:900}
+table{border-collapse:collapse;font-size:14px} td,th{border:1px solid var(--ink);padding:4px 8px;text-align:left;vertical-align:top}
+</style></head><body>
+<header><h1>Catch the Word! — v13 시안: 버튼 움직임 + 첫 화면 모션그래픽</h1>
+<p>spec 초안 <a href="spec-draft.md">spec-draft.md</a>(22절 [추천 — 사용자 승인 전], 갈림길 14.12 N1~N7). 지금 빌드(HEAD 3fc4e22) 위에 <a href="v13.css">v13.css</a>와 <a href="mock-v13.js">mock-v13.js</a>를 덧씌운 모습. 문구·판정·놀이 화면은 그대로. 외부 요청 0(글꼴·이미지·라이브러리 없음).</p>
+<a class="big" href="demo.html">▶ 움직이는 시안 열기(demo.html)</a>
+<p>demo.html: 열면 첫 진입 연출이 재생됩니다. 고르기 칸·버튼을 마우스로 올려 보고 눌러 보세요. 아래 오른쪽 "시안 조작"에서 다시 재생·두 번째부터(짧게)·지금 모습(v13 끄기). 5초 동안 아무것도 안 하면 반복 움직임이 멈춥니다(누르면 다시 5초).</p>
+</header>
+<main>
+<section><h2>영상 — 지금(왼쪽) vs v13(오른쪽), 1180×820, 8초</h2>
+<video src="video/now-vs-new.mp4" controls loop muted playsinline></video>
+<p>v13만 크게: <a href="video/new-start-1180x820.mp4">new-start-1180x820.mp4</a> · <a href="video/new-start.gif">new-start.gif</a></p></section>
+
+<section><h2>첫 진입 연출 프레임 — 가로(0·150·300·450·600·800·1000·1400ms)</h2>
+<a href="compare/intro-frames-land.png"><img loading="lazy" src="compare/intro-frames-land.png" alt="첫 진입 연출 프레임 가로"></a>
+<p>세로: <a href="compare/intro-frames-port.png">intro-frames-port.png</a> · 두 번째부터(짧게, 0·80·160·300ms): <a href="compare/short-frames-land.png">가로</a> · <a href="compare/short-frames-port.png">세로</a></p></section>
+
+<section><h2>시작 화면 — 지금 vs v13(3초 시점)</h2>
+<a href="compare/compare-start-land.png"><img loading="lazy" src="compare/compare-start-land.png" alt="시작 화면 가로 지금 vs v13"></a>
+<p><a href="compare/compare-start-port.png">세로 820×1180</a> · <a href="compare/start-1024x768.png">1024×768</a> · <a href="compare/start-768x1024.png">768×1024</a> · <a href="compare/start-reduced.png">움직임 줄이기</a> · 화면 4종 × 학년 3 × 난이도 4 맞춤 재기 48/48(<a href="capture-meta.json">capture-meta.json</a>)</p></section>
+
+<section><h2>버튼 — 보통 · 마우스 올림 · 누르는 중 · 놓은 뒤 100ms · 칸 올림 · 고른 뒤 110ms · 600ms (지금 vs v13)</h2>
+<a href="compare/buttons-now-vs-new.png"><img loading="lazy" src="compare/buttons-now-vs-new.png" alt="버튼 상태 지금 vs v13"></a>
+<p>고르기 칸은 칸 자체가 움직이지 않습니다(판정·재기). 올림 = 안쪽 노란 테두리, 고를 때 = 노란 고리가 퍼지며 사라짐.</p></section>
+
+<section><h2>다른 화면 들어오기</h2>
+<a href="compare/screens-land.png"><img loading="lazy" src="compare/screens-land.png" alt="손 확인·겨냥·일시정지"></a>
+<p><a href="compare/screens-port.png">세로</a></p>
+<a href="compare/result-frames-land.png"><img loading="lazy" src="compare/result-frames-land.png" alt="결과 들어오기"></a>
+<p><a href="compare/result-frames-port.png">세로</a></p></section>
+
+<section><h2>재 본 것</h2>
+<table>
+<tr><th>무엇</th><th>결과</th></tr>
+<tr><td>시작 화면 맞춤(스크롤 없음·창 안·난이도 한 줄·높이 ≥ 56·제목 낱말 안 줄바꿈 없음)</td><td>48 / 48</td></tr>
+<tr><td>움직임 줄이기 때 v13 애니메이션</td><td>0개</td></tr>
+<tr><td>진입 2초 rAF 간격(맥 Chromium, CPU 1배·4배)</td><td>중앙값 16.7ms, 33ms 넘는 프레임 0 — <a href="perf.json">perf.json</a></td></tr>
+<tr><td>demo.html을 file://로 열기</td><td>외부 요청 0, 콘솔 오류 0</td></tr>
+</table></section>
+</main></body></html>

@@ -26,6 +26,7 @@
 > v11c 놀이 배경 검증(2026-12-02, 26절) 판정: **통과** — 반드시 수정 0건, 권장 2건(일시정지 중 켜짐, 관람차 층 크기·칸 기울기). Build가 다르게 한 ①~⑧ 모두 타당.
 > v11c 수정 재검증(2026-12-02, 27절) 판정: **통과** — 반드시 수정 0건, 권장 1건(E13 ⑤에 맞힌 수 > 0인 크게 판 추가). 크게 판 축소판 숨김·켜짐 보류 모두 의도대로.
 > v12 장갑 손 작게·카드 뒤·비침 검증(2026-12-02, 28절) 판정: **통과** — 반드시 수정 0건, 권장 3건(spec 비침 숫자·두 손 겹침 문장 맞추기, 비침 색 미리 만들어 두기, START 사각형 읽기 하나로). Build가 다르게 한 ①~⑤ 모두 타당.
+> v13 버튼 움직임·첫 화면 모션 검증(2026-12-02, 29절) 판정: **통과** — 반드시 수정 0건, 권장 3건(결과 화면 AGAIN 흐르는 빛도 5초 창에, `.pause-btn` 죽은 선택자 정리, 고른 칸 고리가 설명 글을 잠깐 덮음). Build가 다르게 한 ①~④ 모두 타당.
 
 반드시 수정할 것은 3건이다(앱 버그 1, spec 12.2 위반 1, 문항 데이터 1). 나머지 동작(점수, 판정, 배치, 개인정보, 배포 설정)은 spec과 맞았다.
 
@@ -1473,4 +1474,58 @@ git diff로 본 변경 내용:
 ### 28.8 사람 확인 남은 것
 - 12.4-18 ①~⑤ 그대로(책상 앞 태블릿 40~60cm·전자칠판 1.5~2m: 장갑 크기·비침 느낌, 판정 고리가 낱말 글자를 가리는지, 두 손, 결과 AGAIN, `?debug=1` fps). 찍은 화면에서는 고리(반지름 14)가 글자 한 자 정도를 덮는다 — 불편한지 사람 확인.
 - 일시정지 창 아래에 손이 있으면 장갑은 창에 가려 고리만 보임(spec 표대로) — 아이가 손 자리를 아는지 함께 본다.
+
+---
+
+## 29. v13 버튼 움직임·첫 화면 모션 검증 (2026-12-02)
+
+- 작성: Review 서브에이전트(지침 `docs/briefs/review-brief-v13-motion.md`). 기준 spec 22절(22.4·22.5·22.8·22.9·22.10), 시안 `docs/design/v13/`.
+- 임시 파일·그림: `/private/tmp/claude-501/-Users-sungchul-Desktop-play2-----/a681e206-8442-4a96-9efa-0cd27fdbc5aa/scratchpad/review-v13/` (`dist/` 따로 빌드, `cap.cjs` 찍기, `shots/` 낱장, `compare/` 모음, `check.log`). 서버(4206)는 끝나고 껐다.
+
+### 29.1 판정: **통과**
+반드시 수정 0건, 권장 3건. 판정·문구·화면 흐름·놀이 화면은 바뀌지 않았고, 움직임은 spec 22절과 시안대로 나온다.
+
+### 29.2 직접 돌린 것
+| 명령 / 검사 | 결과 |
+|---|---|
+| `E2E_PORT=4205 npm run check; echo "EXIT=$?"` (파이프 없이) | **EXIT=0**. 타입 검사 통과 / 단위 **289 통과, 1 건너뜀**(파일 25 + 1 건너뜀) / `check:data` 위반 0건 / e2e **240 통과**(3.0분) — Build 보고 숫자와 같음 |
+| `git status`, `git diff --stat` | 고친 파일 = `src/app/App.ts`(+3줄 `data-motion`)·`src/app/params.ts`(`motion`)·`src/main.ts`(import 한 줄)·`src/styles.css`(광택 알약만)·`src/ui/screens.ts` + 새 `src/motion.css`·`src/ui/motion.ts` + 테스트(`e11` 덧붙임·새 `e14`·`params.test`·새 `motion.test`). `spec.md`는 Plan 몫. `src/game/*`·`src/hand/*`·`src/render/*`·`strings.ts`·`config.ts`·`hud.ts`·`index.html` **변경 0** — 22.8 범위 안 |
+| scratchpad 빌드 + Playwright로 화면 4종(1180×820·820×1180·1024×768·768×1024) 찍기 | 첫 진입 0·150·300·600·1000ms 프레임, 끝 모습, 5초 쉼, 버튼 상태 9가지, 손 확인·겨냥·일시정지·결과·다시 들어오기·움직임 줄이기. 외부 요청 0, 페이지 오류 0 |
+
+### 29.3 코드 검토
+- **판정 상자 그대로**: `.grab-card`·`.seg` 자신에는 `transform` 애니메이션·전환이 없다(움직임은 `::after` 고리·안쪽 별·아이콘만). 손 확인 START는 `v13-fade`(투명도)만 — 들어오는 중(100ms)과 끝난 뒤의 `getBoundingClientRect`가 두 방향 모두 **같음**을 직접 쟀다. 그래서 v12 START 비침 캐시(`App.startCardRect`, 화면 바뀔 때 잼)가 연출 중에 재도 맞다. 결과 AGAIN은 `.result-summary`의 직접 자식이고 `> .grab-card` 규칙이 `v13-rise`를 `v13-fade`로 덮어(같은 특이도, 뒤 규칙) 투명도만. 부모(`.result-summary`·`.screen-result`·`.screen-handcheck`)는 움직이지 않는다. 겨냥 고리를 `::after`로 옮긴 뒤에도 카드 사각형 같음(E14 ⑨·E11 ⑥ 통과). `.grab-card`·`.seg`에 더한 `position: relative`는 원래 static이라 배치 변화 없음.
+- **E6**: 테스트 모드는 `data-motion='off'`라 지금과 같은 재기, 움직임을 켠 끝 모습도 끔 모습과 0.5px 안(E14 ③). 장식 상자는 `inset:0; overflow:hidden`이라 화면 밖으로 안 나감. 화면 4종에서 장식 카드가 버튼·글·칸과 겹치는 곳 0(768×1024에서 하늘 카드가 "the" 글자 **상자** 위쪽 14px에 닿지만 글자 획과는 안 닿음 — 시안 `new-start-768x1024.png`와 같은 자리), 스크롤 없음.
+- **0ms부터 누름**: 어디에도 `pointer-events: none`은 장식(`.start-deco`·`::before`·`::after`)뿐. 들어오는 덩어리는 투명도 0에서 시작해도 클릭을 받는다(E14 ④ — 페이지가 뜬 바로 뒤 Hard 클릭 → `aria-pressed=true`).
+- **5초 창**: `MotionWindow`가 5000ms 뒤 `data-rest` → 원(`v13-spin`)·카드 4장(`v13-bob`)·`Word!`(`v13-word-breathe`) `paused`, 셔터·흐르는 빛은 목록에서 사라짐(`animation: none`)을 화면 4종에서 직접 확인. 시작 화면 안 `pointerdown`·`keydown`(캡처) → 다시 `live`(E14 ⑦). `set()`·`clear()` 첫 줄에서 `stopMotion()` → 타이머 정리(놀이로 갈 때 `clear()`, 나머지는 `set()`을 지남). 처리기는 패널에 붙어 패널과 함께 버려짐 — 누수 없음. 단위 테스트도 `stop()` 뒤 타이머 0. 두 번째 진입(결과 → 처음으로)은 `intro-short`(가로·세로 직접 확인, E14 ⑧).
+- **iPad Safari**: 올림 모양(떠오름·노란 테두리·아이콘 몸짓)은 모두 `(hover: hover) and (pointer: fine)` 안. 누름은 `#screens` 캡처 `pointerdown`에서 바로 `.is-pressed`(`preventDefault` 없음), `window`의 `pointerup`·`pointercancel`·`blur`·`visibilitychange`에서 해제 — 스크롤이 시작되면 브라우저가 `pointercancel`을 보내므로 눌린 모양이 남지 않는다. 실제 기기 느낌은 사람 확인(12.4-19).
+- **움직임 줄이기·테스트 모드**: 모든 `transform`·`animation`·`transition`은 `(prefers-reduced-motion: no-preference)` 안, 색·그늘·고리(상태)는 밖. JS도 `reducedMotion()`이면 `intro-*`·`data-live`·`is-released`·`just-picked`를 안 붙임. 직접 연 결과: 줄이기면 애니메이션 0개, 클래스 없음(가로·세로). `?test=1`이면 `off`, `?test=1&motion=1`만 `on`, 보통 주소는 언제나 `on`(`?motion=1` 혼자는 뜻 없음 — 단위 테스트 6가지) — 기존 `?test=1` 규칙과 같음.
+- **움직이는 속성**: 키프레임 23개 모두 `transform`·`opacity`만(E14 ②가 실제 애니메이션 목록으로 검사). `filter`·`will-change`·`box-shadow` 애니메이션 없음(그늘은 짧은 `transition`만, 지금도 있던 것).
+- **접근성**: `h1 aria-label="Catch the Word!"`, 글자 span은 `span.tw[aria-hidden]` 안, `textContent` 그대로(E1). 장식 `aria-hidden`. 포커스 바깥선은 움직임 없이 바로(`btn-8-focus`). 배경·글자색은 바뀌지 않아 대비 그대로(E11 ① 통과, 광택 알약도 배경은 노랑 그대로).
+- **외부 요청 0**(E14 ⑪, 찍기 스크립트 감시도 0). **v11~v12 회귀**: 버튼 베벨(E11 ⑥ 바깥 그림자 0, 올림 상태 포함), 카메라 화면 고르기(E12), 배경(E13), 장갑 손(캔버스 코드 변경 0) 모두 통과.
+
+### 29.4 Build가 spec과 다르게 한 것 — 판정
+1. **`Word!` 숨쉬기를 `.accent > .tw`에** — **타당**. 세로 화면에서 `.accent`는 `display: block`(줄 전체 너비)이라 거기에 회전을 주면 줄 가운데를 축으로 돌아 글자가 크게 흔들린다. `.tw`는 낱말 크기 inline-block이라 축이 낱말 가운데. 또 `.ch`의 `v13-letter-slam`과 다른 요소라 `transform`이 서로 덮지 않는다.
+2. **5초 쉼을 `--m-play` 변수로** — **타당**. `intro-full[data-live]` 규칙들이 `animation` 줄임말을 다시 쓰면 재생 상태가 `running`으로 되돌아가, 특이도가 낮은 `[data-rest]` 규칙의 `paused`가 지는 문제를 변수로 피했다. 실제로 첫 진입 화면에서도 5초 뒤 `paused`가 됨을 확인(시안 규칙 그대로였으면 안 멈춤).
+3. **`#btn-camera` 들어오기 fill `backwards`** — **타당**. `both`(forwards 포함)면 끝난 애니메이션의 `transform: none`이 일반 선언보다 앞서 올림·누름 `transform`을 계속 덮는다. `backwards`로 시작 전(620ms 지연 동안) 모습만 잡고 끝나면 풀린다. 직접 잰 값: 1.4초 뒤 마우스 올림 `matrix(1,0,0,1,0,-3)`.
+4. **올림 그늘에 `:not(.is-pressed):not(:active)`** — **타당**. 올림 규칙이 파일에서 뒤에 있고 특이도가 같아, 마우스로 누를 때 눌린 그늘(`--press-in`)을 올림 그늘이 이기게 된다. 덧붙인 조건으로 누르는 순간 눌림이 보인다(`btn-2-press`).
+
+- 코디네이터 판단(일시정지 버튼은 `.is-pressed` 대상에서 빼고 `:active` 그대로): 코드에서 누름 처리기가 `#screens`에만 붙고 `root.contains(b)` 검사가 있어 `#hud` 안 `.pause-btn`에는 `.is-pressed`가 붙지 않는다 — 판단대로 동작(권장 2는 이름 정리뿐).
+
+### 29.5 시안과 비교 (그림 `/private/tmp/claude-501/-Users-sungchul-Desktop-play2-----/a681e206-8442-4a96-9efa-0cd27fdbc5aa/scratchpad/review-v13/compare/`)
+- `intro-land.png`·`intro-port.png`·`intro-s-land.png`·`intro-s-port.png`: 0·150·300·600·1000ms·끝·5초 쉼. 시안 `compare/intro-frames-land.png`와 차례가 같다 — 150ms 원과 "Cat" 글자, 300ms 고르기 판, 600ms `Word!` 쾅·카드·카메라 버튼, 1000ms 안내·개인정보까지. 끝 모습은 시안 `new-start-768x1024.png`와 칸마다 같음(카드는 떠다니다 멈춘 자리만 조금 다름).
+- `buttons.png`: 보통·올림(2px 떠오름·그늘 깊어짐)·누름(0.96·눌린 그늘·알약 꺼짐 없음은 보조 버튼이라)·놓은 뒤 100ms·Hard 칸 올림(노란 안쪽 테두리·별 돌기)·고른 뒤 110ms(고리 퍼짐·설명 밀림)·고른 뒤·카메라 올림(3px)·키보드 포커스. 시안 `compare/buttons-now-vs-new.png`와 같은 모습.
+- `screens-land.png`·`screens-port.png`: 손 확인 100ms(안내 스티커 톡, START 투명도만), 겨냥 고리(조여진 뒤), 일시정지 창 70ms, 결과 0·120·240·끝(점수 쾅 → 왼쪽 묶음 → 복습표), 다시 들어오기 0·80·300ms, 움직임 줄이기. (겨냥 60ms 칸은 찍는 스크립트가 START 들어오기까지 60ms로 되감아 START가 옅게 나온 것 — 앱 모습 아님.)
+- 소감: "착, 착, 쾅!" 차례가 분명하고 마지막에 카메라 버튼으로 눈이 간다. 1초 안에 끝나고 다시 들어올 때는 0.3초라 기다리는 느낌이 없다.
+
+### 29.6 반드시 수정
+- 없음.
+
+### 29.7 권장 (배포를 막지 않음)
+1. **결과 화면 `#btn-again` 흐르는 빛도 5초 창에(Plan 몫 판단)** — `src/styles.css:795` `#btn-again::after`는 7초마다 끝없이 돈다. 22.5-3의 쉼은 시작 화면(`#btn-camera`)에만 있어, 22.6 "지금 흐르는 빛도 이 규칙(2.2.2) 안으로"가 결과 화면에서는 아직 아니다(v6부터 있던 것, v13이 만든 회귀는 아님). 결과 화면에도 같은 `MotionWindow`를 걸거나, spec에 "결과 화면은 대상 밖"을 적는 것 중 Plan이 정하면 된다.
+2. **`.pause-btn` 죽은 선택자 정리** — `src/ui/motion.ts:58` `PRESSABLE`에 `.pause-btn`이 있지만 처리기가 `#screens`에만 붙어 결코 맞지 않는다. 코디네이터 판단(일시정지는 `:active` 그대로)과 결과는 같으니, Plan이 22.5-1을 고친 뒤 이름에서 빼 두면 읽는 사람이 헷갈리지 않는다.
+3. **고른 칸 고리가 설명 글을 잠깐 덮음(아주 작음)** — `src/motion.css:161` `.seg::after`(안쪽 −5px, 노랑 3 + 검정 2px)가 1.16배로 퍼질 때 난이도 칸 바로 아래 `#difficulty-desc` 글 위를 약 0.2초 지나간다(`compare/pick-zoom.png`). 사라지는 중이라 읽기 방해는 거의 없지만, 거슬리면 난이도 칸만 퍼짐을 1.10배로 줄이는 정도. 사람 확인 때 함께 본다.
+
+### 29.8 사람 확인 남은 것
+- spec 12.4-19 ①~⑦ 그대로: iPad Safari·안드로이드에서 손가락이 닿는 순간 눌림·뗄 때 튕김·밀어 낼 때 눌림 해제, iPad 올림 모양이 남지 않는지(트랙패드 iPad는 보이는지), 첫 진입 1초 느낌, `?debug=1` fps(시작 화면·놀이), 5초 뒤 멈춤이 어색하지 않은지, 기기 "동작 줄이기", 장식 카드를 누르려 하지 않는지.
+- 여러 손가락: 한 손가락을 떼면 다른 손가락으로 누르고 있는 버튼의 눌림도 함께 풀린다(`motion.ts:75` `up`이 모든 `.is-pressed`를 지움). 클릭 동작에는 영향 없고 모양만 — 교실에서 두 아이가 동시에 누를 때 거슬리는지 본다.
 

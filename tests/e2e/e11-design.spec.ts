@@ -155,6 +155,19 @@ test('E11 ③ 움직임 줄이기: 흐르는 빛 없음(보통 때는 있음)', 
   // 버튼 누름 전환도 없음
   const tr = await page.evaluate(() => getComputedStyle(document.getElementById('btn-camera')!).transitionDuration);
   expect(tr.split(',').every((t) => parseFloat(t) === 0)).toBe(true);
+
+  // v13(spec 22.9): 움직임을 켠 테스트 주소(?test=1&motion=1)에서도 움직임 줄이기면 v13 애니메이션 0, 전환 0
+  await page.goto('./?test=1&motion=1');
+  await page.waitForSelector('#btn-camera');
+  await page.click('[data-difficulty="hard"]');
+  const v13 = await page.evaluate(() =>
+    document.getAnimations().filter((a) => a instanceof CSSAnimation && a.animationName.startsWith('v13-')).map((a) => (a as CSSAnimation).animationName),
+  );
+  expect(v13).toEqual([]);
+  for (const sel of ['#btn-touch', '.seg']) {
+    const d = await page.evaluate((s) => getComputedStyle(document.querySelector(s)!).transitionDuration, sel);
+    expect(d.split(',').every((t) => parseFloat(t) === 0), `${sel} ${d}`).toBe(true);
+  }
 });
 
 test('E11 ④ 고른 칸과 안 고른 칸은 색만이 아니라 그림자 모양도 다르다', async ({ page }) => {
@@ -309,6 +322,12 @@ test('E11 ⑥ v11 버튼에 바깥 받침(오른쪽 아래 그림자) 없음 ⑦
   await page.waitForSelector('.screen-start');
   await expectNoOuterShadow(page, '시작');
   await expectNoShadow(page, ['.subtitle']);
+  // v13(spec 22.9): 마우스를 #btn-touch·Hard 칸 위에 올린 상태에서도 바깥 그림자 0
+  for (const sel of ['#btn-touch', '[data-difficulty="hard"]']) {
+    await page.hover(sel);
+    await page.waitForTimeout(200);
+    await expectNoOuterShadow(page, `시작(${sel} 올림)`);
+  }
   // 누르는 순간(:active)도 바깥 그림자 없음 — 마우스를 누른 채로 잰다
   const b = (await page.locator('#btn-touch').boundingBox())!;
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);

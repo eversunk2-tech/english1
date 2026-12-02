@@ -51,4 +51,13 @@ describe('params (spec 11·12.2)', () => {
     expect(parseParams('?test=1&scene=Space').scene).toBe(null);
     expect(parseParams('?test=1').scene).toBe(null);
   });
+
+  it('v13 ?motion=1은 ?test=1이 함께 있을 때만 true(spec 22.8)', () => {
+    expect(parseParams('?motion=1').motion).toBe(false);
+    expect(parseParams('?test=1').motion).toBe(false);
+    expect(parseParams('?test=1&motion=1').motion).toBe(true);
+    expect(parseParams('?motion=1&test=1').motion).toBe(true);
+    expect(parseParams('?test=1&motion=0').motion).toBe(false);
+    expect(parseParams('').motion).toBe(false);
+  });
 });

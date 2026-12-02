@@ -166,7 +166,10 @@ export class App {
     this.stage = new CanvasLayer(this.els.stage);
     this.cursorLayer = new CanvasLayer(this.els.cursor);
     this.hud = new Hud(this.els.hud, () => this.userPause());
-    this.screens = new Screens(this.els.screens);
+    // v13(spec 22.8): ?test=1이면 저절로 움직이는 연출을 끈다(?test=1&motion=1이면 켬) — 재기가 흔들리지 않게
+    const motion = !(params.test && !params.motion);
+    this.els.app.dataset.motion = motion ? 'on' : 'off';
+    this.screens = new Screens(this.els.screens, { motion });
     this.pointer = new PointerInput(this.els.app, () => this.processPointer());
     this.camera = new Camera(this.els.video);
     this.band = params.band ?? GAME.DEFAULT_BAND;

@@ -51,7 +51,6 @@
   --base-3: inset 0 -8px 0 rgba(20, 20, 20, 0.2); /* 큰 버튼·START/AGAIN */
   --press-in: inset 0 4px 0 rgba(20, 20, 20, 0.28); /* 누르는 순간·고른 칸: 위 안쪽 그늘(눌려 들어감) */
   /* 노란 버튼 위 광택 띠(흰 50%, 위 20%) — 배경색은 그대로 노랑 */
-  --gloss-strip: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) 50% 5px / calc(100% - 16px) 20% no-repeat;
   --press-scale: 0.96;
 
   /* 간격(4px 단위) */
@@ -743,16 +742,33 @@ button:focus-visible {
   box-shadow: var(--press-in);
 }
 
-/* 노란 버튼: 위 광택 띠 + 안쪽 밝은 테두리. 배경색은 노랑 그대로(대비 재기 같음), 누르면 광택 띠 꺼짐 */
+/* 노란 버튼: 위 광택 알약(v13, spec 22.5-7 ②) + 안쪽 밝은 테두리. 배경색은 노랑 그대로(대비 재기 같음), 누르면 알약 꺼짐 */
 .btn-primary {
-  background: var(--gloss-strip), var(--yellow);
+  position: relative;
+  background: var(--yellow);
   color: var(--ink);
   box-shadow: var(--ring-in), var(--base-2);
 }
 
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 5px;
+  height: 20%;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
 .btn-primary:active {
-  background: var(--yellow);
   box-shadow: var(--press-in);
+}
+
+.btn-primary:active::before,
+.btn-primary.is-pressed::before {
+  opacity: 0;
 }
 
 .btn-ghost {

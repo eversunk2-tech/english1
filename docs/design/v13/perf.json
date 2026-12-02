@@ -1,0 +1,27 @@
+{
+  "note": "맥 Chromium(헤드리스) 시작 화면 진입 2초 동안 rAF 간격(ms). cpu4x = CPU 4배 느리게(보급형 태블릿 흉내, 근사). 실제 iPad 확인은 사람 확인 몫.",
+  "now-cpu1x": {
+    "frames": 120,
+    "median": 16.7,
+    "p95": 16.8,
+    "over33": 0
+  },
+  "now-cpu4x": {
+    "frames": 120,
+    "median": 16.7,
+    "p95": 16.8,
+    "over33": 0
+  },
+  "new-cpu1x": {
+    "frames": 120,
+    "median": 16.7,
+    "p95": 16.8,
+    "over33": 0
+  },
+  "new-cpu4x": {
+    "frames": 121,
+    "median": 16.7,
+    "p95": 16.8,
+    "over33": 0
+  }
+}

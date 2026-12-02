@@ -1,0 +1,633 @@
+/*
+ * v13 움직임(spec 22절) — 버튼 움직임 + 시작 화면 모션그래픽 + 화면 들어오기.
+ * 시안 docs/design/v13/v13.css를 기준으로 다시 씀. styles.css 다음에 불러온다(main.ts).
+ * 규칙
+ *  - 움직이는 속성은 transform·opacity뿐(M-c). filter·blur·box-shadow 애니메이션·will-change 없음.
+ *  - 판정·재기 상자(.grab-card, .seg)는 자기 transform·크기·자리를 바꾸지 않는다 — 안쪽 아이콘·::after만(M-a).
+ *  - 시간에 따라 저절로 움직이는 것(첫 진입·다시 들어오기·반복·다른 화면 들어오기)은 #app[data-motion='on'] 안에만(22.8).
+ *    사용자 동작에 대한 반응(올림·누름·튕김·고른 칸 고리·설명 밀림·겨냥 고리)은 테스트 모드에서도 켠다.
+ *  - 움직임 줄이기(prefers-reduced-motion: reduce)면 v13 움직임 0: transform·animation·transition은 모두
+ *    (prefers-reduced-motion: no-preference) 안에 둔다. 색·그늘·고리 표시(상태)는 밖에 둬서 그대로 보인다(22.6).
+ *  - 놀이 중 화면(설명 띠·카드·HUD·.pause-btn)은 바꾸지 않는다(M-d).
+ */
+:root {
+  /* 시간(22.4) */
+  --m-press: 70ms; /* 누르는 순간(눌려 들어감) */
+  --m-hover: 140ms; /* 마우스 올림 */
+  --m-release: 280ms; /* 놓을 때 튕겨 돌아옴 */
+  --m-pick: 320ms; /* 고른 칸 바뀜 고리 */
+  --m-enter: 360ms; /* 덩어리 하나가 들어오는 시간 */
+  --m-enter-short: 220ms; /* 다시 들어올 때(두 번째부터) */
+  --m-letter: 300ms; /* 제목 글자 하나 */
+  --m-stagger: 70ms; /* 덩어리 사이 */
+  --m-letter-stagger: 28ms; /* 글자 사이 */
+  /* 이징 */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1); /* 들어오기·올림·고리(감속) */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* 스티커 붙이기·튕김(넘침) — 지금 토큰 그대로 */
+  --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1); /* 숨쉬기·떠다니기 반복 */
+  /* 움직임 크기 */
+  --m-lift: -2px; /* 올림: 보조 버튼 2px 떠오름 */
+  --m-lift-big: -3px; /* 큰 버튼 3px */
+  --m-rise: 18px; /* 들어오기 거리 */
+}
+
+/* ═════════════ A. 늘 있는 것(모양·상태) — 움직임 줄이기에서도 그대로 ═════════════ */
+
+/* 시작 화면 장식: 빈 낱말 카드 4장(글자 없음 — 문항 낱말을 힌트로 쓰지 않음, 22.5-4).
+   화면 크기 상자 안에만(E6 "모든 자식이 창 안"), 그리드 칸을 차지하지 않음, 누를 수 없음 */
+.screen-start > .start-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.start-deco .dc {
+  position: absolute;
+  width: var(--w, 120px);
+  height: calc(var(--w, 120px) * 0.5);
+  border: var(--line) solid var(--ink);
+  border-radius: var(--r-2);
+  background: var(--paper-2);
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    inset 0 -6px 0 rgba(20, 20, 20, 0.14);
+  transform: rotate(var(--r, 0deg));
+}
+
+/* "가려진 낱말" 막대 두 줄(낱말 + 뜻) — 놀이 카드와 같은 생김새, 읽을 글자는 없음 */
+.start-deco .dc::before {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 30%;
+  height: 20%;
+  border-radius: 99px;
+  background: var(--ink);
+}
+
+.start-deco .dc::after {
+  content: '';
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  top: 60%;
+  height: 10%;
+  border-radius: 99px;
+  background: var(--ink-2);
+  opacity: 0.55;
+}
+
+.start-deco .dc.y {
+  background: var(--yellow);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.55),
+    inset 0 -6px 0 rgba(20, 20, 20, 0.14);
+}
+
+.start-deco .dc.c {
+  background: #a8e6ff;
+}
+
+/* 잡은 카드 하나: 초록 + 노란 ✓ 동그라미(놀이의 정답 카드와 같은 말) */
+.start-deco .dc.g {
+  background: var(--green);
+}
+
+.start-deco .dc.g > b {
+  position: absolute;
+  right: -12%;
+  top: -22%;
+  width: 34%;
+  aspect-ratio: 1;
+  border: var(--line) solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+}
+
+.start-deco .dc.g > b::before {
+  content: '';
+  position: absolute;
+  left: 30%;
+  top: 22%;
+  width: 26%;
+  height: 46%;
+  border: solid var(--ink);
+  border-width: 0 4px 4px 0;
+  transform: rotate(40deg);
+}
+
+/* 자리(가로): 빈 곳 — 오른쪽 위, 오른쪽 위 안쪽, 오른쪽 아래, 가운데 아래 */
+.start-deco .dc1 { --w: 17vmin; --r: 8deg; right: 6vw; top: 5vh; }
+.start-deco .dc2 { --w: 11vmin; --r: -10deg; right: 28vw; top: 9vh; }
+.start-deco .dc3 { --w: 15vmin; --r: -6deg; right: 9vw; bottom: 4vh; }
+.start-deco .dc4 { --w: 12vmin; --r: 12deg; left: 30vw; bottom: 3vh; }
+
+/* 자리(세로): 왼쪽 위, 위 가운데, 오른쪽 아래, 왼쪽 아래 */
+@media (orientation: portrait) {
+  .start-deco .dc1 { --w: 13vmin; right: auto; left: 7vw; top: 3.5vh; }
+  .start-deco .dc2 { --w: 10vmin; right: auto; left: 38vw; top: 6vh; }
+  .start-deco .dc3 { --w: 14vmin; right: 8vw; bottom: 3vh; }
+  .start-deco .dc4 { --w: 10vmin; left: 10vw; bottom: 4vh; }
+}
+
+/* 제목 글자 나눔(22.5-5): 낱말 하나는 nowrap(글자 사이에서 줄이 바뀌지 않게), 글자는 inline-block(transform을 받게) */
+.title .tw {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.title .ch {
+  display: inline-block;
+}
+
+/* 누름(22.5-1): 손가락이 닿는 순간 .is-pressed(pointerdown) — :active와 같은 그늘. 올림 그늘보다 뒤에 둬서 이긴다 */
+.btn.is-pressed,
+.btn:active {
+  box-shadow: var(--press-in);
+}
+
+.seg.is-pressed {
+  box-shadow: var(--press-in);
+}
+
+/* 고른 칸 바뀜 고리 자리(::after) — 평소 안 보임. 종이 위에서도 보이게 노랑 3px + 검정 2px 테 */
+.seg {
+  position: relative;
+}
+
+.seg::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 3px var(--yellow),
+    0 0 0 5px var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* START·AGAIN(손으로 잡는 카드): 상자는 그대로. 겨냥 고리는 ::after로(자기 box-shadow는 안쪽 베벨만 — E11 ⑥) */
+.grab-card {
+  position: relative;
+}
+
+.grab-card::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--line-3));
+  border-radius: var(--r-3);
+  box-shadow:
+    0 0 0 8px var(--yellow),
+    0 0 0 11px var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.grab-card.aimed {
+  box-shadow: var(--ring-in-paper), var(--base-3);
+}
+
+.grab-card.aimed::after {
+  opacity: 1;
+}
+
+/* 마우스 올림 그늘 — 진짜 마우스·트랙패드에서만(손가락 터치는 :hover가 남는 문제, 22.1-11) */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(.is-pressed):not(:active) {
+    box-shadow: var(--ring-in-paper), inset 0 -8px 0 rgba(20, 20, 20, 0.2);
+  }
+  .btn-primary:hover:not(.is-pressed):not(:active) {
+    box-shadow: var(--ring-in), inset 0 -8px 0 rgba(20, 20, 20, 0.2);
+  }
+  .btn-big:hover:not(.is-pressed):not(:active) {
+    box-shadow: var(--ring-in), inset 0 -10px 0 rgba(20, 20, 20, 0.2);
+  }
+  /* 고르기 칸: 칸은 움직이지 않는다(E6) — 안 고른 칸만 안쪽 테두리가 노랑 3px + 흰 2px */
+  .seg:hover:not([aria-pressed='true']):not(.is-pressed):not(:active) {
+    box-shadow:
+      inset 0 0 0 3px var(--yellow),
+      inset 0 0 0 5px #fff,
+      var(--base-1);
+  }
+  .grab-card:hover:not(.aimed) {
+    box-shadow:
+      var(--ring-in-paper),
+      var(--base-3),
+      inset 0 0 0 5px var(--yellow);
+  }
+}
+
+/* 다듬기(22.5-7 ①): 외톨이 어절 줄이기 — 지원 안 되는 브라우저는 지금과 같음 */
+.screen-start .subtitle,
+.screen-start .stand-hint > span,
+.screen-start .diff-desc {
+  text-wrap: balance;
+}
+
+/* ═════════════ B. 움직임 — 움직임 줄이기가 아닐 때만 ═════════════ */
+@media (prefers-reduced-motion: no-preference) {
+  /* ───── B1. 사용자 동작에 대한 반응(테스트 모드에서도 켬) ───── */
+
+  /* 버튼: transform(올림에서 내려올 때도 살짝 넘침)과 box-shadow만 전환 */
+  .btn {
+    transition:
+      transform var(--m-release) var(--ease-pop),
+      box-shadow var(--t-fast);
+  }
+
+  .btn > .icon {
+    transition: transform var(--m-hover) var(--ease-out-quint);
+  }
+
+  .seg .star {
+    transition: transform 220ms var(--ease-pop);
+    transform-origin: 50% 55%;
+  }
+
+  /* 누름: 0.96배, 70ms */
+  .btn.is-pressed,
+  .btn:active {
+    transform: scale(var(--press-scale));
+    transition:
+      transform var(--m-press) ease-out,
+      box-shadow var(--m-press);
+  }
+
+  /* 놓을 때: 0.96 → 1.03 → 0.995 → 1 (스프링, 280ms) */
+  .btn.is-released {
+    animation: v13-release var(--m-release) ease-out;
+  }
+
+  /* 고른 칸 바뀜: 칸은 그대로, 노란 고리가 퍼지며 사라짐 + 별이 돌아 들어옴 */
+  .seg.just-picked::after {
+    animation: v13-pick-ring var(--m-pick) var(--ease-out-quint);
+  }
+
+  .seg.just-picked .star {
+    animation: v13-star-spin 380ms var(--ease-out-quint) both;
+  }
+
+  .seg.just-picked .star + .star {
+    animation-delay: 60ms;
+  }
+
+  /* 한 줄 설명이 바뀌면 8px 밀려 들어옴 */
+  .diff-desc.changed {
+    animation: v13-desc-in 200ms var(--ease-out-quint);
+  }
+
+  /* 겨냥 고리: 1.1배·투명에서 1배로 "착" 조여짐 */
+  .grab-card::after {
+    transform: scale(1.1);
+    transition:
+      opacity 90ms linear,
+      transform 160ms var(--ease-pop);
+  }
+
+  .grab-card.aimed::after {
+    transform: none;
+  }
+
+  /* ───── B2. 시작 화면 첫 진입(intro-full, 약 1초) — 입력은 0ms부터 받음(M-b) ───── */
+  #app[data-motion='on'] .screen-start.intro-full::before {
+    animation: v13-circle-in 520ms var(--ease-pop) both;
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full .title .ch {
+    animation: v13-letter-drop var(--m-letter) var(--ease-out-quint) both;
+    animation-delay: calc(80ms + var(--i) * var(--m-letter-stagger));
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full .title .accent .ch {
+    animation-name: v13-letter-slam;
+    animation-timing-function: ease-out;
+    animation-delay: calc(400ms + var(--i) * 32ms);
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full .subtitle {
+    animation: v13-sticker-slap 300ms var(--ease-out-quint) 600ms both;
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full .options,
+  #app[data-motion='on'] .screen-start.intro-full .diff-block,
+  #app[data-motion='on'] .screen-start.intro-full .start-actions {
+    animation: v13-rise var(--m-enter) var(--ease-out-quint) both;
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full .options {
+    animation-delay: 160ms;
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full .diff-block {
+    animation-delay: calc(160ms + var(--m-stagger));
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full .start-actions {
+    animation-delay: calc(160ms + 2 * var(--m-stagger));
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full #btn-camera {
+    /* backwards: 끝난 뒤에는 올림·누름 transform이 그대로 먹게(both면 끝 모습이 계속 덮음) */
+    animation: v13-cta-pop 300ms var(--ease-out-quint) 620ms backwards;
+  }
+
+  /* 읽을 안내는 움직이지 않음 — 투명도만 */
+  #app[data-motion='on'] .screen-start.intro-full .stand-hint,
+  #app[data-motion='on'] .screen-start.intro-full .privacy-box {
+    animation: v13-fade 260ms linear both;
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full .stand-hint {
+    animation-delay: 720ms;
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full .privacy-box {
+    animation-delay: 800ms;
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full .start-deco .dc {
+    animation: v13-card-in 460ms var(--ease-out-quint) both;
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full .start-deco .dc1 { animation-delay: 300ms; }
+  #app[data-motion='on'] .screen-start.intro-full .start-deco .dc2 { animation-delay: 390ms; }
+  #app[data-motion='on'] .screen-start.intro-full .start-deco .dc3 { animation-delay: 480ms; }
+  #app[data-motion='on'] .screen-start.intro-full .start-deco .dc4 { animation-delay: 570ms; }
+
+  /* 두 번째부터(결과 → 처음으로 등): 위로 8px·투명 → 제자리 220ms, 0/40/80ms. 제목·부제는 투명도만. 원·카드는 그 자리 */
+  #app[data-motion='on'] .screen-start.intro-short > :not(.start-deco) {
+    --m-rise: 8px;
+    animation: v13-rise var(--m-enter-short) var(--ease-out-quint) both;
+  }
+
+  #app[data-motion='on'] .screen-start.intro-short > .title,
+  #app[data-motion='on'] .screen-start.intro-short > .subtitle {
+    animation-name: v13-fade;
+  }
+
+  #app[data-motion='on'] .screen-start.intro-short > .options,
+  #app[data-motion='on'] .screen-start.intro-short > .diff-block {
+    animation-delay: 40ms;
+  }
+
+  #app[data-motion='on'] .screen-start.intro-short > .start-actions,
+  #app[data-motion='on'] .screen-start.intro-short > .stand-hint,
+  #app[data-motion='on'] .screen-start.intro-short > .privacy-box {
+    animation-delay: 80ms;
+  }
+
+  /* ───── B3. 살아 있는 화면(data-live — 5초 움직임 창, 그 뒤 data-rest에서 쉼, 22.5-3) ───── */
+  /* 쉼(data-rest)은 --m-play: paused로 — 더 구체적인 animation 줄이 재생 상태를 되돌리지 않게, 반복 줄마다 이 값을 읽는다 */
+  #app[data-motion='on'] .screen-start[data-rest] {
+    --m-play: paused;
+  }
+
+  #app[data-motion='on'] .screen-start[data-live] .title .accent > .tw {
+    animation: v13-word-breathe 1400ms var(--ease-in-out-sine) 1000ms infinite alternate;
+    animation-play-state: var(--m-play, running);
+  }
+
+  #app[data-motion='on'] .screen-start.intro-short[data-live] .title .accent > .tw {
+    animation-delay: 300ms;
+  }
+
+  #app[data-motion='on'] .screen-start[data-live] .start-deco .dc {
+    animation: v13-bob var(--bob, 2600ms) var(--ease-in-out-sine) infinite alternate;
+    animation-play-state: var(--m-play, running);
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full[data-live] .start-deco .dc {
+    animation:
+      v13-card-in 460ms var(--ease-out-quint) both,
+      v13-bob var(--bob, 2600ms) var(--ease-in-out-sine) 1000ms infinite alternate;
+    animation-play-state: var(--m-play, running);
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full[data-live] .start-deco .dc1 { animation-delay: 300ms, 1000ms; }
+  #app[data-motion='on'] .screen-start.intro-full[data-live] .start-deco .dc2 { animation-delay: 390ms, 1100ms; }
+  #app[data-motion='on'] .screen-start.intro-full[data-live] .start-deco .dc3 { animation-delay: 480ms, 1200ms; }
+  #app[data-motion='on'] .screen-start.intro-full[data-live] .start-deco .dc4 { animation-delay: 570ms, 1300ms; }
+
+  .start-deco .dc2 { --bob: 2200ms; }
+  .start-deco .dc3 { --bob: 3000ms; }
+  .start-deco .dc4 { --bob: 2400ms; }
+
+  /* 망점 원: 48초에 한 바퀴 */
+  #app[data-motion='on'] .screen-start[data-live]::before {
+    animation: v13-spin 48s linear infinite;
+    animation-play-state: var(--m-play, running);
+  }
+
+  #app[data-motion='on'] .screen-start.intro-full[data-live]::before {
+    animation:
+      v13-circle-in 520ms var(--ease-pop) both,
+      v13-spin 48s linear 520ms infinite;
+    animation-play-state: var(--m-play, running);
+  }
+
+  /* 카메라 아이콘: 2.4초마다 셔터 한 번(마우스를 올리면 올림 몸짓이 먼저) */
+  #app[data-motion='on'] .screen-start[data-live] #btn-camera:not(:hover) > .icon {
+    animation: v13-shutter 2400ms ease-out 1400ms infinite;
+  }
+
+  /* 쉬는 중: 원·카드·Word!는 그 자리에서 멈춤(위 --m-play), 셔터·흐르는 빛은 꺼짐(반짝이는 중간에 멈춰 보이지 않게, WCAG 2.2.2) */
+  #app[data-motion='on'] .screen-start[data-rest] #btn-camera::after,
+  #app[data-motion='on'] .screen-start[data-rest] #btn-camera:not(:hover) > .icon {
+    animation: none;
+  }
+
+  /* ───── B4. 다른 화면 들어오기(22.5-6) — 나가기 연출 없음, 놀이 화면 없음 ───── */
+  #app[data-motion='on'] .screen-handcheck .hc-text {
+    animation: v13-sticker-in 260ms var(--ease-pop) both;
+  }
+
+  /* 판정 상자라 투명도만(M-a) */
+  #app[data-motion='on'] .screen-handcheck .grab-card {
+    animation: v13-fade 160ms linear both;
+  }
+
+  #app[data-motion='on'] .screen-paused .card-panel,
+  #app[data-motion='on'] .screen-error .card-panel {
+    animation: v13-pop-in 200ms var(--ease-pop) both;
+  }
+
+  #app[data-motion='on'] .screen-result .result-summary > * {
+    --m-rise: 12px;
+    animation: v13-rise 300ms var(--ease-out-quint) both;
+  }
+
+  #app[data-motion='on'] .screen-result .result-summary > :nth-child(3) { animation-delay: 140ms; }
+  #app[data-motion='on'] .screen-result .result-summary > :nth-child(4) { animation-delay: 180ms; }
+  #app[data-motion='on'] .screen-result .result-summary > :nth-child(5) { animation-delay: 220ms; }
+  #app[data-motion='on'] .screen-result .result-summary > :nth-child(n + 6) { animation-delay: 260ms; }
+
+  #app[data-motion='on'] .screen-result .result-summary > #result-score {
+    animation: v13-score-pop 420ms var(--ease-out-quint) 60ms both;
+  }
+
+  #app[data-motion='on'] .screen-result .result-summary > .grab-card {
+    animation: v13-fade 160ms linear both;
+  }
+
+  #app[data-motion='on'] .screen-result .result-table-wrap {
+    animation: v13-rise 360ms var(--ease-out-quint) 120ms both;
+  }
+
+  #app[data-motion='on'] .screen-result .review tbody tr {
+    animation: v13-fade 200ms linear both;
+    animation-delay: calc(200ms + var(--ri, 0) * 25ms);
+  }
+}
+
+/* 마우스 올림 움직임 — 진짜 마우스에서만, 움직임 줄이기가 아닐 때만 */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn:hover:not(.is-pressed):not(:active) {
+    transform: translateY(var(--m-lift));
+    transition:
+      transform var(--m-hover) var(--ease-out-quint),
+      box-shadow var(--m-hover);
+  }
+  .btn-big:hover:not(.is-pressed):not(:active) {
+    transform: translateY(var(--m-lift-big));
+  }
+  /* 아이콘 몸짓은 한 번(사건) — 계속 유지하지 않음 */
+  #btn-camera:hover > .icon {
+    animation: v13-shutter-once 360ms ease-out;
+  }
+  .btn-ghost:hover > .icon,
+  #btn-touch:hover > .icon {
+    animation: v13-wave 420ms ease-out;
+  }
+  .seg-diff:hover .star {
+    transform: rotate(72deg) scale(1.15);
+  }
+}
+
+/* ═════════════ C. 움직임(키프레임) — transform·opacity만 ═════════════ */
+@keyframes v13-release {
+  0% { transform: scale(var(--press-scale)); }
+  45% { transform: scale(1.03); }
+  75% { transform: scale(0.995); }
+  100% { transform: none; }
+}
+
+@keyframes v13-pick-ring {
+  0% { opacity: 1; transform: scale(0.92); }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.16); }
+}
+
+@keyframes v13-star-spin {
+  0% { transform: rotate(-144deg) scale(0.4); }
+  70% { transform: rotate(10deg) scale(1.2); }
+  100% { transform: none; }
+}
+
+@keyframes v13-desc-in {
+  from { opacity: 0.2; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes v13-shutter-once {
+  0% { transform: none; }
+  40% { transform: scale(0.75); }
+  75% { transform: scale(1.15) rotate(-8deg); }
+  100% { transform: none; }
+}
+
+@keyframes v13-wave {
+  0% { transform: none; }
+  30% { transform: rotate(-16deg); }
+  65% { transform: rotate(12deg); }
+  100% { transform: none; }
+}
+
+@keyframes v13-circle-in {
+  from { opacity: 0; transform: scale(0.35) rotate(-50deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes v13-letter-drop {
+  0% { opacity: 0; transform: translateY(-0.7em) scaleY(1.25); }
+  55% { opacity: 1; transform: translateY(0.04em) scale(1.12, 0.84); }
+  78% { transform: translateY(0) scale(0.97, 1.05); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes v13-letter-slam {
+  0% { opacity: 0; transform: scale(2.1) rotate(-10deg); }
+  58% { opacity: 1; transform: scale(0.9) rotate(3deg); }
+  80% { transform: scale(1.04) rotate(-1deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* 부제 스티커: 끝은 원래 기울기 −1.5° */
+@keyframes v13-sticker-slap {
+  0% { opacity: 0; transform: scale(1.35) rotate(-8deg); }
+  65% { opacity: 1; transform: scale(0.97) rotate(-1deg); }
+  100% { opacity: 1; transform: rotate(-1.5deg); }
+}
+
+@keyframes v13-rise {
+  from { opacity: 0; transform: translateY(var(--m-rise)); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes v13-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes v13-cta-pop {
+  0% { transform: scale(0.88); }
+  60% { transform: scale(1.05); }
+  100% { transform: none; }
+}
+
+@keyframes v13-card-in {
+  0% { opacity: 0; transform: translateY(-48px) rotate(calc(var(--r) - 24deg)); }
+  70% { opacity: 1; transform: translateY(4px) rotate(calc(var(--r) + 3deg)); }
+  100% { opacity: 1; transform: rotate(var(--r)); }
+}
+
+@keyframes v13-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes v13-bob {
+  from { transform: translateY(0) rotate(var(--r)); }
+  to { transform: translateY(-8px) rotate(calc(var(--r) + 3deg)); }
+}
+
+@keyframes v13-word-breathe {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-4px) rotate(-2deg); }
+}
+
+@keyframes v13-shutter {
+  0%,
+  70%,
+  100% { transform: none; }
+  78% { transform: scale(0.78); }
+  88% { transform: scale(1.12) rotate(-8deg); }
+}
+
+@keyframes v13-sticker-in {
+  from { opacity: 0; transform: scale(1.2) rotate(-4deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes v13-pop-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes v13-score-pop {
+  0% { opacity: 0; transform: scale(0.5) rotate(-6deg); }
+  70% { opacity: 1; transform: scale(1.06) rotate(1deg); }
+  100% { opacity: 1; transform: none; }
+}

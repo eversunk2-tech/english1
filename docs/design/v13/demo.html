@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>v13 시작 화면 움직임 시안</title>
+<style>:root{--paper:#f3ead8;--paper-2:#fffdf7;--ink:#141414;--ink-2:#4a443c;--night:#2b2540;--yellow:#ffd400;--red:#ff4a1c;--cobalt:#2b4bff;--green:#2fd27a;--red-ink:#b5260b;--green-ink:#146c3a;--gold-ink:#7a4f00;--cobalt-ink:#2b4bff;--chip-easy:#c9f2c7;--chip-normal:#a8e6ff;--chip-hard:#ffb36b;--chip-veryhard:#ffc1d6;--font:system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;--font-mono:ui-monospace, Menlo, Consolas, monospace;--line:3px;--line-2:4px;--line-3:5px;--r-1:6px;--r-2:10px;--r-3:14px;--gloss:inset 0 3px 0 #ffffff8c;--ring-in:inset 0 0 0 2px #ffffff8c;--ring-in-paper:inset 0 0 0 2px #fff;--base-1:inset 0 -4px 0 #14141433;--base-2:inset 0 -6px 0 #14141433;--base-3:inset 0 -8px 0 #14141433;--press-in:inset 0 4px 0 #14141447;--gloss-strip:linear-gradient(#ffffff80, #ffffff80) 50% 5px / calc(100% - 16px) 20% no-repeat;--press-scale:.96;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--t-fast:.1s;--t-mid:.16s;--t-pop:.4s;--ease-pop:cubic-bezier(.34, 1.56, .64, 1);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}*{box-sizing:border-box}html,body{background:var(--paper);height:100%;color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%;margin:0;overflow:hidden}#app{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;inset:0}#camera-video{object-fit:cover;object-position:50% 50%;z-index:0;background:var(--night);width:100%;height:100%;position:fixed;inset:0;transform:scaleX(-1)}#camera-dim{z-index:1;background:#14141473;position:fixed;inset:0}#app[data-mode=pointer] #camera-video{display:none}#app[data-mode=pointer] #camera-dim,#app[data-mode=replay] #camera-dim{background:radial-gradient(circle at 12% 88%, #ffd4001a 0 22vmin, transparent 22.2vmin), radial-gradient(#fffdf712 1.5px, transparent 1.8px) 0 0 / 16px 16px, var(--night)}#stage{z-index:2;position:fixed;inset:0}#hud{z-index:3;pointer-events:none;position:fixed;inset:0}#screens{z-index:4;pointer-events:none;position:fixed;inset:0}#cursor-layer{z-index:5;pointer-events:none;position:fixed;inset:0}#camera-badge{z-index:6;border:2px solid var(--paper-2);border-radius:var(--r-1);background:var(--ink);color:var(--paper-2);pointer-events:none;padding:4px 10px 4px 22px;font-size:13px;font-weight:800;position:fixed;bottom:12px;right:12px}#camera-badge:before{content:"";background:var(--red);border-radius:2px;width:8px;height:8px;margin-top:-4px;position:absolute;top:50%;left:9px}#camera-badge[hidden]{display:none}#app[data-camview=small]:not([data-mode=pointer]) #camera-dim,#app[data-camview=hidden]:not([data-mode=pointer]) #camera-dim{background:radial-gradient(circle at 88% 88%, #ffd4001a 0 22vmin, transparent 22.2vmin), radial-gradient(#fffdf712 1.5px, transparent 1.8px) 0 0 / 16px 16px, var(--night)}#app[data-mode=camera][data-camview=small] #camera-dim{z-index:0}#app[data-mode=camera][data-camview=small] #camera-video{z-index:1;border-radius:var(--r-2);inset:auto}.cam-mini-frame{z-index:1;border:var(--line) solid var(--ink);border-radius:var(--r-2);pointer-events:none;position:fixed;box-shadow:inset 0 0 0 2px #fff}.cam-mini-frame[hidden]{display:none}.cam-mini-tag{background:var(--ink);width:26px;height:22px;color:var(--paper-2);border-radius:4px 0 6px;place-items:center;display:grid;position:absolute;top:0;left:0}.cam-mini-tag svg{width:16px;height:16px}#app[data-mode=camera][data-camview=small][data-screen=paused] #camera-video,#app[data-mode=camera][data-camview=small][data-screen=paused] .cam-mini-frame{z-index:6}#app[data-mode=camera][data-camview=small][data-screen=paused] #cursor-layer{z-index:7}#play-bg{z-index:1;pointer-events:none;display:none;position:fixed;inset:0;overflow:hidden}#app[data-screen=handcheck] #play-bg,#app[data-screen=countdown] #play-bg,#app[data-screen=playing] #play-bg,#app[data-screen=paused] #play-bg{display:block}#app[data-mode=camera][data-camview=large] #play-bg{display:none}#app[data-mode=camera][data-camview=small] #play-bg{z-index:0}#play-bg>svg{display:block;position:absolute;top:0;left:0}#play-bg .pb-on{opacity:0;transition:opacity .3s linear}#play-bg [data-on]>.pb-on{opacity:1}#play-bg .pb-mover{will-change:transform;animation-timing-function:linear;animation-iteration-count:infinite;position:absolute}#play-bg .pb-mover>svg{display:block}#play-bg .pb-mover[data-dir=left],#play-bg .pb-mover[data-dir=right]{animation-name:pb-slide-x}#play-bg .pb-mover[data-dir=up]{animation-name:pb-slide-y}#play-bg .pb-mover[data-dir=spin]{animation-name:pb-spin}@keyframes pb-slide-x{0%{transform:translateX(var(--pb-from))}to{transform:translateX(var(--pb-to))}}@keyframes pb-slide-y{0%{transform:translateY(var(--pb-from))}to{transform:translateY(var(--pb-to))}}@keyframes pb-spin{to{transform:rotate(360deg)}}#app[data-screen=paused] #play-bg .pb-mover{animation-play-state:paused}.screen,.hint,.reveal,#camera-badge{word-break:keep-all;overflow-wrap:break-word}.kw{white-space:nowrap}button:focus-visible{outline:4px solid var(--cobalt);outline-offset:3px}.band{align-items:center;gap:var(--s4);padding:6px max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left));background:var(--paper-2);border-bottom:var(--line-2) solid var(--ink);pointer-events:auto;display:flex;position:absolute;top:0;left:0;right:0}.clue-wrap{flex:1;align-items:center;min-width:0;height:100%;display:flex}.clue{letter-spacing:-.01em;color:var(--ink);overflow-wrap:break-word;margin:0;font-weight:900;line-height:1.2}.band-side{flex-shrink:0;align-items:center;gap:10px;display:flex}.qno{border-radius:var(--r-1);background:var(--ink);color:var(--paper-2);font-variant-numeric:tabular-nums;white-space:nowrap;padding:3px 8px;font-size:20px;font-weight:900}.score{border:var(--line) solid var(--ink);border-radius:var(--r-1);background:var(--yellow);color:var(--ink);box-shadow:var(--gloss);white-space:nowrap;align-items:baseline;gap:6px;padding:3px 10px 5px;font-size:14px;font-weight:800;display:inline-flex;transform:rotate(-2deg)}.score.bump{animation:score-bump .24s var(--ease-pop)}@keyframes score-bump{0%{transform:rotate(-2deg)scale(1)}40%{transform:rotate(-2deg)scale(1.15)}to{transform:rotate(-2deg)scale(1)}}.score b{color:var(--ink);font-variant-numeric:tabular-nums;font-size:28px;font-weight:900}.pause-btn{border:var(--line) solid var(--ink);border-radius:var(--r-2);background:var(--paper-2);width:56px;height:56px;color:var(--ink);box-shadow:var(--ring-in-paper), var(--base-1);cursor:pointer;transition:transform var(--t-fast), box-shadow var(--t-fast);place-items:center;display:grid}.pause-btn:active{transform:scale(var(--press-scale));box-shadow:var(--press-in)}.feedback,.combo{opacity:0;pointer-events:none;white-space:nowrap;transition:opacity var(--t-fast), transform var(--t-mid) var(--ease-pop);font-weight:900;position:absolute;top:66%;left:50%}.feedback{letter-spacing:-.02em;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:6px 7px 0 var(--ink);font-size:clamp(52px,9vw,104px);transform:translate(-50%,-50%)rotate(-4deg)scale(.6)}.feedback.show{opacity:1;transform:translate(-50%,-50%)rotate(-4deg)scale(1)}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.combo{border:var(--line) solid var(--ink);border-radius:var(--r-2);background:var(--yellow);color:var(--ink);box-shadow:var(--gloss);padding:6px 18px 8px;font-size:clamp(26px,4vw,44px);top:80%;transform:translate(-50%,-50%)rotate(3deg)scale(.6)}.combo.show{opacity:1;transform:translate(-50%,-50%)rotate(3deg)scale(1)}.reveal{border:var(--line-2) solid var(--ink);border-radius:var(--r-3);background:var(--paper-2);color:var(--ink);text-align:center;pointer-events:none;padding:20px 36px;position:absolute;top:55%;left:50%;transform:translate(-50%,-50%)}.reveal[hidden]{display:none}.reveal-line{font-size:clamp(26px,4vw,44px);font-weight:800}.reveal-line b{color:var(--cobalt-ink);-webkit-text-decoration:underline 5px var(--yellow);text-decoration:underline 5px var(--yellow);text-underline-offset:6px;font-weight:900}.reveal-ko{margin-top:6px;font-size:clamp(20px,3vw,32px);font-weight:700}.hint{border:var(--line) solid var(--ink);border-radius:var(--r-2);background:var(--yellow);color:var(--ink);box-shadow:var(--gloss);opacity:0;padding:10px 20px;font-size:22px;font-weight:900;transition:opacity .2s;position:absolute;bottom:24px;left:50%;transform:translate(-50%)}.hint.show{opacity:1}.screen{color:var(--ink);pointer-events:auto;text-align:center;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:24px;display:flex;position:absolute;inset:0}.has-start,.has-loading,.has-error,.has-result{background:radial-gradient(#14141412 1.4px, transparent 1.7px) 0 0 / 14px 14px, var(--paper)}#app[data-mode=camera] .has-result{background:radial-gradient(#14141412 1.4px,#0000 1.7px) 0 0/14px 14px,#f3ead8eb}#app[data-mode=camera][data-camview=small] .has-result,#app[data-mode=camera][data-camview=hidden] .has-result{background:radial-gradient(#14141412 1.4px, transparent 1.7px) 0 0 / 14px 14px, var(--paper)}.has-paused{background:#1414148c}.title{margin:0;font-weight:900}.subtitle{margin:0}.options{flex-wrap:wrap;justify-content:center;gap:12px 28px;display:flex}.opt-row{align-items:center;gap:8px;display:flex}.opt-label{color:var(--ink-2);letter-spacing:.02em;align-items:center;gap:4px;margin-right:4px;font-size:15px;font-weight:900;display:inline-flex}.seg{border:var(--line) solid var(--ink);border-radius:var(--r-2);background:var(--paper-2);min-height:52px;color:var(--ink);box-shadow:var(--ring-in-paper), var(--base-1);font:800 18px var(--font);cursor:pointer;transition:box-shadow var(--t-fast);padding:8px 14px}.seg[aria-pressed=true]{background:var(--cobalt);color:#fff;border-color:var(--ink);box-shadow:var(--press-in)}.seg:active{box-shadow:var(--press-in)}.start-actions{flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:8px;display:flex}.btn{border:var(--line) solid var(--ink);border-radius:var(--r-2);min-height:56px;color:var(--ink);box-shadow:var(--ring-in-paper), var(--base-2);font:900 20px var(--font);cursor:pointer;transition:transform var(--t-fast), box-shadow var(--t-fast);justify-content:center;align-items:center;gap:8px;padding:10px 24px;display:inline-flex}.btn:active{transform:scale(var(--press-scale));box-shadow:var(--press-in)}.btn-primary{background:var(--gloss-strip), var(--yellow);color:var(--ink);box-shadow:var(--ring-in), var(--base-2)}.btn-primary:active{background:var(--yellow);box-shadow:var(--press-in)}.btn-ghost{background:var(--paper-2);color:var(--ink)}.btn-big{border-radius:var(--r-3);min-height:76px;box-shadow:var(--ring-in), var(--base-3);padding:14px 36px;font-size:30px}#btn-camera,#btn-again{position:relative;overflow:hidden}#btn-camera:after,#btn-again:after{content:"";pointer-events:none;background:linear-gradient(100deg,#0000,#ffffffa6,#0000);width:30%;animation:7s 1.2s infinite sheen;position:absolute;top:0;bottom:0;left:-45%;transform:skew(-15deg)}@keyframes sheen{0%{left:-45%}12%,to{left:130%}}.icon{line-height:0;display:inline-flex}.stand-hint,.privacy{max-width:720px;color:var(--ink-2);align-items:center;gap:10px;margin:0;font-size:16px;display:flex}.stand-hint{font-size:15px;font-weight:700}.privacy-box{border:2px dashed var(--ink);border-radius:var(--r-1);background:#fffdf7d9;flex-direction:column;gap:4px;padding:8px 14px;display:flex}.privacy{text-align:left;font-size:14px;font-weight:600}.privacy-voice{font-size:14px}.spinner{border:8px solid var(--paper-2);border-top-color:var(--yellow);outline:3px solid var(--ink);outline-offset:0;border-radius:50%;width:56px;height:56px;animation:.8s steps(8,end) infinite spin}@keyframes spin{to{transform:rotate(360deg)}}.loading-text{color:var(--ink);font-variant-numeric:tabular-nums;margin:0;font-size:24px;font-weight:900}.loading-sub,.muted{color:var(--ink-2);margin:0}.hc-text{border:var(--line) solid var(--ink);border-radius:var(--r-2);background:var(--paper-2);color:var(--ink);margin:0;padding:8px 18px;font-size:clamp(22px,3.4vw,36px);font-weight:900}.hc-hint{border:var(--line) solid var(--ink);border-radius:var(--r-2);background:var(--yellow);min-height:1.4em;color:var(--ink);box-shadow:var(--gloss);margin:0;padding:6px 16px;font-size:22px;font-weight:900}.hc-hint:empty{visibility:hidden}.grab-card{border:var(--line-3) solid var(--ink);border-radius:var(--r-3);background:var(--paper-2);width:min(44vw,360px);height:min(22vh,160px);color:var(--ink);box-shadow:var(--ring-in-paper), var(--base-3);font:900 clamp(40px, 6vw, 72px) var(--font);letter-spacing:.02em;cursor:pointer;transition:box-shadow var(--t-fast)}.grab-card.small{width:min(36vw,260px);height:96px;font-size:40px}.grab-card.aimed{box-shadow:var(--ring-in-paper), var(--base-3), 0 0 0 8px var(--yellow), 0 0 0 11px var(--ink)}.countdown{color:var(--yellow);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;text-shadow:10px 12px 0 var(--ink);font-variant-numeric:tabular-nums;font-size:clamp(140px,26vw,260px);font-weight:900}.card-panel{border:var(--line) solid var(--ink);border-radius:var(--r-2);background:var(--paper-2);max-width:640px;color:var(--ink);flex-direction:column;align-items:center;gap:16px;padding:58px 36px 30px;display:flex;position:relative}.card-panel:before{content:"";border-bottom:var(--line) solid var(--ink);background:repeating-linear-gradient(180deg, var(--ink) 0 2px, var(--yellow) 2px 6px);border-radius:7px 7px 0 0;height:30px;position:absolute;top:0;left:0;right:0}.card-panel:after{content:"";border:2px solid var(--ink);background:var(--paper-2);width:12px;height:12px;box-shadow:18px 0 0 0 var(--paper-2), 18px 0 0 2px var(--ink), 36px 0 0 0 var(--paper-2), 36px 0 0 2px var(--ink);position:absolute;top:8px;left:12px}.screen-error .card-panel:before{background:repeating-linear-gradient(180deg, var(--ink) 0 2px, var(--red) 2px 6px)}.card-panel h2{letter-spacing:-.02em;margin:0;font-size:32px;font-weight:900;line-height:1.2}.row{flex-wrap:wrap;justify-content:center;gap:12px;display:flex}.error-msg{color:var(--ink);margin:0;font-size:20px;font-weight:600;line-height:1.5}.error-name{font-family:var(--font-mono);color:var(--ink-2);margin:0;font-size:13px}.screen-result{touch-action:pan-y;justify-content:flex-start;overflow-y:auto}.result-grid{gap:var(--s6);grid-template-columns:minmax(260px,.9fr) 2fr;align-items:start;width:100%;max-width:1200px;margin:auto;display:grid}.result-summary{align-items:flex-start;gap:var(--s3);text-align:left;flex-direction:column;display:flex}.result-summary>*{justify-self:start}.result-summary .row{justify-content:flex-start}@media (orientation:portrait),(width<=760px){.result-grid{grid-template-columns:1fr}.result-summary{grid-template-columns:auto 1fr;align-items:start;display:grid}.result-summary>.result-combo,.result-summary>.big-score{grid-column:1}.result-summary>:not(.result-combo):not(.big-score){grid-column:2}.result-summary>.big-score{grid-row:2/span 5}}.result-combo{border-radius:var(--r-1);background:var(--ink);color:var(--paper-2);padding:4px 10px;font-size:16px;font-weight:900}.big-score{color:var(--ink-2);flex-direction:column;align-items:flex-start;font-size:20px;font-weight:900;display:flex}.big-score b{letter-spacing:-.03em;color:var(--yellow);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:7px 8px 0 var(--ink);font-variant-numeric:tabular-nums;font-size:clamp(84px,9vw,120px);line-height:.95}.result-line{color:var(--ink);font-size:20px;font-weight:700}.result-line b{font-variant-numeric:tabular-nums;font-weight:900}.bg-done{align-items:center;gap:var(--s3);display:flex}.bg-thumb{border:var(--line) solid var(--ink);border-radius:10px;flex:none;line-height:0;display:block;overflow:hidden;box-shadow:inset 0 0 0 2px #fff}.bg-thumb svg{display:block}.bg-done-text{color:var(--ink);flex-direction:column;font-size:18px;font-weight:900;line-height:1.2;display:flex}.bg-done-count{font-variant-numeric:tabular-nums;font-size:26px;font-weight:900}@media (orientation:portrait),(width<=760px){.result-summary>.big-score{grid-row:2/span 2}.result-summary>.bg-done:not(.big-score){align-self:start;align-items:flex-start;gap:var(--s2);flex-direction:column;grid-area:4/1/span 5}}.new-record{border:var(--line) solid var(--ink);border-radius:var(--r-1);background:var(--red);color:var(--ink);box-shadow:var(--gloss);padding:4px 14px 6px;font-size:28px;font-weight:900;transform:rotate(-5deg)}.rest{color:var(--ink-2);font-size:16px}.result-table-wrap{border:var(--line) solid var(--ink);border-radius:var(--r-2);background:var(--paper-2);overflow-x:auto}.review{border-collapse:collapse;text-align:left;width:100%;font-size:16px}.review th,.review td{color:var(--ink);border-bottom:1.5px solid #14141429;padding:8px 10px}.review th{background:var(--ink);color:var(--paper-2);font-weight:900}.review td:nth-child(2){font-weight:700}.word-btn{color:var(--cobalt-ink);font:900 18px var(--font);text-underline-offset:4px;cursor:pointer;background:0 0;border:0;padding:4px 0;-webkit-text-decoration:underline dotted;text-decoration:underline dotted;text-decoration-thickness:2px}.mark{text-align:center;font-size:22px;font-weight:900}.review .mark-first{color:var(--green-ink)}.review .mark-retry{color:var(--gold-ink)}.review .mark-miss{color:var(--red-ink)}.debug-panel{z-index:7;color:#a7f3d0;pointer-events:none;white-space:pre;background:#000000b3;border-radius:8px;max-width:96vw;margin:0;padding:8px 10px;font:12px/1.4 ui-monospace,Menlo,monospace;position:fixed;bottom:8px;left:8px}.debug-record{z-index:7;position:fixed;top:50%;right:12px}.diff-block{flex-direction:column;align-items:center;gap:6px;display:flex}.seg-diff{flex-direction:column;justify-content:center;align-items:center;min-width:96px;min-height:62px;padding:6px 12px;line-height:1.1;display:inline-flex}.diff-en{letter-spacing:-.01em;align-items:center;gap:4px;font-size:22px;font-weight:900;display:inline-flex}.diff-ko{font-size:14px;font-weight:800}.seg-diff .icon.star{color:var(--yellow)}.seg-diff .icon.star path{stroke:var(--ink);stroke-width:2px;stroke-linejoin:round}.diff-desc{border-left:4px solid var(--ink);min-height:1.3em;color:var(--ink);margin:0;padding-left:10px;font-size:17px;font-weight:800}.diff-badge{border:2.5px solid var(--ink);border-radius:var(--r-1);color:var(--ink);background:var(--chip-normal);white-space:nowrap;padding:3px 10px;font-size:16px;font-weight:900}.diff-badge.diff-easy{background:var(--chip-easy)}.diff-badge.diff-hard{background:var(--chip-hard)}.diff-badge.diff-veryhard{background:var(--chip-veryhard)}.diff-badge:empty{display:none}.pops{pointer-events:none;position:absolute;inset:0;overflow:hidden}.score-pop{white-space:nowrap;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:3px 4px 0 var(--ink);font-variant-numeric:tabular-nums;font-size:40px;font-weight:900;animation:.8s ease-out forwards pop-up;position:absolute;transform:translate(-50%,-100%)}.penalty-pop{color:var(--red)}.gain-pop{color:var(--green)}@keyframes pop-up{0%{opacity:1;transform:translate(-50%,-100%)}to{opacity:0;transform:translate(-50%,calc(-100% - 60px))}}.challenge{border:2px dashed var(--ink);border-radius:var(--r-1);background:var(--paper-2);color:var(--cobalt-ink);margin:0;padding:8px 12px;font-weight:900}.wrong-summary{color:var(--red-ink);text-align:left;margin:0;padding:10px 12px 6px;font-weight:900}.row-score{text-align:right;white-space:nowrap}.net{font-variant-numeric:tabular-nums;font-size:18px;font-weight:900}.net.pos{color:var(--green-ink)}.net.neg{color:var(--red-ink)}.net.zero{color:var(--ink-2)}.wrong-note{color:var(--red-ink);margin-top:2px;font-size:12px;font-weight:700}.debug-row{color:var(--green-ink);margin-top:2px;font-size:12px}.band-block{flex-direction:column;align-items:center;gap:2px;display:flex}.band-row.dimmed{opacity:.4}.band-note{color:var(--red-ink);margin:0;font-size:14px;font-weight:800}.band-note[hidden]{display:none}.diff-en-text{text-align:center}.seg-diff.diff-veryhard{min-width:132px}.screen-start{align-content:center;align-items:start;column-gap:clamp(24px,3vw,48px);row-gap:var(--s3);padding:var(--s5) clamp(24px, 4vw, 56px);text-align:left;grid-template:"title options""title diff""sub actions""stand actions""privacy privacy"/minmax(0,.82fr) minmax(0,1.18fr);display:grid;overflow:hidden}.screen-start:before{content:"";z-index:0;pointer-events:none;border:var(--line) solid var(--ink);background:radial-gradient(#14141438 2px, transparent 2.4px) 0 0 / 12px 12px, var(--yellow);border-radius:50%;width:62vmin;height:62vmin;position:absolute;top:-16vmin;left:-14vmin}.screen-start>*{z-index:1;position:relative}.screen-start .title{letter-spacing:-.035em;color:var(--paper-2);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:7px 8px 0 var(--ink);grid-area:title;align-self:end;font-size:clamp(60px,8.6vw,112px);line-height:.92}.title .accent{color:var(--red)}.screen-start .subtitle{border:var(--line) solid var(--ink);border-radius:var(--r-1);background:var(--paper-2);grid-area:sub;place-self:start;padding:8px 14px;font-size:clamp(17px,1.9vw,22px);font-weight:900;transform:rotate(-1.5deg)}.screen-start .options{justify-content:flex-start;gap:var(--s3) var(--s6);grid-area:options}.screen-start .opt-row{gap:var(--s2);flex-wrap:wrap}.screen-start .opt-row>.opt-label{flex-basis:100%;margin:0}.screen-start .band-block{align-items:flex-start}.screen-start .diff-block{grid-area:diff;align-items:flex-start}.screen-start .start-actions{justify-content:flex-start;align-items:center;gap:var(--s4) var(--s5);margin-top:var(--s2);grid-area:actions}.screen-start .stand-hint{grid-area:stand}.screen-start .privacy-box{grid-area:privacy;justify-self:stretch}@media (height<=800px){.screen-start .stand-hint,.screen-start .privacy{font-size:14px}.screen-start .privacy-voice{font-size:13px}.screen-start .privacy-box{gap:2px;padding:6px 12px}}@media (orientation:portrait){.screen-start{row-gap:var(--s4);padding:var(--s6) clamp(24px, 6vw, 56px);grid-template-columns:minmax(0,1fr);grid-template-areas:"title""sub""options""diff""actions""stand""privacy"}.screen-start:before{width:70vmin;height:70vmin;top:-20vmin;left:auto;right:-18vmin}.screen-start .title{font-size:clamp(80px,15vw,136px)}.title .accent{display:block}.screen-start .seg{min-height:56px;font-size:20px}.screen-start .seg-diff{min-width:112px;min-height:68px}.screen-start .seg-diff.diff-veryhard{min-width:150px}.screen-start .diff-en{font-size:24px}.screen-start .diff-desc{font-size:19px}.screen-start .stand-hint{font-size:16px}.screen-start .privacy{font-size:15px}}@media (orientation:landscape) and (width<=1100px){.screen-start .seg-diff{min-width:88px;padding:6px 10px}.screen-start .seg-diff.diff-veryhard{min-width:124px}.screen-start .diff-en{font-size:20px}.screen-start .seg{padding:8px 12px}}@media (height<=800px) and (orientation:landscape){.screen-start{row-gap:var(--s2);padding:var(--s4) clamp(24px, 4vw, 56px)}.screen-start .title{font-size:clamp(56px,8vw,96px)}.screen-start .btn-big{min-height:68px}}@media (prefers-reduced-motion:reduce){#btn-camera:after,#btn-again:after{animation:none;display:none}.feedback,.combo,.hint,.btn,.seg,.grab-card,.pause-btn{transition:none}.btn:active,.pause-btn:active{transform:none}.score.bump{animation:none}.spinner{animation-duration:2.4s}.score-pop{animation:.8s linear forwards pop-fade}#play-bg .pb-mover,#play-bg .pb-mover[data-dir]{animation:none}#play-bg .pb-on{transition:none}}@keyframes pop-fade{0%{opacity:1}to{opacity:0}}
+</style>
+<style id="v13-css">/*
+ * v13 시안 — 버튼 움직임 + 시작 화면 모션그래픽 + 화면 들어오기(Plan, 2026-12-02).
+ * 지금 빌드(HEAD 3fc4e22) 위에 덧씌운다. mock-v13.js가 DOM을 조금 바꾼다(제목 글자 나눔·장식 카드·누름 클래스·움직임 창).
+ * 규칙: transform·opacity만 움직인다. filter·blur·box-shadow 애니메이션 없음. 판정·재기(E6)에 쓰이는 상자
+ *       (.seg, .grab-card)는 자기 transform을 바꾸지 않는다 — 움직임은 안쪽 자식·::after에만.
+ * Build는 이 파일을 참고만 하고, 앱에는 src/motion.css(새)로 다시 쓴다(spec-draft 22.6).
+ */
+:root {
+  /* 시간 */
+  --m-press: 70ms; /* 누르는 순간(눌려 들어감) */
+  --m-hover: 140ms; /* 마우스 올림 */
+  --m-release: 280ms; /* 놓을 때 튕겨 돌아옴 */
+  --m-pick: 320ms; /* 고른 칸 바뀜 고리 */
+  --m-enter: 360ms; /* 덩어리 하나가 들어오는 시간 */
+  --m-enter-short: 220ms; /* 다시 들어올 때(두 번째부터) */
+  --m-letter: 300ms; /* 제목 글자 하나 */
+  --m-stagger: 70ms; /* 덩어리 사이 */
+  --m-letter-stagger: 28ms; /* 글자 사이 */
+  /* 이징 */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1); /* 들어오기(빨리 와서 천천히 멈춤) */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* 스티커 붙이기·튕김(넘침) — 지금 토큰 그대로 */
+  --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1); /* 숨쉬기 반복 */
+  /* 움직임 크기 */
+  --m-lift: -2px; /* 올림: 버튼이 2px 떠오름 */
+  --m-lift-big: -3px;
+  --m-rise: 18px; /* 들어오기: 아래에서 18px */
+}
+
+/* ───────── 1. 시작 화면 장식: 떠다니는 빈 낱말 카드(글자 없음 — 문항 낱말을 힌트로 쓰지 않음) ───────── */
+.screen-start > .start-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.start-deco .dc {
+  position: absolute;
+  width: var(--w, 120px);
+  height: calc(var(--w, 120px) * 0.5);
+  border: var(--line) solid var(--ink);
+  border-radius: var(--r-2);
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 2px #fff, inset 0 -6px 0 rgba(20, 20, 20, 0.14);
+  transform: rotate(var(--r, 0deg));
+}
+/* 글자 대신 "가려진 낱말" 막대 두 줄(낱말 + 뜻) — 놀이 카드와 같은 생김새, 읽을 글자는 없음 */
+.start-deco .dc::before {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 30%;
+  height: 20%;
+  border-radius: 99px;
+  background: var(--ink);
+}
+.start-deco .dc::after {
+  content: '';
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  top: 60%;
+  height: 10%;
+  border-radius: 99px;
+  background: var(--ink-2);
+  opacity: 0.55;
+}
+.start-deco .dc.y { background: var(--yellow); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), inset 0 -6px 0 rgba(20, 20, 20, 0.14); }
+.start-deco .dc.c { background: #a8e6ff; }
+/* 잡은 카드 하나: 초록 + ✓ 동그라미(놀이의 정답 카드와 같은 말) */
+.start-deco .dc.g { background: var(--green); }
+.start-deco .dc.g > b {
+  position: absolute;
+  right: -12%;
+  top: -22%;
+  width: 34%;
+  aspect-ratio: 1;
+  border: var(--line) solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+}
+.start-deco .dc.g > b::before {
+  content: '';
+  position: absolute;
+  left: 30%;
+  top: 22%;
+  width: 26%;
+  height: 46%;
+  border: solid var(--ink);
+  border-width: 0 4px 4px 0;
+  transform: rotate(40deg);
+}
+/* 자리(가로): 빈 곳 — 오른쪽 위, 오른쪽 아래, 왼쪽 아래 */
+.start-deco .dc1 { --w: 17vmin; --r: 8deg; right: 6vw; top: 5vh; }
+.start-deco .dc2 { --w: 11vmin; --r: -10deg; right: 28vw; top: 9vh; }
+.start-deco .dc3 { --w: 15vmin; --r: -6deg; right: 9vw; bottom: 4vh; }
+.start-deco .dc4 { --w: 12vmin; --r: 12deg; left: 30vw; bottom: 3vh; }
+@media (orientation: portrait) {
+  .start-deco .dc1 { --w: 13vmin; right: auto; left: 7vw; top: 3.5vh; }
+  .start-deco .dc2 { --w: 10vmin; right: auto; left: 38vw; top: 6vh; }
+  .start-deco .dc3 { --w: 14vmin; right: 8vw; bottom: 3vh; }
+  .start-deco .dc4 { --w: 10vmin; left: 10vw; bottom: 4vh; }
+}
+
+/* 제목 글자 나눔: 낱말 하나는 nowrap(글자 사이에서 줄이 바뀌지 않게), 글자는 inline-block(transform을 받게) */
+.title .tw { display: inline-block; white-space: nowrap; }
+.title .ch { display: inline-block; }
+
+/* ───────── 2. 첫 진입 연출(intro-full) — 약 1초, 입력은 0ms부터 받음 ───────── */
+@keyframes v13-circle-in {
+  from { opacity: 0; transform: scale(0.35) rotate(-50deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes v13-letter-drop {
+  0% { opacity: 0; transform: translateY(-0.7em) scaleY(1.25); }
+  55% { opacity: 1; transform: translateY(0.04em) scale(1.12, 0.84); }
+  78% { transform: translateY(0) scale(0.97, 1.05); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes v13-letter-slam {
+  0% { opacity: 0; transform: scale(2.1) rotate(-10deg); }
+  58% { opacity: 1; transform: scale(0.9) rotate(3deg); }
+  80% { transform: scale(1.04) rotate(-1deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes v13-sticker-slap {
+  0% { opacity: 0; transform: scale(1.35) rotate(-8deg); }
+  65% { opacity: 1; transform: scale(0.97) rotate(-1deg); }
+  100% { opacity: 1; transform: rotate(-1.5deg); } /* 부제 스티커의 원래 기울기 */
+}
+@keyframes v13-rise {
+  from { opacity: 0; transform: translateY(var(--m-rise)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes v13-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes v13-cta-pop {
+  0% { transform: scale(0.88); }
+  60% { transform: scale(1.05); }
+  100% { transform: none; }
+}
+@keyframes v13-card-in {
+  0% { opacity: 0; transform: translateY(-48px) rotate(calc(var(--r) - 24deg)); }
+  70% { opacity: 1; transform: translateY(4px) rotate(calc(var(--r) + 3deg)); }
+  100% { opacity: 1; transform: rotate(var(--r)); }
+}
+
+.screen-start.intro-full::before {
+  animation: v13-circle-in 520ms var(--ease-pop) both;
+}
+.screen-start.intro-full .title .ch {
+  animation: v13-letter-drop var(--m-letter) var(--ease-out-quint) both;
+  animation-delay: calc(80ms + var(--i) * var(--m-letter-stagger));
+}
+.screen-start.intro-full .title .accent .ch {
+  animation-name: v13-letter-slam;
+  animation-timing-function: ease-out;
+  animation-delay: calc(400ms + var(--i) * 32ms);
+}
+.screen-start.intro-full .subtitle {
+  animation: v13-sticker-slap 300ms var(--ease-out-quint) 600ms both;
+}
+.screen-start.intro-full .options,
+.screen-start.intro-full .diff-block,
+.screen-start.intro-full .start-actions {
+  animation: v13-rise var(--m-enter) var(--ease-out-quint) both;
+}
+.screen-start.intro-full .options { animation-delay: 160ms; }
+.screen-start.intro-full .diff-block { animation-delay: calc(160ms + var(--m-stagger)); }
+.screen-start.intro-full .start-actions { animation-delay: calc(160ms + 2 * var(--m-stagger)); }
+.screen-start.intro-full #btn-camera {
+  animation: v13-cta-pop 300ms var(--ease-out-quint) 620ms both;
+}
+.screen-start.intro-full .stand-hint,
+.screen-start.intro-full .privacy-box {
+  animation: v13-fade 260ms linear both;
+}
+.screen-start.intro-full .stand-hint { animation-delay: 720ms; }
+.screen-start.intro-full .privacy-box { animation-delay: 800ms; }
+.screen-start.intro-full .start-deco .dc {
+  animation: v13-card-in 460ms var(--ease-out-quint) both;
+}
+.screen-start.intro-full .start-deco .dc1 { animation-delay: 300ms; }
+.screen-start.intro-full .start-deco .dc2 { animation-delay: 390ms; }
+.screen-start.intro-full .start-deco .dc3 { animation-delay: 480ms; }
+.screen-start.intro-full .start-deco .dc4 { animation-delay: 570ms; }
+
+/* 다시 들어올 때(결과 → 처음으로 등, 두 번째부터): 짧게 — 자주 보는 것은 짧고 약하게(NN/g·Kowalski) */
+.screen-start.intro-short > :not(.start-deco) {
+  animation: v13-rise var(--m-enter-short) var(--ease-out-quint) both;
+  --m-rise: 8px;
+}
+.screen-start.intro-short > .subtitle { animation-name: v13-fade; }
+.screen-start.intro-short > .options,
+.screen-start.intro-short > .diff-block { animation-delay: 40ms; }
+.screen-start.intro-short > .start-actions,
+.screen-start.intro-short > .stand-hint,
+.screen-start.intro-short > .privacy-box { animation-delay: 80ms; }
+
+/* ───────── 3. 살아 있는 화면(움직임 창 5초 — data-live 동안만, 그 뒤 제자리 멈춤) ───────── */
+@keyframes v13-spin { to { transform: rotate(360deg); } }
+@keyframes v13-bob {
+  from { transform: translateY(0) rotate(var(--r)); }
+  to { transform: translateY(-8px) rotate(calc(var(--r) + 3deg)); }
+}
+@keyframes v13-word-breathe {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-4px) rotate(-2deg); }
+}
+@keyframes v13-shutter {
+  0%, 70%, 100% { transform: none; }
+  78% { transform: scale(0.78); }
+  88% { transform: scale(1.12) rotate(-8deg); }
+}
+.screen-start[data-live] .title .accent {
+  display: inline-block;
+  animation: v13-word-breathe 1400ms var(--ease-in-out-sine) 1000ms infinite alternate;
+}
+@media (orientation: portrait) {
+  .screen-start[data-live] .title .accent { display: block; }
+}
+.screen-start[data-live] .start-deco .dc {
+  animation: v13-card-in 460ms var(--ease-out-quint) both, v13-bob var(--bob, 2600ms) var(--ease-in-out-sine) 1000ms infinite alternate;
+}
+.screen-start[data-live] .start-deco .dc2 { --bob: 2200ms; }
+.screen-start[data-live] .start-deco .dc3 { --bob: 3000ms; }
+.screen-start[data-live] .start-deco .dc4 { --bob: 2400ms; }
+.screen-start[data-live].intro-full .start-deco .dc1 { animation-delay: 300ms, 1000ms; }
+.screen-start[data-live].intro-full .start-deco .dc2 { animation-delay: 390ms, 1100ms; }
+.screen-start[data-live].intro-full .start-deco .dc3 { animation-delay: 480ms, 1200ms; }
+.screen-start[data-live].intro-full .start-deco .dc4 { animation-delay: 570ms, 1300ms; }
+.screen-start:not(.intro-full)[data-live] .start-deco .dc { animation: v13-bob var(--bob, 2600ms) var(--ease-in-out-sine) infinite alternate; }
+.screen-start[data-live]::before {
+  animation: v13-circle-in 520ms var(--ease-pop) both, v13-spin 48s linear 520ms infinite;
+}
+.screen-start:not(.intro-full)[data-live]::before { animation: v13-spin 48s linear infinite; }
+.screen-start[data-live] #btn-camera > .icon {
+  animation: v13-shutter 2400ms ease-out 1400ms infinite;
+}
+/* 쉬는 중(5초 동안 아무것도 안 함): 반복 움직임은 그 자리에서 멈춤, 흐르는 빛·셔터는 끔(WCAG 2.2.2) */
+.screen-start[data-rest] .title .accent,
+.screen-start[data-rest] .start-deco .dc,
+.screen-start[data-rest]::before {
+  animation-play-state: paused;
+}
+.screen-start[data-rest] #btn-camera::after,
+.screen-start[data-rest] #btn-camera > .icon {
+  animation: none;
+}
+
+/* ───────── 4. 버튼 움직임 ───────── */
+.btn {
+  transition:
+    transform var(--m-release) var(--ease-pop),
+    box-shadow var(--t-fast);
+}
+.btn > .icon { display: inline-flex; transition: transform var(--m-hover) var(--ease-out-quint); }
+
+/* 마우스 올림 — 진짜 마우스·트랙패드에서만(손가락 터치는 :hover가 남는 문제) */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(var(--m-lift));
+    transition: transform var(--m-hover) var(--ease-out-quint), box-shadow var(--m-hover);
+    box-shadow: var(--ring-in-paper), inset 0 -8px 0 rgba(20, 20, 20, 0.2);
+  }
+  .btn-primary:hover { box-shadow: var(--ring-in), inset 0 -8px 0 rgba(20, 20, 20, 0.2); }
+  .btn-big:hover {
+    transform: translateY(var(--m-lift-big));
+    box-shadow: var(--ring-in), inset 0 -10px 0 rgba(20, 20, 20, 0.2);
+  }
+  #btn-camera:hover > .icon { animation: v13-shutter-once 360ms ease-out; }
+  #btn-touch:hover > .icon,
+  .btn-ghost:hover > .icon { animation: v13-wave 420ms ease-out; }
+  /* 고르기 칸: 칸은 움직이지 않는다(E6) — 안쪽 테두리가 노랑으로 */
+  .seg:hover:not([aria-pressed='true']) {
+    box-shadow: inset 0 0 0 3px var(--yellow), inset 0 0 0 5px #fff, var(--base-1);
+  }
+  .seg-diff:hover .star { transform: rotate(72deg) scale(1.15); }
+  .grab-card:hover:not(.aimed) { box-shadow: var(--ring-in-paper), var(--base-3), inset 0 0 0 5px var(--yellow); }
+}
+@keyframes v13-shutter-once {
+  0% { transform: none; }
+  40% { transform: scale(0.75); }
+  75% { transform: scale(1.15) rotate(-8deg); }
+  100% { transform: none; }
+}
+@keyframes v13-wave {
+  0% { transform: none; }
+  30% { transform: rotate(-16deg); }
+  65% { transform: rotate(12deg); }
+  100% { transform: none; }
+}
+.seg .star { transition: transform 220ms var(--ease-pop); transform-origin: 50% 55%; }
+
+/* 누름 — 태블릿은 손가락이 닿는 순간(pointerdown → .is-pressed). :active도 그대로 둔다 */
+.btn.is-pressed,
+.btn:active {
+  transform: scale(var(--press-scale));
+  transition: transform var(--m-press) ease-out, box-shadow var(--m-press);
+  box-shadow: var(--press-in);
+}
+.btn-primary.is-pressed { background: var(--yellow); }
+/* 놓을 때: 0.96 → 1.03 → 1 (스프링) */
+@keyframes v13-release {
+  0% { transform: scale(var(--press-scale)); }
+  45% { transform: scale(1.03); }
+  75% { transform: scale(0.995); }
+  100% { transform: none; }
+}
+.btn.is-released { animation: v13-release var(--m-release) ease-out; }
+.seg.is-pressed { box-shadow: var(--press-in); }
+
+/* 고른 칸 바뀜: 칸은 그대로, 노란 고리가 퍼지며 사라짐(::after) + 별 한 바퀴 */
+.seg { position: relative; }
+.seg::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 14px;
+  box-shadow: 0 0 0 3px var(--yellow), 0 0 0 5px var(--ink); /* 종이 위에서도 보이게 검은 테 */
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes v13-pick-ring {
+  0% { opacity: 1; transform: scale(0.92); }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.16); }
+}
+.seg.just-picked::after { animation: v13-pick-ring var(--m-pick) var(--ease-out-quint); }
+@keyframes v13-star-spin {
+  0% { transform: rotate(-144deg) scale(0.4); }
+  70% { transform: rotate(10deg) scale(1.2); }
+  100% { transform: none; }
+}
+.seg.just-picked .star { animation: v13-star-spin 380ms var(--ease-out-quint) both; }
+.seg.just-picked .star + .star { animation-delay: 60ms; }
+/* 한 줄 설명이 바뀌면 살짝 밀려 들어옴 */
+@keyframes v13-desc-in {
+  from { opacity: 0.2; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+.diff-desc.changed { animation: v13-desc-in 200ms var(--ease-out-quint); }
+
+/* START·AGAIN(손으로 잡는 카드): 상자는 그대로. 겨냥 고리만 ::after로 "착" 조여짐 */
+.grab-card { position: relative; }
+.grab-card::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--line-3));
+  border-radius: var(--r-3);
+  box-shadow: 0 0 0 8px var(--yellow), 0 0 0 11px var(--ink);
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 90ms linear, transform 160ms var(--ease-pop);
+  pointer-events: none;
+}
+.grab-card.aimed { box-shadow: var(--ring-in-paper), var(--base-3); }
+.grab-card.aimed::after { opacity: 1; transform: none; }
+
+/* ───────── 5. 다른 화면 들어오기(나가기 연출 없음 — 흐름이 늦어지지 않게) ───────── */
+@keyframes v13-pop-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes v13-score-pop {
+  0% { opacity: 0; transform: scale(0.5) rotate(-6deg); }
+  70% { opacity: 1; transform: scale(1.06) rotate(1deg); }
+  100% { opacity: 1; transform: none; }
+}
+.screen-handcheck .hc-text { animation: v13-sticker-in 260ms var(--ease-pop) both; }
+@keyframes v13-sticker-in {
+  from { opacity: 0; transform: scale(1.2) rotate(-4deg); }
+  to { opacity: 1; transform: none; }
+}
+.screen-handcheck .grab-card,
+.screen-result .grab-card { animation: v13-fade 160ms linear both; } /* 판정 상자라 opacity만 */
+.screen-paused .card-panel,
+.screen-error .card-panel { animation: v13-pop-in 200ms var(--ease-pop) both; }
+.screen-result .result-summary > * { animation: v13-rise 300ms var(--ease-out-quint) both; --m-rise: 12px; }
+.screen-result .result-summary > :nth-child(2) { animation: v13-score-pop 420ms var(--ease-out-quint) 60ms both; }
+.screen-result .result-summary > :nth-child(3) { animation-delay: 140ms; }
+.screen-result .result-summary > :nth-child(4) { animation-delay: 180ms; }
+.screen-result .result-summary > :nth-child(5) { animation-delay: 220ms; }
+.screen-result .result-summary > :nth-child(n + 6) { animation-delay: 260ms; }
+.screen-result .result-table-wrap { animation: v13-rise 360ms var(--ease-out-quint) 120ms both; }
+.screen-result .review tbody tr { animation: v13-fade 200ms linear both; animation-delay: calc(200ms + var(--ri, 0) * 25ms); }
+
+/* ───────── 6. 다듬기(진단표 D-항목) ───────── */
+/* 외톨이 어절 줄이기(가로 1180에서 "…떨어져 / 서요") — 지원 안 되는 브라우저는 지금과 같음 */
+.screen-start .subtitle,
+.screen-start .stand-hint > span,
+.screen-start .diff-desc { text-wrap: balance; }
+/* 노란 버튼 광택 띠: 각진 네모 → 둥근 알약(같은 흰 50%) */
+.btn-primary { background: var(--yellow); }
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 5px;
+  height: 20%;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+.btn-primary { position: relative; }
+.btn-primary.is-pressed::before,
+.btn-primary:active::before { opacity: 0; }
+
+/* ───────── 7. 움직임 줄이기: v13 움직임 전부 없음(색·그늘 바뀜만 남김) ───────── */
+@media (prefers-reduced-motion: reduce) {
+  .screen-start *,
+  .screen-start::before,
+  .screen-start,
+  .screen-handcheck *,
+  .screen-result *,
+  .screen-paused *,
+  .screen-error *,
+  .seg::after,
+  .grab-card::after,
+  .btn > .icon {
+    animation: none !important;
+  }
+  .btn,
+  .btn:hover,
+  .btn.is-pressed,
+  .btn:active,
+  .seg .star,
+  .seg-diff:hover .star {
+    transform: none !important;
+    transition: none !important;
+  }
+  .grab-card::after { transition: none; transform: none; }
+}
+</style>
+<style>
+  #demo-bar { position: fixed; right: 12px; bottom: 12px; z-index: 99; display: flex; flex-wrap: wrap; gap: 6px; max-width: 520px; justify-content: flex-end;
+    padding: 8px; border: 2px solid #141414; border-radius: 10px; background: #fffdf7; font: 700 13px system-ui, sans-serif; }
+  #demo-bar button { font: inherit; padding: 6px 10px; border: 2px solid #141414; border-radius: 8px; background: #fff; cursor: pointer; }
+  #demo-bar button[aria-pressed='true'] { background: #141414; color: #fff; }
+  #demo-bar span { align-self: center; color: #4a443c; }
+</style>
+</head>
+<body>
+<div id="app" data-mode="pointer" data-screen="start" data-camview="small">
+  <div id="screens" class="has-start"></div>
+</div>
+<div id="demo-bar" aria-label="시안 조작">
+  <span>시안 조작 —</span>
+  <button type="button" id="d-full">첫 진입 다시 재생</button>
+  <button type="button" id="d-short">두 번째부터(짧게)</button>
+  <button type="button" id="d-off" aria-pressed="false">지금 모습(v13 끄기)</button>
+  <span id="d-state"></span>
+</div>
+<script>/*
+ * v13 시안 흉내(Plan, 2026-12-02) — 지금 빌드에 v13.css와 함께 덧씌운다(Playwright addInitScript, 또는 demo.html).
+ * 앱 코드가 아니다. Build는 같은 일을 src/ui/motion.ts·screens.ts에서 한다(spec-draft 22.6).
+ *  - 시작 화면: 제목 글자 나눔(textContent 그대로, h1 aria-label), 장식 카드 4장, 첫 진입 = intro-full / 두 번째부터 = intro-short
+ *  - 움직임 창: 들어올 때와 누를 때마다 5초 동안 data-live, 그 뒤 data-rest(반복 움직임 멈춤, WCAG 2.2.2)
+ *  - 누름: pointerdown 순간 .is-pressed, 놓으면 .is-released(튕김)
+ *  - 고른 칸 바뀜: aria-pressed가 true가 되면 .just-picked(노란 고리 퍼짐), 한 줄 설명 바뀌면 .changed
+ *  - 움직임 줄이기: 위 클래스를 붙이지 않는다(CSS도 모두 끔)
+ */
+(() => {
+  if (window.__v13) return;
+  const LIVE_MS = 5000;
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const st = { visits: 0, timer: 0, forceIntro: null };
+
+  function splitTitle(h1) {
+    if (!h1 || h1.dataset.v13) return;
+    const text = h1.textContent;
+    h1.dataset.v13 = '1';
+    h1.setAttribute('aria-label', text);
+    h1.replaceChildren();
+    const words = text.split(' ');
+    let i = 0;
+    words.forEach((w, wi) => {
+      const accent = wi === words.length - 1;
+      const tw = document.createElement('span');
+      tw.className = 'tw';
+      tw.setAttribute('aria-hidden', 'true');
+      let k = 0;
+      for (const c of w) {
+        const ch = document.createElement('span');
+        ch.className = 'ch';
+        ch.style.setProperty('--i', String(accent ? k : i));
+        ch.textContent = c;
+        tw.append(ch);
+        i++;
+        k++;
+      }
+      if (accent) {
+        const a = document.createElement('span');
+        a.className = 'accent';
+        a.append(tw);
+        h1.append(a);
+      } else {
+        h1.append(tw, document.createTextNode(' '));
+      }
+    });
+  }
+
+  function addDeco(sc) {
+    if (sc.querySelector('.start-deco')) return;
+    const d = document.createElement('div');
+    d.className = 'start-deco';
+    d.setAttribute('aria-hidden', 'true');
+    for (const cls of ['dc dc1 y', 'dc dc2 c', 'dc dc3', 'dc dc4 g']) {
+      const c = document.createElement('i');
+      c.className = cls;
+      if (cls.endsWith(' g')) c.append(document.createElement('b'));
+      d.append(c);
+    }
+    sc.prepend(d);
+  }
+
+  function live(sc) {
+    if (reduce()) return;
+    clearTimeout(st.timer);
+    sc.removeAttribute('data-rest');
+    sc.setAttribute('data-live', '');
+    st.timer = setTimeout(() => {
+      sc.setAttribute('data-rest', '');
+    }, LIVE_MS);
+  }
+
+  function restartClass(el, cls, ms) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    clearTimeout(el.__t);
+    el.__t = setTimeout(() => el.classList.remove(cls), ms);
+  }
+
+  function setupStart(sc) {
+    if (sc.dataset.v13) return;
+    sc.dataset.v13 = '1';
+    st.visits++;
+    splitTitle(sc.querySelector('h1.title'));
+    addDeco(sc);
+    if (!reduce()) {
+      const kind = st.forceIntro || (st.visits === 1 ? 'intro-full' : 'intro-short');
+      sc.classList.add(kind);
+      live(sc);
+    }
+    sc.addEventListener('pointerdown', () => live(sc), true);
+    sc.addEventListener('keydown', () => live(sc), true);
+    new MutationObserver((ms) => {
+      if (reduce()) return;
+      for (const m of ms) {
+        const t = m.target;
+        if (m.type === 'attributes' && t.getAttribute('aria-pressed') === 'true' && m.oldValue !== 'true') restartClass(t, 'just-picked', 420);
+        if (m.type === 'childList' && t.id === 'difficulty-desc') restartClass(t, 'changed', 240);
+      }
+    }).observe(sc, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'], attributeOldValue: true, childList: true });
+  }
+
+  function setupResult(sc) {
+    sc.querySelectorAll('.review tbody tr').forEach((tr, i) => tr.style.setProperty('--ri', String(Math.min(i, 9))));
+  }
+
+  // 누름: 손가락이 닿는 순간(iOS Safari는 :active가 터치에서 믿을 만하지 않음)
+  document.addEventListener('pointerdown', (e) => {
+    const b = e.target instanceof Element ? e.target.closest('.btn, .seg, .pause-btn') : null;
+    if (b) {
+      b.classList.remove('is-released');
+      b.classList.add('is-pressed');
+    }
+  }, true);
+  const up = () => {
+    for (const b of document.querySelectorAll('.is-pressed')) {
+      b.classList.remove('is-pressed');
+      if (b.classList.contains('btn') && !reduce()) restartClass(b, 'is-released', 300);
+    }
+  };
+  window.addEventListener('pointerup', up, true);
+  window.addEventListener('pointercancel', up, true);
+
+  const scan = (root) => {
+    if (!(root instanceof Element)) return;
+    for (const sc of root.matches('.screen-start') ? [root] : root.querySelectorAll('.screen-start')) setupStart(sc);
+    for (const sc of root.matches('.screen-result') ? [root] : root.querySelectorAll('.screen-result')) setupResult(sc);
+  };
+  new MutationObserver((ms) => {
+    for (const m of ms) for (const n of m.addedNodes) scan(n);
+  }).observe(document, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', () => scan(document.body));
+
+  window.__v13 = {
+    st,
+    /** 등장 연출 다시 재생(kind: 'intro-full' | 'intro-short') */
+    replay(kind = 'intro-full') {
+      const sc = document.querySelector('.screen-start');
+      if (!sc) return;
+      sc.classList.remove('intro-full', 'intro-short');
+      sc.removeAttribute('data-live');
+      sc.removeAttribute('data-rest');
+      void sc.offsetWidth;
+      if (reduce()) return;
+      sc.classList.add(kind);
+      live(sc);
+    },
+    /** 모든 애니메이션을 t(ms)에 세운다(시안 프레임 찍기) */
+    freeze(t) {
+      for (const a of document.getAnimations()) {
+        a.pause();
+        a.currentTime = t;
+      }
+    },
+    rest() {
+      const sc = document.querySelector('.screen-start');
+      clearTimeout(st.timer);
+      sc && sc.setAttribute('data-rest', '');
+    },
+  };
+})();
+</script>
+<script>
+(() => {
+  // 시작 화면 DOM을 넣는다(넣는 순간 mock이 제목을 나누고 첫 진입 연출을 붙인다)
+  const tpl = document.createElement('template');
+  tpl.innerHTML = "<section class=\"screen screen-start\" data-screen=\"start\"><h1 class=\"title\" lang=\"en\">Catch the <span class=\"accent\">Word!</span></h1><p class=\"subtitle\"><span class=\"kw\">영어</span> <span class=\"kw\">설명을</span> <span class=\"kw\">읽고,</span> <span class=\"kw\">맞는</span> <span class=\"kw\">단어를</span> <span class=\"kw\">손으로</span> <span class=\"kw\">잡아요!</span></p><div class=\"options\"><div class=\"band-block\"><div class=\"opt-row band-row\" role=\"group\" aria-label=\"학년\" id=\"band-row\"><span class=\"opt-label\">학년</span><button type=\"button\" class=\"seg\" data-band=\"3-4\" aria-pressed=\"true\">3~4학년</button><button type=\"button\" class=\"seg\" data-band=\"5-6\" aria-pressed=\"false\">5~6학년</button><button type=\"button\" class=\"seg\" data-band=\"all\" aria-pressed=\"false\">모두</button></div><p class=\"band-note\" id=\"band-note\" hidden=\"\"><span class=\"kw\">Very</span> <span class=\"kw\">Hard는</span> <span class=\"kw\">학년과</span> <span class=\"kw\">상관없이</span> <span class=\"kw\">중학·심화</span> <span class=\"kw\">단어로</span> <span class=\"kw\">나와요</span></p></div><div class=\"opt-row\" role=\"group\" aria-label=\"소리\"><span class=\"opt-label\"><span class=\"icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9h4l5-4v14l-5-4H4z\"></path><path d=\"M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11\"></path></svg></span>소리</span><button type=\"button\" class=\"seg\" data-sound=\"on\" aria-pressed=\"true\">켬</button><button type=\"button\" class=\"seg\" data-sound=\"off\" aria-pressed=\"false\">끔</button></div><div class=\"opt-row camview-row\" role=\"group\" aria-label=\"카메라 화면\" id=\"camview-row\"><span class=\"opt-label\"><span class=\"icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7h4l2-3h6l2 3h4v13H3z\"></path><circle cx=\"12\" cy=\"13\" r=\"4\"></circle></svg></span>카메라 화면</span><button type=\"button\" class=\"seg\" data-camview=\"small\" aria-pressed=\"true\">작게</button><button type=\"button\" class=\"seg\" data-camview=\"large\" aria-pressed=\"false\">크게</button><button type=\"button\" class=\"seg\" data-camview=\"hidden\" aria-pressed=\"false\">숨기기</button></div></div><div class=\"diff-block\"><div class=\"opt-row\" role=\"group\" aria-label=\"난이도\" id=\"difficulty-row\"><span class=\"opt-label\">난이도</span><button type=\"button\" class=\"seg seg-diff diff-easy\" data-difficulty=\"easy\" aria-pressed=\"false\"><span class=\"diff-en\" lang=\"en\"><span class=\"diff-en-text\"><span class=\"kw\">Easy</span></span></span><span class=\"diff-ko\">쉬움</span></button><button type=\"button\" class=\"seg seg-diff diff-normal\" data-difficulty=\"normal\" aria-pressed=\"true\"><span class=\"diff-en\" lang=\"en\"><span class=\"diff-en-text\"><span class=\"kw\">Normal</span></span></span><span class=\"diff-ko\">보통</span></button><button type=\"button\" class=\"seg seg-diff diff-hard\" data-difficulty=\"hard\" aria-pressed=\"false\"><span class=\"diff-en\" lang=\"en\"><span class=\"diff-en-text\"><span class=\"kw\">Hard</span></span><span class=\"icon star\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z\"></path></svg></span></span><span class=\"diff-ko\">어려움</span></button><button type=\"button\" class=\"seg seg-diff diff-veryhard\" data-difficulty=\"veryhard\" aria-pressed=\"false\"><span class=\"diff-en\" lang=\"en\"><span class=\"diff-en-text\"><span class=\"kw\">Very</span> <span class=\"kw\">Hard</span></span><span class=\"icon star\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z\"></path></svg></span><span class=\"icon star\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z\"></path></svg></span></span><span class=\"diff-ko\">매우 어려움</span></button></div><p class=\"diff-desc\" id=\"difficulty-desc\" aria-live=\"polite\"><span class=\"kw\">조금</span> <span class=\"kw\">빨라요.</span> <span class=\"kw\">5~6학년</span> <span class=\"kw\">단어가</span> <span class=\"kw\">2개</span> <span class=\"kw\">섞여</span> <span class=\"kw\">나와요.</span></p></div><div class=\"start-actions\"><button type=\"button\" class=\"btn btn-primary btn-big\" id=\"btn-camera\"><span class=\"icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7h4l2-3h6l2 3h4v13H3z\"></path><circle cx=\"12\" cy=\"13\" r=\"4\"></circle></svg></span>카메라로 시작</button><button type=\"button\" class=\"btn btn-ghost\" id=\"btn-touch\"><span class=\"icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 11V5a1.5 1.5 0 0 1 3 0v5M10 10V3.5a1.5 1.5 0 0 1 3 0V10M13 10V4.5a1.5 1.5 0 0 1 3 0V11M16 11V7.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 14.5a1.5 1.5 0 0 1 2.4-1.8L7 14\"></path></svg></span>터치로 하기</button></div><p class=\"stand-hint\"><span class=\"icon stand\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 28\" width=\"64\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><rect x=\"4\" y=\"6\" width=\"10\" height=\"14\" rx=\"2\"></rect><path d=\"M9 20v6M5 26h8\"></path><circle cx=\"52\" cy=\"6\" r=\"3\"></circle><path d=\"M52 9v9M52 18l-4 8M52 18l4 8M52 12l-5 3M52 12l5-3\"></path><path d=\"M18 24h28\" stroke-dasharray=\"3 3\"></path></svg></span><span><span class=\"kw\">태블릿을</span> <span class=\"kw\">가슴</span> <span class=\"kw\">높이에</span> <span class=\"kw\">세우고,</span> <span class=\"kw\">한</span> <span class=\"kw\">걸음</span> <span class=\"kw\">반(1~1.5m)</span> <span class=\"kw\">떨어져</span> <span class=\"kw\">서요</span></span></p><div class=\"privacy-box\"><p class=\"privacy\" id=\"privacy\"><span class=\"icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7h4l2-3h6l2 3h4v13H3z\"></path><circle cx=\"12\" cy=\"13\" r=\"4\"></circle></svg></span><span><span class=\"kw\">카메라</span> <span class=\"kw\">영상은</span> <span class=\"kw\">이</span> <span class=\"kw\">태블릿</span> <span class=\"kw\">안에서</span> <span class=\"kw\">손</span> <span class=\"kw\">위치를</span> <span class=\"kw\">찾는</span> <span class=\"kw\">데만</span> <span class=\"kw\">쓰여요.</span> <span class=\"kw\">저장하거나</span> <span class=\"kw\">다른</span> <span class=\"kw\">곳으로</span> <span class=\"kw\">보내지</span> <span class=\"kw\">않아요.</span></span></p><p class=\"privacy privacy-voice\" id=\"privacy-voice\"><span class=\"icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9h4l5-4v14l-5-4H4z\"></path><path d=\"M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11\"></path></svg></span><span><span class=\"kw\">영어</span> <span class=\"kw\">읽어</span> <span class=\"kw\">주기는</span> <span class=\"kw\">인터넷</span> <span class=\"kw\">목소리(Google</span> <span class=\"kw\">등)를</span> <span class=\"kw\">쓸</span> <span class=\"kw\">수</span> <span class=\"kw\">있어요.</span> <span class=\"kw\">이때</span> <span class=\"kw\">영어</span> <span class=\"kw\">문제</span> <span class=\"kw\">문장만</span> <span class=\"kw\">보내져요.</span></span></p></div></section>";
+  document.getElementById('screens').append(tpl.content);
+  // 시안용: 고르기 칸 누르면 같은 줄에서 하나만 고른다(게임은 시작하지 않음)
+  document.addEventListener('click', (e) => {
+    const b = e.target instanceof Element ? e.target.closest('.seg') : null;
+    if (!b) return;
+    for (const x of b.parentElement.querySelectorAll('.seg')) x.setAttribute('aria-pressed', String(x === b));
+    if (b.dataset.difficulty) {
+      const desc = { easy: '천천히 떨어져요. 처음 하는 친구에게 좋아요.', normal: '조금 빨라요. 5~6학년 단어가 2개 섞여 나와요.', hard: '빠르고 헷갈려요. 5~6학년 단어가 4개 나와요!', veryhard: '중학·심화 단어가 아주 빠르게! 최고의 도전!' }[b.dataset.difficulty];
+      const el = document.getElementById('difficulty-desc');
+      el.replaceChildren(...desc.split(/(\s+)/).filter(Boolean).map((w) => { if (/^\s+$/.test(w)) return document.createTextNode(w); const s = document.createElement('span'); s.className = 'kw'; s.textContent = w; return s; }));
+      document.getElementById('band-row').classList.toggle('dimmed', b.dataset.difficulty === 'veryhard');
+      document.getElementById('band-note').hidden = b.dataset.difficulty !== 'veryhard';
+    }
+  });
+  const css = document.getElementById('v13-css');
+  const off = document.getElementById('d-off');
+  document.getElementById('d-full').onclick = () => { css.disabled = false; off.setAttribute('aria-pressed', 'false'); window.__v13.replay('intro-full'); };
+  document.getElementById('d-short').onclick = () => { css.disabled = false; off.setAttribute('aria-pressed', 'false'); window.__v13.replay('intro-short'); };
+  off.onclick = () => { css.disabled = !css.disabled; off.setAttribute('aria-pressed', String(css.disabled)); };
+  const st = document.getElementById('d-state');
+  setInterval(() => {
+    const sc = document.querySelector('.screen-start');
+    st.textContent = matchMedia('(prefers-reduced-motion: reduce)').matches ? '움직임 줄이기 켜짐' : sc && sc.hasAttribute('data-rest') ? '쉬는 중(누르면 다시 5초)' : '움직임 창 5초';
+  }, 250);
+})();
+</script>
+</body>
+</html>

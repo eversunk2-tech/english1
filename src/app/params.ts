@@ -22,6 +22,8 @@ export interface Params {
   camView: CamView | null;
   /** v11c: ?scene=<장면 id> — ?test=1이 함께 있을 때만, 이상한 값은 null(spec 20.3) */
   scene: SceneId | null;
+  /** v13: ?motion=1 — ?test=1이 함께 있을 때만 true. 테스트 모드에서 저절로 움직이는 연출을 켠다(spec 22.8) */
+  motion: boolean;
 }
 
 export function parseParams(search: string): Params {
@@ -47,5 +49,6 @@ export function parseParams(search: string): Params {
     difficulty: diff === 'easy' || diff === 'normal' || diff === 'hard' || diff === 'veryhard' ? diff : null,
     camView: parseCamView(q.get('camview')),
     scene: test && isSceneId(q.get('scene')) ? (q.get('scene') as SceneId) : null,
+    motion: test && q.get('motion') === '1',
   };
 }

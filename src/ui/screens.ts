@@ -7,6 +7,7 @@ import { tokenize } from '../data/words.ts';
 import { h, ICONS, keepWords, svg } from './dom.ts';
 import { errorMessage, type AppError } from '../camera/errors.ts';
 import { DIFFICULTY_LABELS, MARKS, S, V2, VERYHARD_BAND_NOTE, difficultyDesc, signed } from './strings.ts';
+import { MotionWindow, installPressFeedback, pulse, reducedMotion, titleChars } from './motion.ts';
 
 export interface StartHandlers {
   band: BandChoice;
@@ -22,25 +23,70 @@ export interface StartHandlers {
   onTouch: () => void;
 }
 
-/** 제목의 마지막 낱말(`Word!`)을 span.accent로 감싼다. 글자는 하나도 바뀌지 않는다. */
+/**
+ * 제목을 낱말마다 span.tw(줄바꿈 없음), 글자마다 span.ch(--i = 순서)로 나눈다(v13, spec 22.5-5).
+ * 마지막 낱말(`Word!`)은 지금처럼 span.accent 안. textContent는 원문 그대로(E1), 화면 읽기는 h1의 aria-label.
+ */
 function titleParts(title: string): (string | HTMLElement)[] {
-  const i = title.lastIndexOf(' ');
-  if (i < 0) return [title];
-  return [title.slice(0, i + 1), h('span', { class: 'accent' }, title.slice(i + 1))];
+  const out: (string | HTMLElement)[] = [];
+  let i = 0;
+  const words = titleChars(title);
+  words.forEach((w, wi) => {
+    const chars = w.chars.map((c, k) => {
+      const ch = h('span', { class: 'ch' }, c);
+      ch.style.setProperty('--i', String(w.accent ? k : i + k));
+      return ch;
+    });
+    i += w.chars.length;
+    const tw = h('span', { class: 'tw', 'aria-hidden': 'true' }, chars);
+    out.push(w.accent ? h('span', { class: 'accent' }, tw) : tw);
+    if (wi < words.length - 1) out.push(' ');
+  });
+  return out;
+}
+
+/** 시작 화면 장식 카드 4장(v13, spec 22.5-4) — 글자 없음, 누를 수 없음 */
+function startDeco(): HTMLElement {
+  return h('div', { class: 'start-deco', 'aria-hidden': 'true' },
+    h('i', { class: 'dc dc1 y' }),
+    h('i', { class: 'dc dc2 c' }),
+    h('i', { class: 'dc dc3' }),
+    h('i', { class: 'dc dc4 g' }, h('b', {})),
+  );
 }
 
 export class Screens {
   readonly root: HTMLElement;
-  constructor(root: HTMLElement) {
+  /** v13: 시간에 따라 저절로 움직이는 연출(첫 진입·다시 들어오기·반복·다른 화면 들어오기). ?test=1이면 false(spec 22.8) */
+  private readonly autoMotion: boolean;
+  /** 이 페이지에서 시작 화면을 보여 준 횟수 — 첫 번째만 긴 연출(spec 22.5-2) */
+  private startVisits = 0;
+  private motionWin: MotionWindow | null = null;
+
+  constructor(root: HTMLElement, opts?: { motion?: boolean }) {
     this.root = root;
+    this.autoMotion = opts?.motion ?? true;
+    installPressFeedback(root, () => !reducedMotion());
+  }
+
+  /** 사용자 동작에 대한 움직임 반응(고른 칸 고리·설명 밀림·튕김) — 움직임 줄이기면 끔, 테스트 모드에서도 켬(spec 22.8) */
+  private reactOn(): boolean {
+    return !reducedMotion();
+  }
+
+  private stopMotion(): void {
+    this.motionWin?.stop();
+    this.motionWin = null;
   }
 
   clear(): void {
+    this.stopMotion();
     this.root.replaceChildren();
     this.root.className = '';
   }
 
   private set(name: string, ...children: HTMLElement[]): HTMLElement {
+    this.stopMotion();
     const panel = h('section', { class: `screen screen-${name}`, 'data-screen': name }, ...children);
     this.root.replaceChildren(panel);
     this.root.className = `has-${name}`;
@@ -53,6 +99,11 @@ export class Screens {
     let curDiff = o.difficulty;
     const updateDesc = (): void => {
       descEl.replaceChildren(...keepWords(difficultyDesc(curDiff, curBand)));
+      if (this.reactOn()) pulse(descEl, 'changed', 240);
+    };
+    // v13: 새로 고른 칸에 노란 고리 퍼짐(spec 22.5-1) — 이미 고른 칸을 다시 누르면 없음
+    const picked = (el: HTMLElement): void => {
+      if (el.getAttribute('aria-pressed') !== 'true' && this.reactOn()) pulse(el, 'just-picked', 420);
     };
     const bandBtn = (b: BandChoice, label: string): HTMLButtonElement =>
       h('button', {
@@ -60,7 +111,8 @@ export class Screens {
         class: 'seg',
         'data-band': b,
         'aria-pressed': String(o.band === b),
-        onclick: () => {
+        onclick: (e: Event) => {
+          picked(e.currentTarget as HTMLElement);
           o.onBand(b);
           curBand = b;
           for (const el of this.root.querySelectorAll<HTMLButtonElement>('[data-band]')) {
@@ -75,7 +127,8 @@ export class Screens {
         class: 'seg',
         'data-sound': on ? 'on' : 'off',
         'aria-pressed': String(o.sound === on),
-        onclick: () => {
+        onclick: (e: Event) => {
+          picked(e.currentTarget as HTMLElement);
           o.onSound(on);
           for (const el of this.root.querySelectorAll<HTMLButtonElement>('[data-sound]')) {
             el.setAttribute('aria-pressed', String((el.dataset.sound === 'on') === on));
@@ -89,7 +142,8 @@ export class Screens {
         class: 'seg',
         'data-camview': v,
         'aria-pressed': String(o.camView === v),
-        onclick: () => {
+        onclick: (e: Event) => {
+          picked(e.currentTarget as HTMLElement);
           o.onCamView(v);
           for (const el of this.root.querySelectorAll<HTMLButtonElement>('[data-camview]')) {
             el.setAttribute('aria-pressed', String(el.dataset.camview === v));
@@ -116,7 +170,8 @@ export class Screens {
         class: `seg seg-diff diff-${d}`,
         'data-difficulty': d,
         'aria-pressed': String(o.difficulty === d),
-        onclick: () => {
+        onclick: (e: Event) => {
+          picked(e.currentTarget as HTMLElement);
           o.onDifficulty(d);
           for (const el of this.root.querySelectorAll<HTMLButtonElement>('[data-difficulty]')) {
             el.setAttribute('aria-pressed', String(el.dataset.difficulty === d));
@@ -134,10 +189,12 @@ export class Screens {
         ),
         h('span', { class: 'diff-ko' }, DIFFICULTY_LABELS[d].ko),
       );
-    this.set(
+    const panel = this.set(
       'start',
-      // v6(spec 17.5-1): 강조 낱말만 빨강 — textContent는 S.title 그대로(E1)
-      h('h1', { class: 'title', lang: 'en' }, ...titleParts(S.title)),
+      // v13: 장식 카드는 맨 앞 자식(spec 22.5-4)
+      startDeco(),
+      // v6(spec 17.5-1): 강조 낱말만 빨강 — textContent는 S.title 그대로(E1). v13: 글자 나눔 + aria-label(spec 22.5-5)
+      h('h1', { class: 'title', lang: 'en', 'aria-label': S.title }, ...titleParts(S.title)),
       h('p', { class: 'subtitle' }, keepWords(S.subtitle)),
       h(
         'div',
@@ -172,6 +229,20 @@ export class Screens {
         h('p', { class: 'privacy privacy-voice', id: 'privacy-voice' }, svg(ICONS.sound), h('span', {}, keepWords(S.privacyVoice))),
       ),
     );
+    // v13 첫 진입(intro-full)·두 번째부터(intro-short)·5초 움직임 창(spec 22.5-2·22.5-3)
+    this.startVisits++;
+    if (this.autoMotion && !reducedMotion()) {
+      panel.classList.add(this.startVisits === 1 ? 'intro-full' : 'intro-short');
+      const win = new MotionWindow((st) => {
+        panel.toggleAttribute('data-live', st !== 'off');
+        panel.toggleAttribute('data-rest', st === 'rest');
+      });
+      const poke = (): void => win.poke();
+      panel.addEventListener('pointerdown', poke, true);
+      panel.addEventListener('keydown', poke, true);
+      this.motionWin = win;
+      win.start();
+    }
   }
 
   loading(text: string, sub?: string): void {
@@ -251,7 +322,7 @@ export class Screens {
   }): void {
     const rows = o.results.map((r, i) => {
       const net = r.score - r.deducted;
-      return h('tr', { 'data-row': i },
+      const tr = h('tr', { 'data-row': i },
         h('td', {}, h('button', { type: 'button', class: 'word-btn', lang: 'en', onclick: () => o.onWord(r.q.word) }, r.q.word)),
         h('td', {}, r.q.ko),
         h('td', { lang: 'en', class: 'clue-cell' },
@@ -272,6 +343,9 @@ export class Screens {
             : null,
         ),
       );
+      // v13: 복습표 줄 들어오기 차례(25ms 간격, 10줄까지 — spec 22.5-6)
+      tr.style.setProperty('--ri', String(Math.min(i, 9)));
+      return tr;
     });
     this.set(
       'result',

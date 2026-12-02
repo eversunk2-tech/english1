@@ -1,0 +1,11 @@
+{
+  "fit": {
+    "pass": 48,
+    "total": 48,
+    "fail": []
+  },
+  "reduced": {
+    "classes": "screen screen-start",
+    "running": []
+  }
+}
