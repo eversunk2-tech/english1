@@ -33,4 +33,13 @@ describe('params (spec 11·12.2)', () => {
     expect(parseParams('?difficulty=x').difficulty).toBe(null);
     expect(parseParams('').difficulty).toBe(null);
   });
+
+  it('v11 ?camview=small|large|hidden, 이상한 값은 무시(spec 19.3-5)', () => {
+    expect(parseParams('?camview=hidden').camView).toBe('hidden');
+    expect(parseParams('?camview=small').camView).toBe('small');
+    expect(parseParams('?camview=large').camView).toBe('large');
+    expect(parseParams('?camview=xx').camView).toBe(null);
+    expect(parseParams('?camview=').camView).toBe(null);
+    expect(parseParams('').camView).toBe(null);
+  });
 });

@@ -1,8 +1,9 @@
 // localStorage를 try/catch로 감싼다(사생활 모드 등에서 막혀 있으면 저장만 건너뜀, spec 5.5).
-import { DIFFICULTY_NAMES, GAME, STORAGE_KEYS, type Difficulty } from '../config.ts';
+import { CAMVIEW, DIFFICULTY_NAMES, GAME, STORAGE_KEYS, type Difficulty } from '../config.ts';
 import type { BandChoice } from '../game/types.ts';
 import { bagPool, sanitizeBag, serializeBag, type BagName, type BagPools, type BagState } from '../game/bag.ts';
 import { parseDifficulty } from '../game/difficulty.ts';
+import { parseCamView, type CamView } from '../app/camView.ts';
 
 export function get(key: string): string | null {
   try {
@@ -158,4 +159,13 @@ export function loadSound(): boolean {
 
 export function saveSound(on: boolean): void {
   set(STORAGE_KEYS.sound, on ? 'on' : 'off');
+}
+
+/** v11: 마지막으로 고른 카메라 화면(없거나 이상한 값이면 small, spec 19.3-5) */
+export function loadCamView(): CamView {
+  return parseCamView(get(STORAGE_KEYS.cameraView)) ?? CAMVIEW.DEFAULT;
+}
+
+export function saveCamView(v: CamView): void {
+  if (parseCamView(v) !== null) set(STORAGE_KEYS.cameraView, v);
 }

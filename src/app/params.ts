@@ -1,6 +1,7 @@
 // spec 11: URL 매개변수.
 import type { BandChoice } from '../game/types.ts';
 import type { Difficulty } from '../config.ts';
+import { parseCamView, type CamView } from './camView.ts';
 
 export type InputParam = 'camera' | 'pointer' | 'replay';
 
@@ -16,6 +17,8 @@ export interface Params {
   manualClock: boolean;
   /** ?difficulty=easy|normal|hard|veryhard — 있으면 기억한 값보다 우선(spec 6.2 v2·v4) */
   difficulty: Difficulty | null;
+  /** v11: ?camview=small|large|hidden — 있으면 기억한 값보다 우선(저장도 함, spec 19.3-5). 이상한 값은 무시(null) */
+  camView: CamView | null;
 }
 
 export function parseParams(search: string): Params {
@@ -39,5 +42,6 @@ export function parseParams(search: string): Params {
     // ?clock=manual은 ?test=1이 함께 있을 때만(spec 11·12.2, review R1)
     manualClock: test && q.get('clock') === 'manual',
     difficulty: diff === 'easy' || diff === 'normal' || diff === 'hard' || diff === 'veryhard' ? diff : null,
+    camView: parseCamView(q.get('camview')),
   };
 }

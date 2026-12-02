@@ -1,0 +1,84 @@
+/*
+ * v11b 시안 CSS(Plan 2026-12-02) — 놀이 화면 배경 그림. spec 20절이 기준. v11.css(19절) 위에 덧씌운다.
+ * 쌓는 순서(아래 → 위): #camera-dim(z 0) → #play-bg(z 0, 그 뒤) → 작은 카메라 창(z 1) → 카드 캔버스(z 2) → 설명 띠(z 3) → 화면(z 4) → 손 그림(z 5)
+ * "크게"(전체 영상)에서는 그리지 않는다. "작게"·"숨기기"(그리고 추천: 터치·재생 모드)에서 그린다.
+ */
+#app[data-camview='small'] #camera-dim,
+#app[data-camview='hidden'] #camera-dim {
+  z-index: 0;
+}
+
+#play-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #2b2540;
+}
+
+#app[data-camview='large'] #play-bg {
+  display: none;
+}
+
+/* 결과·시작 화면에서는 배경을 그리지 않음(결과는 불투명 종이 — 19.3-6) */
+#app:not([data-screen='handcheck']):not([data-screen='countdown']):not([data-screen='playing']):not([data-screen='paused']) #play-bg {
+  display: none;
+}
+
+#play-bg .bg-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* 흐르는 층(구름만): 같은 그림 두 장을 가로로 붙여 0 → −50% 로 옮긴다(transform만 — 합성 단계에서 처리, 매 프레임 그리기 없음) */
+#play-bg .bg-anim {
+  display: flex;
+  width: 200%;
+  right: auto;
+  will-change: transform;
+  animation: bg-pan linear infinite;
+}
+#play-bg .bg-clouds {
+  animation-duration: 150s; /* 구름(·새)만 흐른다: 화면 한 폭을 2분 30초에(14.9 J2 ①). 언덕·마을은 정지.
+     Build: 구름을 화면 전체 층이 아니라 구름 하나하나(작은 SVG)로 옮겨 GPU 메모리를 줄인다(20.6) */
+}
+@keyframes bg-pan {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 망점(17절 포스터 질감) — 모든 배경 위 7% */
+#play-bg .bg-dots {
+  background: radial-gradient(rgba(255, 253, 247, 0.07) 1.5px, transparent 1.8px) 0 0 / 16px 16px;
+}
+
+/* 새로 붙은 스티커: 0 → 1.15 → 1 (240ms) */
+#play-bg .pop {
+  animation: sticker-pop 240ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes sticker-pop {
+  from {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #play-bg .bg-anim,
+  #play-bg .pop {
+    animation: none;
+  }
+}
+
+/* 시안 찍기용: 정지 화면에서 흐르는 층을 0 위치에 */
+.v11b-still #play-bg .bg-anim,
+.v11b-still #play-bg .pop {
+  animation: none !important;
+}

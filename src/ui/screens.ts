@@ -2,6 +2,7 @@
 import type { BandChoice } from '../game/types.ts';
 import type { QuestionResult } from '../game/session.ts';
 import { DIFFICULTY_NAMES, type Difficulty } from '../config.ts';
+import type { CamView } from '../app/camView.ts';
 import { tokenize } from '../data/words.ts';
 import { h, ICONS, keepWords, svg } from './dom.ts';
 import { errorMessage, type AppError } from '../camera/errors.ts';
@@ -11,9 +12,12 @@ export interface StartHandlers {
   band: BandChoice;
   difficulty: Difficulty;
   sound: boolean;
+  /** v11 카메라 화면(spec 19.3-5) */
+  camView: CamView;
   onBand: (b: BandChoice) => void;
   onDifficulty: (d: Difficulty) => void;
   onSound: (on: boolean) => void;
+  onCamView: (v: CamView) => void;
   onCamera: () => void;
   onTouch: () => void;
 }
@@ -78,6 +82,20 @@ export class Screens {
           }
         },
       }, label);
+    // v11 카메라 화면 줄(spec 19.3-5): 소리 줄과 같은 고르기 칸
+    const camViewBtn = (v: CamView, label: string): HTMLButtonElement =>
+      h('button', {
+        type: 'button',
+        class: 'seg',
+        'data-camview': v,
+        'aria-pressed': String(o.camView === v),
+        onclick: () => {
+          o.onCamView(v);
+          for (const el of this.root.querySelectorAll<HTMLButtonElement>('[data-camview]')) {
+            el.setAttribute('aria-pressed', String(el.dataset.camview === v));
+          }
+        },
+      }, label);
     // 난이도 줄(spec 6.2 v2): 큰 영어 + 작은 한국어, Hard에는 별 아이콘
     const descEl = h('p', { class: 'diff-desc', id: 'difficulty-desc', 'aria-live': 'polite' }, keepWords(difficultyDesc(o.difficulty, o.band)));
     // Very Hard면 학년 줄을 흐리게(누를 수는 있음) + 안내(spec 6.2 v4)
@@ -129,6 +147,12 @@ export class Screens {
           h('span', { class: 'opt-label' }, svg(ICONS.sound), S.soundLabel),
           soundBtn(true, S.soundOn),
           soundBtn(false, S.soundOff),
+        ),
+        h('div', { class: 'opt-row camview-row', role: 'group', 'aria-label': S.camViewLabel, id: 'camview-row' },
+          h('span', { class: 'opt-label' }, svg(ICONS.camera), S.camViewLabel),
+          camViewBtn('small', S.camViewSmall),
+          camViewBtn('large', S.camViewLarge),
+          camViewBtn('hidden', S.camViewHidden),
         ),
       ),
       h('div', { class: 'diff-block' },

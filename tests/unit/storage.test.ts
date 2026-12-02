@@ -5,11 +5,13 @@ import extraJson from '../../src/data/vocab/clue-extra.json';
 import {
   bestKey,
   loadBest,
+  loadCamView,
   loadDifficulty,
   migrateBest,
   migrateRecentToBags,
   migrateVeryHardBag,
   saveBest,
+  saveCamView,
   saveDifficulty,
 } from '../../src/platform/storage.ts';
 import { BagStore } from '../../src/platform/bagStore.ts';
@@ -150,6 +152,34 @@ describe('storage v2 (spec 5.5)', () => {
     expect(() => migrateBest()).not.toThrow();
     expect(loadBest('3-4', 'easy')).toBe(0);
     expect(loadDifficulty()).toBe('normal');
+  });
+});
+
+describe('storage v11 카메라 화면 (spec 19.3-5)', () => {
+  it('기본 small, 저장·다시 읽기(catchword.cameraView)', () => {
+    expect(loadCamView()).toBe('small');
+    saveCamView('large');
+    expect(store.getItem('catchword.cameraView')).toBe('large');
+    expect(loadCamView()).toBe('large');
+    saveCamView('hidden');
+    expect(loadCamView()).toBe('hidden');
+  });
+
+  it('이상한 저장값이면 small', () => {
+    for (const bad of ['big', 'Large', '', 'null', '{"v":1}']) {
+      store.setItem('catchword.cameraView', bad);
+      expect(loadCamView(), bad).toBe('small');
+    }
+  });
+
+  it('저장이 막혀 있어도 예외 없음(읽기는 small)', () => {
+    g.window = {
+      get localStorage(): never {
+        throw new Error('blocked');
+      },
+    };
+    expect(() => saveCamView('hidden')).not.toThrow();
+    expect(loadCamView()).toBe('small');
   });
 });
 

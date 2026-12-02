@@ -227,4 +227,21 @@ export const STORAGE_KEYS = deepFreeze({
   sound: 'catchword.sound',
   /** 마지막으로 고른 난이도 easy|normal|hard (spec 5.5 v2) */
   difficulty: 'catchword.difficulty',
+  /** v11: 카메라 화면 small|large|hidden (spec 19.3-5) */
+  cameraView: 'catchword.cameraView',
+} as const);
+
+/**
+ * v11 카메라 화면(spec 19.3): 작은 창 높이 = clamp(MINI_H_MIN, MINI_H_RATIO·H, MINI_H_MAX)px, 너비 = 높이·W/H,
+ * 왼쪽 아래 MINI_GAP 띄움. 손 확인 화면은 ×HANDCHECK_SCALE. 큰 만화 손 최소 크기 = GLOVE_MIN_UNIT_RATIO·min(W,H), 손바닥 고리 반지름 GLOVE_RING_R.
+ */
+export const CAMVIEW = deepFreeze({
+  DEFAULT: 'small',
+  MINI_H_RATIO: 0.19,
+  MINI_H_MIN: 120,
+  MINI_H_MAX: 200,
+  MINI_GAP: 16,
+  HANDCHECK_SCALE: 1.4,
+  GLOVE_MIN_UNIT_RATIO: 0.075,
+  GLOVE_RING_R: 22,
 } as const);

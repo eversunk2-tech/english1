@@ -44,6 +44,11 @@ export const S = {
   soundLabel: '소리',
   soundOn: '켬',
   soundOff: '끔',
+  // v11 카메라 화면 고르기(spec 19.3-5)
+  camViewLabel: '카메라 화면',
+  camViewSmall: '작게',
+  camViewLarge: '크게',
+  camViewHidden: '숨기기',
   startCamera: '카메라로 시작',
   startTouch: '터치로 하기',
   standHint: '태블릿을 가슴 높이에 세우고, 한 걸음 반(1~1.5m) 떨어져 서요',

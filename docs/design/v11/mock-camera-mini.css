@@ -1,0 +1,15 @@
+/*
+ * 시안 전용 — 작은 카메라 창 속 가짜 "카메라 화면"(v6 mock-camera.css와 같은 교실 장면을 창 크기에 맞춰 그림).
+ * 실제 게임에서는 #camera-video(거울·cover)가 이 자리에 온다.
+ */
+.cam-mini .mini-scene {
+  position: absolute; inset: -4px; filter: blur(1px);
+  background:
+    radial-gradient(ellipse 7% 10% at 52% 40%, #e9b48f 0 98%, transparent 100%),
+    radial-gradient(ellipse 8% 4% at 52% 31%, #2a1d16 0 98%, transparent 100%),
+    radial-gradient(ellipse 17% 30% at 52% 82%, #d23b3b 0 98%, transparent 100%),
+    linear-gradient(#f7fbff, #dfeaf2) 4% 6% / 30% 46% no-repeat,
+    linear-gradient(#24443a, #1c372f) 92% 18% / 34% 30% no-repeat,
+    repeating-linear-gradient(90deg, #6b3f22 0 14px, #c9a227 14px 22px, #2f5d8a 22px 34px, #8b2f2f 34px 42px) 98% 92% / 30% 32% no-repeat,
+    linear-gradient(180deg, #e6dccb 0 62%, #b99c7a 62% 100%);
+}

@@ -251,3 +251,100 @@ test('E11 M1(review 22): START 카드 가장자리 근처에 편 손을 가만�
   expect(sawOn).toBe(true);
   expect(sawOff).toBe(true);
 });
+
+/** 계산된 box-shadow를 조각으로 나눠, 바깥으로 밀린(x·y ≠ 0이고 inset 아님) 조각을 돌려준다 */
+async function outerShadows(page: Page, selector: string): Promise<{ sel: string; bad: string[]; count: number }> {
+  return page.evaluate((sel) => {
+    const bad: string[] = [];
+    const els = [...document.querySelectorAll(sel)];
+    for (const el of els) {
+      const bs = getComputedStyle(el).boxShadow;
+      if (!bs || bs === 'none') continue;
+      // 색 함수 안의 쉼표는 건너뛰고 나눈다
+      const parts: string[] = [];
+      let depth = 0;
+      let cur = '';
+      for (const ch of bs) {
+        if (ch === '(') depth++;
+        if (ch === ')') depth--;
+        if (ch === ',' && depth === 0) {
+          parts.push(cur.trim());
+          cur = '';
+        } else cur += ch;
+      }
+      if (cur.trim()) parts.push(cur.trim());
+      for (const part of parts) {
+        if (/\binset\b/.test(part)) continue;
+        const nums = part.replace(/rgba?\([^)]*\)|#[0-9a-f]+|[a-z]+\([^)]*\)/gi, '').match(/-?[\d.]+px/g) ?? [];
+        const [x, y] = nums.map((n) => parseFloat(n));
+        if ((x ?? 0) !== 0 || (y ?? 0) !== 0) bad.push(`${el.id || el.className}: ${part}`);
+      }
+    }
+    return { sel, bad, count: els.length };
+  }, selector);
+}
+
+async function expectNoOuterShadow(page: Page, where: string): Promise<void> {
+  let total = 0;
+  for (const sel of ['.btn', '.seg', '.pause-btn', '.grab-card']) {
+    const r = await outerShadows(page, sel);
+    total += r.count;
+    expect(r.bad, `${where} ${sel}`).toEqual([]);
+  }
+  expect(total, `${where}: 잴 버튼이 있어야 함`).toBeGreaterThan(0);
+}
+
+async function expectNoShadow(page: Page, selectors: string[]): Promise<void> {
+  for (const sel of selectors) {
+    const r = await page.evaluate((s) => [...document.querySelectorAll(s)].map((e) => getComputedStyle(e).boxShadow), sel);
+    expect(r.length, `${sel} 요소가 있어야 함`).toBeGreaterThan(0);
+    for (const bs of r) expect(bs, sel).toBe('none');
+  }
+}
+
+test('E11 ⑥ v11 버튼에 바깥 받침(오른쪽 아래 그림자) 없음 ⑦ 버튼이 아닌 상자는 그림자 없음 — 시작·손 확인·일시정지·결과·오류', async ({ page }, info) => {
+  test.setTimeout(120_000);
+  const touch = info.project.use.hasTouch === true;
+  await page.goto('./?input=pointer&seed=7&test=1&clock=manual&difficulty=easy');
+  await page.waitForSelector('.screen-start');
+  await expectNoOuterShadow(page, '시작');
+  await expectNoShadow(page, ['.subtitle']);
+  // 누르는 순간(:active)도 바깥 그림자 없음 — 마우스를 누른 채로 잰다
+  const b = (await page.locator('#btn-touch').boundingBox())!;
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.mouse.down();
+  await expectNoOuterShadow(page, '시작(누르는 중)');
+  await page.mouse.up();
+
+  // 손 확인(START 카드, 겨냥 표시 포함)
+  await expect.poll(async () => (await page.evaluate(() => window.__eg!.state())).screen).toBe('handcheck');
+  await expectNoOuterShadow(page, '손 확인');
+  await expectNoShadow(page, ['.hc-text']);
+  await page.evaluate(() => document.querySelector('.grab-card')!.classList.add('aimed'));
+  await expectNoOuterShadow(page, '손 확인(겨냥)');
+  await page.evaluate(() => document.querySelector('.grab-card')!.classList.remove('aimed'));
+
+  // 일시정지
+  await page.click('#start-card');
+  await step(page, 3100);
+  await expectNoShadow(page, ['.band', '.reveal']);
+  await page.click('#pause-btn');
+  await expect.poll(async () => (await page.evaluate(() => window.__eg!.state())).screen).toBe('paused');
+  await expectNoOuterShadow(page, '일시정지');
+  await expectNoShadow(page, ['.card-panel']);
+  await page.click('#btn-resume');
+  await step(page, 3100);
+
+  // 결과
+  await playToResult(page, touch);
+  await expectNoOuterShadow(page, '결과');
+  await expectNoShadow(page, ['.result-table-wrap']);
+
+  // 오류
+  await page.goto('./?test=1');
+  await page.waitForSelector('.screen-start');
+  await page.evaluate(() => window.__eg!.forceError('denied'));
+  await page.waitForSelector('#error-msg');
+  await expectNoOuterShadow(page, '오류');
+  await expectNoShadow(page, ['.card-panel']);
+});

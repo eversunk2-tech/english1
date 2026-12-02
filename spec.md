@@ -30,6 +30,10 @@
   - 2026-11-27 **Plan v6 덧붙임 — 떨어지는 카드 그림자 없음**(사용자 결정 2026-11-27 "떨어지는 단어들은 그림자 없이 만들어줘"): 17.3 하드 섀도 쓰임, 17.5-5(모든 카드 상태 그림자 없음, 겨냥 3px 떠오름도 뺌), 17.6(검은 테두리만으로 충분하다는 판단), 17.8, 17.10, 17.11, 17.12 U4. 버튼·띠·START/AGAIN 카드 등 나머지는 그대로. 시안은 고치지 않음. 15절.
   - 2026-11-27 **Plan 수정 v6b**(Review 22절, 지침 `docs/briefs/fix-brief-v6b.md`, 코디네이터 결정 M1 ②): 17.5-3(START·AGAIN 떠오름 없음, 판정은 v9와 같음), 17.3 카운트다운 문장(R2), 17.7 전환 중 대비(R1), 12.4-15 ①·⑥(R3·M1). 15절.
   - 2026-11-27 **Plan 수정 v10(남은 작은 일)**(지침 `docs/briefs/fix-brief-v10-small.md`, 사용자 "남은 작은 일들도 고쳐줘"): 부록 D chin ↔ beard avoid(양방향)·18.5 H1(S1), 5.6·18.5·18.6 Very Hard 같은 주제 채움 100% → 99.7%(S2), 17.5-3 판정 문장(S3), 12.4-15 ① 괄호(S4). 15절.
+  - 2026-12-02 **Plan v11(버튼 새 입체 방식 + 카메라 화면 작게) — 사용자 승인(2026-12-02, "추천대로 승인")**(지침 `docs/briefs/plan-brief-v11-ui.md`): 새 19절(조사·버튼 토큰·하드 섀도 쓰는 곳 전부·후보 3안·카메라 "작게/크게/숨기기"·작은 창·큰 만화 손·바뀌는 파일·테스트 E6/E11 덧붙임·E12 새로·사람 확인 16·Build P0~P7), 14.8(갈림길 K1~K8), 15, 부록 C(v11 자료). 시안 `docs/design/v11/`. 작성 당시 본문(0·3·6·9·10·11·12절)은 바꾸지 않았다.
+  - 2026-12-02 **Plan v11 승인 반영**(14.8 K1~K8 모두 추천안 ①): 19절·14.8의 승인 전 표시를 승인으로, 19절을 Build가 따를 값(①)만 남게 정리(다른 안은 근거로만), 19.8 P0 끝남, 본문 연결 — 0(화면)·3.2·6.2·9·10·11·12.1·12.2(E6·E11 덧붙임, E12 새)·12.4(2번 주석, 16 새)·14절 6번(카메라 기본값 → "작게")·17절(하드 섀도 규칙 → 19.2로 바뀜, 카메라 바탕·커서 → 19.3). 게임 규칙·점수·난이도·문항·손 판정 값은 그대로. 15절.
+  - 2026-12-02 **Plan v11b(놀이 화면 배경 그림) — 사용자 승인(2026-12-02, "추천대로 승인")**(지침 `docs/briefs/plan-brief-v11b-bg.md`): 새 20절(후보 5개 평가·배경 읽기 재기·추천 1+3 "해 질 녘 마을에 스티커 붙이기"·바뀌는 파일·테스트 E13 새·사람 확인 17·Build Q1~Q6), 14.9(갈림길 J1~J8), 15. 시안 `docs/design/v11b/`. 본문과 19절은 바꾸지 않음.
+  - 2026-12-02 **Plan v11b 승인 반영**(14.9 J1~J8 모두 추천안 ①): 20절·14.9의 승인 전 표시를 승인으로, 20절을 Build가 따를 값(①)만 남게 정리(다른 후보는 근거로만), 본문 연결 — 0(화면)·5.8(결과 축소판)·6.2·9·10·11·12.1·12.2(E13 새)·12.4-17(새)·17.5-9(놀이 바탕 → 20). 19절은 바꾸지 않음. 게임 규칙·점수·판정 값은 그대로. 15절.
 
 ### v9 변경 요약 — Easy는 그대로, Normal·Hard·Very Hard를 빠르기·단어 수준·헷갈림 세 갈래로 조금씩 더 어렵게 (사용자 승인 2026-11-27 "추천대로 승인" — 본문에 반영됨, 근거는 18절)
 - **사용자 요청(원문)**: "easy 말고는 빠르기, 단어 수준 등 난이도를 좀더 올려줘. 실제로 우리반 6학년 학생들이 기존의 hard가 매우 쉽다고 했는데 지금도 very hard가 크게 어려운 느낌은 아니야. easy 외에는 난이도 다 조금 더 올려"
@@ -88,7 +92,7 @@
 | 언어·빌드 | TypeScript(strict) + Vite. UI 프레임워크 없음(DOM + Canvas 2D). 형제 프로젝트(selectio game)와 같은 Vite 8 / TS 6 계열. |
 | 손 인식 | MediaPipe Tasks Vision **Hand Landmarker** (`@mediapipe/tasks-vision` **1.2.3** 고정), VIDEO 모드, 두 손까지. 주먹 판정은 우리가 직접 계산(4절). Gesture Recognizer는 쓰지 않는다. |
 | 모델·wasm 파일 | **우리 사이트에 같이 올린다(자체 호스팅)**. wasm은 npm 패키지에서 빌드 때 복사, 모델(7.8MB)은 저장소에 넣고 SHA-256으로 검사. 외부 CDN 호출 0. [추천] |
-| 화면 | 가로 태블릿 기준(세로도 동작). 카메라 영상을 거울처럼 뒤집어 **화면 전체 배경으로 흐리게** 깔고, 손바닥 중심에 커서를 그린다. 영상과 커서가 같은 변환을 써서 "내 손이 보이는 곳 = 잡는 곳"이 된다. |
+| 화면 | 가로 태블릿 기준(세로도 동작). 카메라 영상을 거울처럼 뒤집어 **화면 전체 배경으로 흐리게** 깔고, 손바닥 중심에 커서를 그린다. 영상과 커서가 같은 변환을 써서 "내 손이 보이는 곳 = 잡는 곳"이 된다. **v11(사용자 승인 2026-12-02)**: 이 방식은 카메라 화면 "크게"다. 기본은 "작게" — 게임 바탕 + 21점을 따라 움직이는 큰 만화 손 + 왼쪽 아래 작은 카메라 창(화면의 축소판). "숨기기"도 고를 수 있다. 판정·좌표 변환은 세 방식 모두 같다(19.3). **v11b(사용자 승인 2026-12-02)**: "작게"·"숨기기"·터치·재생 모드의 놀이 바탕 = 해 질 녘 마을 그림(구름만 천천히) + 맞힌 문제마다 스티커 하나, 결과 화면에 완성 그림 축소판(20절). |
 | 잡기 판정 | 3D 손 좌표(worldLandmarks)로 네 손가락의 굽힘 정도를 0~1로 계산 → 히스테리시스(쥠 ≥0.70, 폄 ≤0.35) + 2회 연속 확인 → **펼침→쥠 전환 순간에만** 한 번 잡기. |
 | 게임 | 한 판 **10문제**(약 1분 40초). 문제마다 영어 설명 1개 + 떨어지는 단어 카드 3~4개 중 정답 1개. 오답은 그 카드만 사라짐(v1: 감점 없음 → v2 덧붙임: 오답마다 감점, 사용자 승인 2026-11-26). 문제가 진행될수록 카드 수·속도 증가. [추천] |
 | 난이도(v2 → v4 → v9, 사용자 승인 2026-11-26·2026-11-27) | 시작 화면에서 **Easy / Normal / Hard / Very Hard**(기본 Normal). v9 단계 값: Easy 8.5/7.0/6.0초(그대로), Normal 6.5/5.5/4.5, Hard 5.0/4.0/3.5 + 카드 4장, **Very Hard 4.5/3.5/3.0 + 학년과 상관없는 전용 풀 119개(부록 D, 중학 71·심화 48)**. **한 단계 위 단어**: Normal 2문제(7~10번), Hard 4문제(4~10번), Very Hard는 심화 4문제(4~10번). 같은 주제 오답 Normal 1/2/2, Hard 2/2/3, Very Hard 3/3/3. 설명 길이에 따른 공정성 바닥(읽기 계수는 난이도별)과 물리적 하한(1.85초)으로 잡을 수 있는 시간을 보장. 점수 배율 ×1.0/×1.2/×1.5/×2.0. 오답 감점 −10/−20/−30/−40(0점 아래로는 안 내려감). (5.3, 5.5, 5.6, 16, 18) |
@@ -216,6 +220,7 @@ navigator.mediaDevices.getUserMedia({
 ### 3.2 영상 표시: 거울 + cover
 - 영상은 화면 전체(`position: fixed; inset: 0`)에 `object-fit: cover; object-position: 50% 50%; transform: scaleX(-1)`로 깐다. 그 위에 어두운 막 `rgba(8, 16, 32, 0.45)`를 덮어 카드가 잘 보이게 한다[추천: 14절 6번]. 터치 모드에서는 영상 대신 단색 배경.
 - 거울 모드: 사용자가 오른손을 오른쪽으로 옮기면 화면 속 손도 오른쪽으로 간다.
+- **v11(사용자 승인 2026-12-02)**: 위 표시는 카메라 화면 "크게"일 때다. 기본 "작게"는 같은 영상(`#camera-video`)을 CSS로 왼쪽 아래 작은 창(화면과 같은 비·cover·거울)으로 줄이고 바탕은 불투명 게임 바탕, "숨기기"는 영상을 `opacity: 0`·2px로 둔다(`display: none` 금지). 3.3 변환식·판정은 바뀌지 않는다 → 19.3-1·19.3-2.
 
 ### 3.3 변환식 (`src/hand/mapping.ts`, 순수 함수)
 입력: 정규화 좌표 `(u, v)`(MediaPipe `landmarks`의 x, y, 0~1), 영상 크기 `vw × vh`, 화면(뷰포트 CSS px) `W × H`.
@@ -568,6 +573,7 @@ R_OPEN = 1.80, R_FIST = 0.90                              [추정]
 - **복습 표**: 10문제 순서대로 `단어 · 한국어 뜻 · 설명 · ○/△/×`(○ 첫 시도 정답, △ 오답 뒤 정답, × 놓침). v2 덧붙임: 맨 끝에 **그 문제의 점수** 칸 — 얻은 점수와 실제 깎인 점수를 합한 값(`+142`, `+42`, `0`, `−20`), 오답을 잡았으면 그 아래 작은 빨간 글씨 "오답 1번 −20"(잡은 오답 단어도 함께: "오답: cat"). 표 위 요약 줄에 "오답 3번 (−60)"처럼 판 전체 오답 수·감점 합계(오답이 없으면 "오답 0번"). 단어를 누르면 읽어 줌(소리 켬일 때).
 - [다시 하기]: 손으로 잡을 수 있는 큰 영어 카드 **`AGAIN`** + 터치 버튼 [다시 하기]. [처음으로]: 터치 버튼.
 - "팔을 잠깐 쉬어요" 한 줄.
+- **v11b(사용자 승인 2026-12-02) → 20.4-4**: "최고 점수" 줄 아래에 완성 그림 축소판 + "오늘 붙인 스티커" / "{n} / 10"(n = 맞힌 문제 수, 위 맞힌 문제 수와 같음).
 
 ### 5.9 소리 [추천: 14절 3번]
 - 효과음: Web Audio로 짧게 합성(파일 없음) — 잡기 "딸깍", 정답(올라가는 두 음), 오답(낮은 음), 카운트다운. 첫 터치 때 `AudioContext.resume()`.
@@ -681,6 +687,8 @@ R_OPEN = 1.80, R_FIST = 0.90                              [추정]
 | 결과 | 5.8 (손으로 잡는 `AGAIN` 카드) |
 | 오류 | 8절. 제목 **"시작하지 못했어요"**(모든 오류 공통) + 8.2 문구. 항상 [다시 시도]와 [터치로 하기]가 함께 |
 
+- **v11(사용자 승인 2026-12-02) → 19절**: 시작 화면 소리 줄 다음에 "카메라 화면 [작게] [크게] [숨기기]" 줄(기본 작게, 19.3-5). 손 확인·3·2·1·놀이·일시정지의 카메라 표시와 손 그림은 19.3-1~19.3-4, 결과 바탕은 19.3-6, 모든 버튼 모양은 19.2(바깥 그림자 받침 없음).
+- **v11b(사용자 승인 2026-12-02) → 20절**: 손 확인·3·2·1·놀이·일시정지의 바탕은 "크게"를 뺀 모든 경우(작게·숨기기·터치·재생) 해 질 녘 마을 그림 + 스티커 10칸(20.1·20.4). 결과 화면 축소판과 새 문구 2개 "오늘 붙인 스티커"·"{n} / 10"(20.4-4).
 - 설명 글자 크기: 가로 화면에서 `clamp(22px, 3.2vw, 40px)`, 두 줄까지(넘치면 글자를 줄임). 가장 긴 설명은 10단어 — 1024×768과 768×1024에서 두 줄 안에 들어가야 한다(E2E 검사).
 - 대비: 카드는 흰 바탕·진한 남색 글자·두꺼운 테두리. 화면 글자 대비 4.5:1 이상. **v6(사용자 승인 2026-11-27)**: 색·모양은 17.3·17.5가 기준 — 카드 = 종이 `#fffdf7` + 검은(`#141414`) 글자 900·4px 검은 테두리·하드 섀도, 설명 띠 = 종이 + 검은 글자. 모든 글자 대비 4.5:1 이상(17.7).
 - **시작 화면 난이도 줄(v2) [사용자 승인 2026-11-26]**
@@ -688,7 +696,7 @@ R_OPEN = 1.80, R_FIST = 0.90                              [추정]
   - 줄 아래 한 줄 설명(고른 난이도·학년군에 따라 바뀜, v9 사용자 승인 2026-11-27): Easy "천천히 떨어져요. 처음 하는 친구에게 좋아요." / Normal "조금 빨라요. {위} 단어가 2개 섞여 나와요." / Hard "빠르고 헷갈려요. {위} 단어가 4개 나와요!" / Very Hard "중학·심화 단어가 아주 빠르게! 최고의 도전!". `{위}`는 학년군 3~4이면 `5~6학년`, 5~6·모두이면 `중학` — 예: "조금 빨라요. 중학 단어가 2개 섞여 나와요.", "빠르고 헷갈려요. 5~6학년 단어가 4개 나와요!". 학년군을 바꾸면 바로 바뀐다. (v2·v4 문구: Normal "조금 빨라요. 비슷한 단어가 섞여 나와요.", Hard "빠르고 헷갈리는 단어가 많아요. 도전해 보세요!", Very Hard "중학교 단어가 아주 빠르게 떨어져요. 최고의 도전!")
   - **Very Hard를 고르면(v4)** 학년군 줄을 흐리게(투명도 0.4, 누를 수는 있음 — 값은 기억) 하고 그 아래 "Very Hard는 학년과 상관없이 중학·심화 단어로 나와요"(v9 — v4는 "…중학 단어로 나와요"). 다른 난이도로 바꾸면 원래대로.
   - 기본 선택: 기억한 값, 없으면 Normal. URL `?difficulty=easy|normal|hard|veryhard`가 있으면 그것이 우선(저장도 함).
-  - 가로(1024×768, 1180×820)·세로(768×1024, 820×1180) 모두 시작 화면이 **스크롤 없이** 한 화면에 들어가야 한다(제목·부제·학년·난이도·소리·시작 버튼 두 개·개인정보 안내·서는 방법). 가로에서 높이가 모자라면 서는 방법 줄과 부제를 한 줄로 줄이고 글자를 줄인다(E6 검사).
+  - 가로(1024×768, 1180×820)·세로(768×1024, 820×1180) 모두 시작 화면이 **스크롤 없이** 한 화면에 들어가야 한다(제목·부제·학년·난이도·소리·카메라 화면 줄(v11)·시작 버튼 두 개·개인정보 안내·서는 방법). 가로에서 높이가 모자라면 서는 방법 줄과 부제를 한 줄로 줄이고 글자를 줄인다(E6 검사).
 
 ---
 
@@ -845,13 +853,13 @@ interface HandSource { start(): Promise<void>; poll(now: number): HandFrame | nu
 
 ## 9. 개인정보
 - 카메라 영상은 **이 기기 브라우저 안에서만** 손 위치를 찾는 데 쓰고, **저장하지 않고 어디에도 보내지 않는다.** 화면을 캡처하거나 녹화하는 코드가 없다. 서버·분석 도구·광고·외부 글꼴·외부 CDN 호출 없음.
-- `localStorage`에는 학년군별 최고 점수, 최근 정답 단어(v8부터: 풀마다 이번 바퀴에 낸 문항 id — 문제 더미 `catchword.bag.*`, 5.6.1), 소리 설정, 마지막 난이도만 둔다(개인을 알아볼 정보 없음).
+- `localStorage`에는 학년군별 최고 점수, 최근 정답 단어(v8부터: 풀마다 이번 바퀴에 낸 문항 id — 문제 더미 `catchword.bag.*`, 5.6.1), 소리 설정, 마지막 난이도, 카메라 화면 설정(v11 `catchword.cameraView` = `small|large|hidden`, 19.3-5)만 둔다(개인을 알아볼 정보 없음).
 - 시작 화면 안내(항상 보임, 앞에 SVG 카메라 아이콘): **"카메라 영상은 이 태블릿 안에서 손 위치를 찾는 데만 쓰여요. 저장하거나 다른 곳으로 보내지 않아요."**
 - **영어 읽어 주기와 인터넷 목소리(v7)**: 읽어 주기는 브라우저에 들어 있는 목소리를 쓴다(5.9). 그중 **인터넷 목소리**(`localService === false` — Chrome의 Google 목소리, Edge의 Microsoft Online (Natural) 목소리)를 고르면 **브라우저가 읽을 문장(영어 설명·정답 단어)만** 그 회사 서버로 보내 소리를 받아 온다 [확인: MDN `localService` = 원격 합성 여부. 실제로 무엇이 오가는지는 브라우저 몫이라 확인하지 못함 — 추정]. 카메라 영상·손 좌표·점수·저장값은 보내지 않는다. 소리를 끄면 읽어 주기를 하지 않으므로 아무것도 가지 않는다. 사용자는 이 점을 듣고 "Google 음성 우선"을 골랐다(15절).
   - 시작 화면 안내 둘째 줄(v7, 항상 보임, 첫 줄 바로 아래, 같은 글자 크기 또는 한 단계 작게, 앞에 SVG 스피커 아이콘): **"영어 읽어 주기는 인터넷 목소리(Google 등)를 쓸 수 있어요. 이때 영어 문제 문장만 보내져요."** (`strings.ts`의 `PRIVACY_VOICE_NOTICE`. 첫 줄 `PRIVACY_NOTICE`는 바꾸지 않는다.) "쓸 수 있어요"라고 쓴 이유: Safari처럼 인터넷 목소리가 없는 기기, 인터넷 목소리를 끈 뒤(5.9.2)에도 문장이 틀리지 않게.
   - 시작 화면이 스크롤 없이 들어가야 하는 조건(6.2, E6)은 그대로 — 넘치면 두 줄 모두 글자를 한 단계 줄이고, 그래도 넘치면 부제·서는 방법 줄을 줄이는 6.2의 순서를 따른다.
   - **E1·E7 검사는 그대로 유지된다**: 두 검사는 **페이지가 낸 요청**(Playwright `request` 사건)의 출처를 본다. 브라우저 내장 음성의 통신은 페이지의 `fetch`·XHR이 아니라 브라우저 자체 기능이라 페이지 요청에 잡히지 않고 CSP `connect-src`의 대상도 아니다 [추정]. 게다가 E9는 `speechSynthesis`를 가짜로 바꾸고, Playwright의 Chromium에는 Google 목소리가 없다 [추정]. 그래서 "사이트 밖 요청 0" 문장과 CSP 값은 바꾸지 않는다. 위 문장 "서버·분석 도구·광고·외부 글꼴·외부 CDN 호출 없음"은 **페이지**에 대한 말로 그대로 맞다.
-- 카메라가 켜져 있는 동안 화면 구석에 작은 "카메라 켜짐" 표시.
+- 카메라가 켜져 있는 동안 화면 구석에 작은 "카메라 켜짐" 표시. v11: 카메라 화면 작게·크게·숨기기 모두 그대로 보인다(숨기기여도 손 인식으로 카메라는 켜져 있음). 작은 창은 영상의 표시 크기만 바꾼 것이라 저장·전송이 없다(19.3-8). v11b 배경 그림은 모두 코드(인라인 SVG·CSS)로 그리며 그림 파일·외부 요청·저장이 없다(20절).
 - 디버그 녹화(`?debug=1&record=1`, 12.3)는 **손 좌표 숫자만** JSON으로 기기에 내려받게 하며(영상 아님), 사용자가 버튼을 눌러야만 만든다. 일반 화면에는 이 기능이 없다.
 - 보장 방법: E2E 테스트가 페이지가 낸 **모든 요청의 출처가 사이트와 같은지** 검사한다(12.2 E1). 추가로 `index.html`에 CSP 메타 태그를 시도한다:
   `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:`
@@ -872,7 +880,7 @@ interface HandSource { start(): Promise<void>; poll(now: number): HandFrame | nu
 - **인식 주기**: `requestAnimationFrame` 한 번에, `video.currentTime`이 바뀐 새 프레임일 때만 `detectForVideo` 1회(같은 프레임 두 번 검사 안 함). 시각 인자는 `max(performance.now(), 앞 시각 + 1)`로 항상 늘게. 최근 30회 평균 검사 시간이 40ms를 넘으면 새 프레임 2개 중 1개만 검사(화면 그리기를 지키기 위함), 25ms 아래로 내려오면 다시 모두 검사. [추정]
 - **GPU → CPU**: `delegate: 'GPU'`(전용 숨은 `<canvas>`를 `canvas` 옵션으로 줌)로 먼저 만들고, 만들기가 실패하거나 첫 5회 검사 중 예외가 나면 `close()` 후 `'CPU'`로 다시 만든다. URL `?delegate=CPU`로 강제 가능. 디버그 화면에 지금 쓰는 쪽을 표시.
 - 메인 스레드에서 돈다(Worker 안 씀) — 공식 예제 방식이고 GPU 대리 실행이 Worker에서 되는지 확인하지 못했다. 목표를 못 맞추면 다음 사이클 후보. [추정]
-- Canvas 그리기: 카드·커서·입자만. 그림자 블러는 쓰지 않는다(태블릿에서 느림). 입자는 동시에 120개 이하.
+- Canvas 그리기: 카드·커서·입자만. 그림자 블러는 쓰지 않는다(태블릿에서 느림). 입자는 동시에 120개 이하. v11: 카메라 화면 "작게"·"숨기기"에서는 커서 대신 큰 만화 손(손 하나에 다각형 2·폴리라인 10·사각형 1·원 3, `shadowBlur`·`filter` 없음)과 작은 창 속 점을 그린다. 작은 창은 영상의 CSS 크기만 바꿔 새 복사·`drawImage`가 없다(19.3-3·19.3-7). v11b: 놀이 배경은 정지 SVG(화면 크기가 바뀔 때만 다시 만듦) + 구름 4개의 CSS `transform`만 — rAF·캔버스 비용 0(20.6).
 
 ---
 
@@ -882,7 +890,7 @@ interface HandSource { start(): Promise<void>; poll(now: number): HandFrame | nu
 ├─ CLAUDE.md, spec.md, review.md(Review가 작성)
 ├─ README.md                       (v7, 14.4 U2 결정) 교사용 짧은 안내 — "영어 목소리" 절(5.9.3)
 ├─ docs/briefs/                    지침 파일(기존)
-├─ index.html                      #app 뼈대, CSP 메타, <video>, <canvas>, DOM 화면 자리
+├─ index.html                      #app 뼈대, CSP 메타, <video>, <canvas>, DOM 화면 자리 — v11b: `#camera-dim` 다음 `#play-bg`(20.7)
 ├─ package.json, package-lock.json
 ├─ tsconfig.json                   strict, target ES2022, moduleResolution bundler, types vite/client
 ├─ vite.config.ts                  base './', server.port 5173, test.include tests/unit/**/*.test.ts, environment node
@@ -900,10 +908,11 @@ interface HandSource { start(): Promise<void>; poll(now: number): HandFrame | nu
 │  └─ serve-dist.mjs               dist/를 /english1/ 아래로 주는 작은 정적 서버(E2E용, .wasm은 application/wasm)
 ├─ src/
 │  ├─ main.ts                      시작점: URL 매개변수 읽고 App 만들기
-│  ├─ config.ts                    HAND(4.6)·GAME(5.3~5.5)·PERF(10절)·SPEECH(5.9.2, v7) 상수 전부 — v2: GAME.DIFFICULTIES{easy,normal,hard}{stages, scoreMultiplier}, GAME.FALL_FLOOR{BASE_MS 300, WORD_MS {"3-4":400,"5-6":350}, MOVE_MS 1000, GRAB_MS 400, COMFORT_P 0.85}, GAME.DEFAULT_DIFFICULTY 'normal'(모두 깊게 얼림) — v8: `GAME.BAG_COOLDOWN` 30(`RECENT_MAX` 없앰), `STORAGE_KEYS.bagPrefix` 'catchword.bag.'·`legacyRecent` 'catchword.recent'·`legacyRecentVeryHard` 'catchword.recent.veryhard'(옮기기용) — **v9**: `DIFFICULTIES.<d>`의 단계 값·같은 주제 수(5.3.2)와 `upCount`·`upFrom`, `FALL_FLOOR.WORD_MS`를 난이도별 표 `{easy|normal|hard|veryhard: {'3-4','5-6','vh'}}`로(5.3.3), `FALL_FLOOR.PHYS_MIN_MS` 1850·`P_VISIBLE` 0.06(5.3.4), `STORAGE_KEYS.bestV9Prefix` 'catchword.best.v9.'·`legacyBagVeryHard` 'catchword.bag.veryhard'
+│  ├─ config.ts                    HAND(4.6)·GAME(5.3~5.5)·PERF(10절)·SPEECH(5.9.2, v7) 상수 전부 — v2: GAME.DIFFICULTIES{easy,normal,hard}{stages, scoreMultiplier}, GAME.FALL_FLOOR{BASE_MS 300, WORD_MS {"3-4":400,"5-6":350}, MOVE_MS 1000, GRAB_MS 400, COMFORT_P 0.85}, GAME.DEFAULT_DIFFICULTY 'normal'(모두 깊게 얼림) — v8: `GAME.BAG_COOLDOWN` 30(`RECENT_MAX` 없앰), `STORAGE_KEYS.bagPrefix` 'catchword.bag.'·`legacyRecent` 'catchword.recent'·`legacyRecentVeryHard` 'catchword.recent.veryhard'(옮기기용) — **v9**: `DIFFICULTIES.<d>`의 단계 값·같은 주제 수(5.3.2)와 `upCount`·`upFrom`, `FALL_FLOOR.WORD_MS`를 난이도별 표 `{easy|normal|hard|veryhard: {'3-4','5-6','vh'}}`로(5.3.3), `FALL_FLOOR.PHYS_MIN_MS` 1850·`P_VISIBLE` 0.06(5.3.4), `STORAGE_KEYS.bestV9Prefix` 'catchword.best.v9.'·`legacyBagVeryHard` 'catchword.bag.veryhard' — v11: `CAMVIEW`, `STORAGE_KEYS.cameraView`(19.4), v11b: `PLAY_BG`(20.7)
 │  ├─ styles.css
-│  ├─ app/App.ts                   화면 상태 기계(start→loading→handcheck→playing⇄paused→result, error), 한 개의 rAF 루프
-│  ├─ app/params.ts                ?input=camera|pointer|replay, ?band, ?seed(**v8: `?test=1`이 함께 있을 때만 — 없으면 null**), ?debug=1, ?test=1, ?delegate=CPU|GPU, ?clock=manual(`?test=1`이 함께 있을 때만 켜짐 — 없으면 무시), ?difficulty=easy|normal|hard|veryhard(v2·v4)
+│  ├─ app/App.ts                   화면 상태 기계(start→loading→handcheck→playing⇄paused→result, error), 한 개의 rAF 루프 — v11: `data-camview`, 작은 창 사각형, 손 그림/커서 고르기(19.4)
+│  ├─ app/camView.ts               (v11, 순수) `CamView` 타입, `parseCamView`, `miniRect`, `miniDot`(19.4)
+│  ├─ app/params.ts                ?input=camera|pointer|replay, ?band, ?seed(**v8: `?test=1`이 함께 있을 때만 — 없으면 null**), ?debug=1, ?test=1, ?delegate=CPU|GPU, ?clock=manual(`?test=1`이 함께 있을 때만 켜짐 — 없으면 무시), ?difficulty=easy|normal|hard|veryhard(v2·v4), ?camview=small|large|hidden(v11)
 │  ├─ camera/camera.ts             getUserMedia 열기·닫기, 오류 → ErrorKind
 │  ├─ camera/errors.ts             ErrorKind → 한국어 문구(8.2)
 │  ├─ hand/tracker.ts              HandFrame·HandSource 타입
@@ -923,16 +932,18 @@ interface HandSource { start(): Promise<void>; poll(now: number): HandFrame | nu
 │  ├─ game/session.ts              한 판 진행·채점·결과 (순수, 시간은 update(dt)로만)
 │  ├─ game/scoring.ts              5.5 (순수) — v2: 배율 인자 추가
 │  ├─ game/difficulty.ts           5.3.2~5.3.3 (순수, v2): 난이도 이름 검사, 단계 고르기, fallMsFor(answer, stage), 바닥 계산 — v9: `timeNeededMs`·`floorMs`·`fallMsFor`가 난이도를 받음(`fallMsFor(answer, stage, difficulty)`)
-│  ├─ render/canvasRenderer.ts     카드·커서·겨냥 빛·입자 그리기
+│  ├─ render/canvasRenderer.ts     카드·커서·겨냥 빛·입자 그리기 — v11: `drawGloves`·`drawMiniDots`
+│  ├─ render/glove.ts              (v11, 순수) `gloveShape` — 손 그림 21점 옮기기·최소 크기(19.3-3)
+│  ├─ render/playBg.ts             (v11b, 순수) `sceneSvg`·`cloudSvgs`·`stickerSlots`·`stickerSvg` — 놀이 배경 그림(20.7)
 │  ├─ render/effects.ts            입자·흔들림
-│  ├─ ui/screens.ts                시작·준비·손 확인·일시정지·결과·오류 DOM
+│  ├─ ui/screens.ts                시작·준비·손 확인·일시정지·결과·오류 DOM — v11: 시작 화면 "카메라 화면" 줄
 │  ├─ ui/hud.ts                    설명 띠·점수·문제 번호
-│  ├─ ui/strings.ts                모든 화면 문구(6.1)
+│  ├─ ui/strings.ts                모든 화면 문구(6.1) — v11: 새 문구 4개(19.3-5)
 │  ├─ audio/sfx.ts                 Web Audio 효과음
 │  ├─ audio/speech.ts              영어 읽어 주기(v5: voiceschanged 듣기, chooseVoice 결과 적용 · v7: 5.9.2 기다렸다 말하기, 인터넷 목소리 감시·기기 안 목소리로 다시 말하기)
 │  ├─ audio/voicePick.ts           5.9.1 목소리 고르기(순수, v5 · v7: 등급 A/N/G/B/C/D, wait/skip, excludeRemote)
 │  ├─ platform/wakeLock.ts
-│  ├─ platform/storage.ts          localStorage try/catch 감싸기 — v8: recent 함수 없앰, `remove(key)`·`migrateRecentToBags()` 더함 — v9: `migrateVeryHardBag()`(5.6.1 ⑦-2), 최고 점수 키 v9(5.5)
+│  ├─ platform/storage.ts          localStorage try/catch 감싸기 — v8: recent 함수 없앰, `remove(key)`·`migrateRecentToBags()` 더함 — v9: `migrateVeryHardBag()`(5.6.1 ⑦-2), 최고 점수 키 v9(5.5) — v11: `loadCamView`·`saveCamView`
 │  ├─ platform/bagStore.ts         (v8) 5.6.1 ⑥ 더미 저장(메모리 + localStorage, persist 끄기), 키 `catchword.bag.<3-4|5-6|vh-mid|vh-adv>`(v9 — v8은 `<3-4|5-6|veryhard>`)
 │  ├─ debug/debugOverlay.ts        ?debug=1: 21점 뼈대, 손가락별 c_f·C·상태, fps(그리기·인식), 검사 ms, 영상 크기, delegate, 고른 목소리(v5)
 │  ├─ debug/testHooks.ts           ?test=1: window.__eg (12.2)
@@ -941,7 +952,7 @@ interface HandSource { start(): Promise<void>; poll(now: number): HandFrame | nu
 └─ tests/
    ├─ helpers/handSynth.ts         4.7 합성 손
    ├─ unit/*.test.ts               12.1
-   └─ e2e/*.spec.ts                12.2 (v6: `e11-design.spec.ts` 새로 — 17.11)
+   └─ e2e/*.spec.ts                12.2 (v6: `e11-design.spec.ts` 새로 — 17.11 · v11: `e12-camview.spec.ts` 새로 — 19.5 · v11b: `e13-playbg.spec.ts` 새로 — 20.8)
 ```
 - `package.json` scripts: `dev`(vite), `dev:https`(basic-ssl을 켜고 `--host`), `build`(`tsc --noEmit && vite build`), `preview`, `typecheck`, `test`(vitest run), `check:data`, `test:e2e`(build 후 playwright test), `check`(typecheck + test + check:data + test:e2e), `prepare-assets`(copy-mediapipe), `predev`/`prebuild`: `npm run prepare-assets`.
 - `dev:https`의 basic-ssl 플러그인은 환경 변수 `HTTPS=1`일 때만 vite 설정에 넣는다(일반 개발·빌드에는 영향 없음).
@@ -971,6 +982,11 @@ interface HandSource { start(): Promise<void>; poll(now: number): HandFrame | nu
 | `strings.test.ts` | 8.2·9절 문구가 strings.ts에 그대로 있음(v7: `PRIVACY_VOICE_NOTICE` 포함) **v9**: 6.2 한 줄 설명(Normal·Hard는 학년군 3~4·5~6·모두 각각), Very Hard 학년 줄 안내, 결과 머리 "Very Hard · 중학·심화 단어"가 spec과 같음. |
 | `voicePick.test.ts`(v5 → v7) | 목록 예는 `tests/helpers/voices.ts`에 둔다(v7: `macChromeVoices()`·`windowsChromeVoices()`·`edgeVoices()` 추가). ① 이 맥 en-US 28개(Albert, Bad News, Bahh, Bells, Boing, Bubbles, Cellos, Eddy, Flo, Fred, Good News, Grandma, Grandpa, Jester, Junior, Kathy, Organ, Ralph, Reed, Rocko, Samantha, Sandy, Shelley, Superstar, Trinoids, Whisper, Wobble, Zarvox) + 다른 언어 섞음(**맥 Safari 예상 목록** — Google 없음) → Samantha ② 같은 목록을 `say` 표기(`Eddy (영어(미국))`, `Samantha (영어(미국))`, lang `en_US`)로 → Samantha ③ 장난용만(Albert, Bells, Zarvox) → **`skip`**(v5 `lang-only`) ④ 빈 목록 → **`wait`**(v5 `lang-only`) ⑤ ko-KR·ja-JP만 → `skip` ⑥ 안드로이드 예(`한국어 대한민국` ko-KR default, `English United States` en-US local, `English United Kingdom` en-GB) → English United States ⑦ **윈도 크롬 예**(Microsoft David·Zira·Mark local, Google US English·Google UK English Female remote) → **Microsoft David**(v5와 같음 — Microsoft 목록, U1), Google을 목록 맨 앞에 두어도 David, `excludeRemote` → David ⑧ **엣지 예**(Microsoft David·Zira·Mark local + `Microsoft Aria Online (Natural) - English (United States)`·`Microsoft Jenny Online (Natural) - English (United States)`·`Microsoft Sonia Online (Natural) - English (United Kingdom)` remote, Google 없음) → Aria, `excludeRemote` → David. 일부러 Google US English를 더해도 Aria(N이 G·B보다 먼저) ⑨ `Samantha`·`Samantha (Enhanced)` → Samantha (Enhanced) ⑩ en-US는 Eddy·Flo뿐 + en-GB Daniel → Daniel, Daniel이 없으면 Eddy ⑪ 대소문자·`_`/`-`가 섞인 lang(`EN_us`) 처리 ⑫ **이 맥 Chrome 목록**(`유나` ko-KR default local + ①의 en-US 28개 + `Daniel` en-GB local + remote: `Google Deutsch` de-DE, `Google US English` en-US, `Google UK English Female`·`Google UK English Male` en-GB, `Google 한국의` ko-KR, `Google 日本語` ja-JP) → **Google US English**(grade G), `excludeRemote` → Samantha ⑬ ⑫ + `Samantha (Enhanced)` local → Samantha (Enhanced)(A가 G보다 먼저) ⑭ ⑫에서 en-US를 모두 뺀 목록 → **Google UK English Female**(같은 en-gb 안에서 G가 Daniel(B)보다 먼저, Female·Male은 목록 순서) ⑮ **기본이 한국어인 목록**: 어떤 목록에서도 결과가 ko-* 목소리가 아님 — `유나` default + 영어 없음 → `skip`, `유나` default + 장난용뿐 → `skip`, `유나` default + Samantha → Samantha ⑯ `excludeRemote`인데 영어가 모두 remote(Google US English·Google UK English Female만) → `skip` ⑰ 등급: `voiceGrade`가 Samantha (Enhanced)=A, Microsoft Aria Online (Natural)=N, Google US English=G, Google UK English Female=G, Samantha=B, English United States=C, Grandpa (영어(미국))=D; `describeChoice`가 `Google US English (en-US, remote, G) · voice` ⑱ **한국어 윈도 크롬 예**(`Microsoft Heami - Korean (Korean)` ko-KR local default + Google US English·Google UK English Female·`Google 한국의` remote) → Google US English(영어 Microsoft 목소리가 없으니 v5와 같음), `excludeRemote` → `skip` ⑲ **윈도 판별은 목록으로만**: ⑫(맥 Chrome 목록)에 `Microsoft Zira - English (United States)` en-US local 하나를 **맨 앞에** 더하면 → Zira(Microsoft 목록이 되어 B가 G보다 먼저), **맨 뒤에** 더하면 → Samantha(Zira와 같은 B — 목록 순서, Review 17절), 어느 쪽이든 Google이 아님. ⑫ 그대로면 Google US English. `chooseVoice`는 UA·`navigator`를 읽지 않음(인자만) |
 | `speech.test.ts`(v5 → v7) | 가짜 `speechSynthesis`(목록 바꾸기 + `voiceschanged`, 발화마다 `onstart`/`onend`/`onerror`를 테스트가 정해서 부름 — remote 목소리는 "제때 시작"·"시작 안 함"·"`network` 오류"·"`onstart` 없이 `onend`" 중 고름) + `vi.useFakeTimers()`로: ① 빈 목록에서 `say()` → 바로 말하지 않음, 300ms 뒤 `voiceschanged`(맥 Chrome 목록) → 그 문장을 Google US English로 말함, `u.voice`가 null인 발화 0 ② 빈 목록에서 1000ms 동안 목록이 안 옴 → 아무것도 말하지 않음(`describe()` = `skip`), 그 뒤 목록이 오고 `say()` → 말함 ③ 기다리는 중 새 `say('b')` → `b`만 말함 ④ 기다리는 중 `cancel()` → 목록이 와도 말하지 않음 ⑤ remote가 1500ms 안에 시작 안 함 → 1500ms에 `cancel()` 뒤 **같은 문장**을 Samantha로 말함, 다음 `say()`는 Google을 거치지 않고 바로 Samantha, `describe()` 끝에 `인터넷 목소리 끔` ⑥ remote가 1499ms에 `onstart` → 다시 말하지 않음, 인터넷 목소리 그대로 ⑦ remote `onerror('network')`(시작 전) → 타이머를 기다리지 않고 바로 Samantha로 다시 ⑧ `onerror('interrupted')`·`('canceled')` → 다시 말하지 않고 인터넷 목소리 그대로 ⑨ `onstart` 없이 `onend`(사용자 동작 전 흉내) → 다시 말하지 않고 인터넷 목소리 그대로 ⑩ `onstart` 뒤 `onerror('network')` → 다시 말하지 않음, 다음 `say()`부터 Samantha ⑪ remote 감시 중 새 `say('b')` → 앞 문장의 1500ms 타이머가 와도 아무것도 다시 말하지 않음 ⑫ 장난용만 → 말하지 않음, 한국어만 → 말하지 않음(어떤 경우에도 `u.voice`가 null이거나 ko-*인 발화 0 — `prime()`의 소리 0 빈 발화만 예외) ⑬ local 목소리(Samantha)는 감시 타이머를 걸지 않음 ⑭ `rate 0.9`·`pitch 1`, 소리 끔이면 말하지 않음 ⑮ 고품질 목소리를 내려받아 목록이 바뀜 → 다시 고름(v5와 같음) |
+| `camView.test.ts`(v11, 19.5) | `parseCamView` — `small|large|hidden`만, 대소문자·빈 값·`big` → null. `miniRect` — 화면 4종(19.3-2 표의 x·y·w·h를 테스트 안에서 식으로 따로 계산해 비교), 손 확인 ×1.4, 결과·시작·오류 → null, 창 비 = 화면 비(±0.01). `miniDot` — 화면 가운데 → 창 가운데, 화면 오른쪽 아래 → 창 오른쪽 아래 |
+| `glove.test.ts`(v11, 19.5) | 21점이 아니면·NaN이면 null, `pos − raw`만큼 모든 점이 옮겨짐, `unit`이 최소보다 작으면 손바닥 중심을 축으로 키움(손바닥 중심 = `pos` 그대로, 점0~점9 거리 = 최소), 크면 그대로, 같은 입력 = 같은 결과(입력 배열을 바꾸지 않음) |
+| v11 덧붙임 — `params`·`storage`·`strings` | `?camview=hidden` → `hidden`, `?camview=xx` → null / `loadCamView` 기본 `small`·저장·다시 읽기·이상한 저장값 → `small`·저장이 막혀도 예외 없음 / 새 문구 4개가 19.3-5와 같음 |
+| `playBg.test.ts`(v11b, 20.8) | ① 화면 4종에서 스티커 10칸이 모두 놀이 영역 안이고 작은 창 사각형(놀이·손 확인 1.4배)과 겹치지 않음 ② 칸끼리 겹치지 않음 ③ SVG에 바깥 주소 없음 ④ 같은 입력 = 같은 문자열 ⑤ 스티커·달·창을 뺀 풍경 색의 상대 휘도 ≤ 0.15 |
+| v11b 덧붙임 — `strings` | 새 문구 2개("오늘 붙인 스티커", `{n} / {total}`)가 20.4-4와 같음 |
 
 ### 12.2 자동 — 브라우저 테스트(Playwright, chromium)
 - 설정: `webServer`가 `node scripts/serve-dist.mjs --dir dist --prefix /english1/ --port ${E2E_PORT:-4173} --host 127.0.0.1`(`reuseExistingServer: false`). `baseURL = http://127.0.0.1:4173/english1/`. 프로젝트: `tablet-landscape`(1180×820, hasTouch), `tablet-portrait`(820×1180, hasTouch), `small-landscape`(1024×768).
@@ -985,12 +1001,14 @@ interface HandSource { start(): Promise<void>; poll(now: number): HandFrame | nu
 | E3 | 재생 모드: 합성 손(handSynth)으로 ① 정답 카드 위로 편 손 이동 → 쥠 → 정답 처리 ② 주먹 쥔 채 등장 → 잡기 없음 ③ 쥔 채로 카드 3장을 지나감 → 잡기 없음 ④ 오답 카드에서 쥠 → 오답 처리 ⑤ 손 3초 사라짐 → 일시정지 화면. 거울 변환(정규화 x=0.2 → 화면 오른쪽) 확인. |
 | E4 | 카메라 오류 흉내(`addInitScript`로 `getUserMedia`를 각 DOMException으로 거부시키기, `mediaDevices` 없애기): 8.2 문구가 뜨고 [터치로 하기]로 게임이 시작됨. |
 | E5 | 실제 MediaPipe 적재: chromium 인자 `--use-fake-ui-for-media-stream --use-fake-device-for-media-stream`, 권한 `camera` 부여 → [카메라로 시작] → 30초 안에 손 확인 화면, 디버그 훅으로 검사 횟수 > 10, 오류 0. `?delegate=CPU`로 한 번 더. (가짜 카메라 무늬에는 손이 없으므로 손 0개가 정상.) |
-| E6 | 배치: 세 화면 크기에서 가장 긴 설명(10낱말)·가장 긴 단어(10자)가 넘치지 않음(설명 띠 두 줄 이내, 카드 글자 폭 ≤ 카드 폭 − 24). v2: 시작 화면이 1024×768·1180×820·768×1024·820×1180에서 스크롤 없이 들어가고(문서 높이 ≤ 창 높이), 난이도 버튼 세 개가 모두 보이고 높이 ≥ 56px, 한국어 글자가 낱말 중간에서 줄바꿈되지 않음. **v9**: 새 한 줄 설명(가장 긴 줄 28자 — Normal, 3~4 선택)으로 시작 화면 스크롤 없음(화면 4종). |
+| E6 | 배치: 세 화면 크기에서 가장 긴 설명(10낱말)·가장 긴 단어(10자)가 넘치지 않음(설명 띠 두 줄 이내, 카드 글자 폭 ≤ 카드 폭 − 24). v2: 시작 화면이 1024×768·1180×820·768×1024·820×1180에서 스크롤 없이 들어가고(문서 높이 ≤ 창 높이), 난이도 버튼 세 개가 모두 보이고 높이 ≥ 56px, 한국어 글자가 낱말 중간에서 줄바꿈되지 않음. **v9**: 새 한 줄 설명(가장 긴 줄 28자 — Normal, 3~4 선택)으로 시작 화면 스크롤 없음(화면 4종). **v11(19.5)**: 시작 화면 새 줄 "카메라 화면"이 있어도 화면 4종 × 학년 3 × 난이도 4 스크롤 없음, 새 줄 3칸 한 줄·높이 ≥ 52, 새 줄 어절 끊김 0. |
 | E7 | 개인정보 문구가 시작 화면에 보임(v7: 둘째 줄 `PRIVACY_VOICE_NOTICE`도), 터치 모드에서 `getUserMedia`가 불리지 않음. |
 | E9(v5 → v7) | 목소리: `addInitScript`로 `speechSynthesis.getVoices`가 정한 목록을 돌려주고, `speak`가 넘겨받은 `{text, voice?.name, lang, rate, pitch}`를 기록하며, 발화의 `onstart`·`onend`를 흉내(local은 바로, remote는 설정에 따라 "바로 시작" 또는 "시작 안 함")하게 바꾼 뒤 터치 모드 한 판(`?input=pointer&seed=7&test=1&clock=manual&difficulty=easy&debug=1`). **모든 경우에 공통: 소리가 있는(빈 글자가 아닌) 발화 중 `voice`가 null이거나 ko-*인 것 0개, Albert 0회.** ① **맥 Safari 목록**(voicePick ①, Google 없음) → 설명·단어 읽기 모두 Samantha(v5 E9 그대로) ② **맥 Chrome 목록**(voicePick ⑫, remote 바로 시작) → 모두 Google US English, `state().voice` = `Google US English (en-US, remote, G) · voice` ③ **맥 Chrome 목록 + 인터넷 끊김**(remote는 시작 안 함) → 첫 설명은 Google US English로 한 번, 약 1.5초 뒤(실제 시간, `expect.poll`) 같은 문장을 Samantha로 다시, 그 뒤 모든 발화가 Samantha, `state().voice`가 `· 인터넷 목소리 끔`으로 끝남, 게임은 10문제 끝까지(소리와 상관없이 문제가 진행됨) ④ 처음 빈 목록 → 0.5초 뒤 `voiceschanged`로 맥 Chrome 목록 → 첫 설명이 건너뛰어지지 않고 Google US English로(목소리 null 발화 0 — v5의 lang-only 기대를 바꿈) ⑤ 목록이 끝내 빈 채 → 소리가 있는 발화 0개, 결과 화면까지 한 판이 정상으로 끝남, 콘솔 오류 0 ⑥ **윈도 Chrome 목록**(voicePick ⑦, remote 바로 시작) → 모두 Microsoft David, Google 0회(U1 "윈도는 지금 그대로") |
 | E10(v8) | 섞은 카드 더미(터치 모드, `?input=pointer&test=1&clock=manual&difficulty=easy`, 정답은 문제마다 `state()`의 정답 카드로 읽어 모음 — 정답만 눌러 빨리 끝냄): ① **이어짐**: seed 없이 `&band=5-6`으로 2판(결과 화면 AGAIN/[다시 하기]) → 정답 20개 모두 다름, `localStorage` `catchword.bag.5-6`의 `used`가 그 20개 id와 같음(순서대로), `state().bag.remaining['5-6']` = 67 → **새로고침** → 1판 → 앞 20개와 겹침 0, `used` 30개 ② **경계**: `addInitScript`로 `catchword.bag.5-6` = `used` 80개(테스트가 `questions.json`에서 5~6 id를 읽어 앞 80개)·`recent` 그중 마지막 30개를 넣고 `&band=5-6`으로 1판 → 남았던 7개 id가 모두 정답에 있고, 나머지 3개는 7개도 `recent`도 아님, 판 뒤 `used`는 3개 ③ **버린 판 되돌리기**: 빈 상태에서 `&band=3-4` 한 판을 3번 문제가 나온 뒤 일시정지 → [처음으로] → `used` = 1~3번 정답 id 3개(4~10번 없음), `recent`도 3개 ④ **"모두" 공유**: `&band=3-4` 1판 뒤 시작 화면에서 [모두]로 1판 → 두 판 정답 겹침 0, `catchword.bag.3-4`·`catchword.bag.5-6`의 `used` 합이 20 ⑤ **seed는 테스트 모드에서만**: `?input=pointer&seed=7&band=5-6`(test=1 없음 — 훅이 없으므로 `#btn-touch` → `#start-card`를 누르고 보통 시계로 3·2·1이 지나기를 `expect.poll`로 기다림) → 판이 시작되면 `catchword.bag.5-6`이 `used` 10개로 저장돼 있음(seed를 무시한 보통 모드라서 저장함). `?input=pointer&test=1&clock=manual&seed=7&band=5-6`을 두 번(새 페이지) 열어 첫 판 정답 10개가 서로 같고, 미리 넣어 둔 `catchword.bag.5-6` 값이 한 판 뒤에도 바뀌지 않고 다른 `catchword.bag.*` 키도 생기지 않음, `state().bag.persist === false` ⑥ **저장 막힘**: `addInitScript`로 `Storage.prototype.getItem`·`setItem`·`removeItem`이 예외를 던지게 → 2판 정답 20개 모두 다름, 콘솔 오류 0, 결과 화면 정상 ⑦ **옛 키 옮기기**: `catchword.recent` = `["cat","dog"]`(3~4 단어) 넣고 열기 → `catchword.recent` 없어짐, `catchword.bag.3-4`의 `used`에 두 단어의 id, 그 판 정답에 cat·dog 없음 **v9**: 더미 이름 `vh-mid`·`vh-adv`. Hard 5~6 한 판 뒤 `catchword.bag.5-6`에 6개·`catchword.bag.vh-mid`에 4개. 옛 `catchword.bag.veryhard`를 미리 넣고 열면 두 키로 나뉘고 지워짐. |
 | E8(v2) | 난이도: ① 시작 화면에서 Hard를 누르고 새로고침 → Hard가 선택돼 있음(`catchword.difficulty`) ② `?difficulty=easy`가 기억한 값보다 우선 ③ 설명 띠 배지·결과 화면에 고른 난이도 표시 ④ Hard·Normal·Easy 각각 터치 모드 한 판(`seed` 고정, 문제마다 오답 0~2번 섞어 누름): 점수 = 독립 계산(배율·감점·0점 바닥 포함), `state()`의 문제별 `fallMs`·카드 수가 5.3.2·5.3.3 식과 같음 ⑤ 최고 점수가 `catchword.best.<band>.<difficulty>`에 저장되고, v1 키만 있는 상태로 열면 Easy 최고 점수로 옮겨짐 ⑥ 첫 시도 8/10 이상이면 도전 권유 문구 **v9**: Normal·Hard·Very Hard 각각 터치 한 판(`seed` 고정): 문제별 `fallMs`가 5.3.3 식(테스트가 따로 계산)과 같고, `level: 'up'` 문제 수·자리가 5.3.2대로, 최고 점수가 `catchword.best.v9.*`에 저장, 한 줄 설명이 학년군에 따라 바뀜. |
-| E11(v6) | v6 디자인(17.11): ① 시작·놀이·결과·오류에서 주요 글자 짝의 계산된 대비 ≥ 4.5(`#clue`/`.band`, `.seg[aria-pressed=true]`, `#btn-camera`, `#score b`, `.review td`, `#error-msg` — `getComputedStyle` color와 가장 가까운 불투명 배경색, WCAG 식) ② Tab으로 `#btn-camera`에 가면 `outline-style` `solid`·폭 ≥ 3px ③ `reducedMotion: 'reduce'`에서 `#btn-camera::after` 애니메이션 없음 ④ `aria-pressed` true/false 칸의 `box-shadow`가 다름 ⑤ 글꼴 파일(`.woff`·`.woff2`·`.ttf`·`.otf`) 요청 0. 기존 E1·E2·E6·E8 기대값은 그대로 통과해야 한다(17.11). |
+| E11(v6) | v6 디자인(17.11): ① 시작·놀이·결과·오류에서 주요 글자 짝의 계산된 대비 ≥ 4.5(`#clue`/`.band`, `.seg[aria-pressed=true]`, `#btn-camera`, `#score b`, `.review td`, `#error-msg` — `getComputedStyle` color와 가장 가까운 불투명 배경색, WCAG 식) ② Tab으로 `#btn-camera`에 가면 `outline-style` `solid`·폭 ≥ 3px ③ `reducedMotion: 'reduce'`에서 `#btn-camera::after` 애니메이션 없음 ④ `aria-pressed` true/false 칸의 `box-shadow`가 다름 ⑤ 글꼴 파일(`.woff`·`.woff2`·`.ttf`·`.otf`) 요청 0. 기존 E1·E2·E6·E8 기대값은 그대로 통과해야 한다(17.11). **v11 덧붙임(19.5)**: ⑥ 바깥 받침 없음 — 시작·일시정지·결과·오류 화면의 모든 `.btn`·`.seg`·`.pause-btn`·`.grab-card`의 계산된 `box-shadow`를 쉼표로 나눠 각 조각이 `inset`이거나 x·y 거리 0(겨냥 고리)인지(오른쪽 아래로 밀린 바깥 그림자 0개) ⑦ `.band`·`.card-panel`·`.reveal`·`.result-table-wrap`·`.hc-text`·`.subtitle`의 `box-shadow`가 `none`. ④는 그대로 통과해야 한다. |
+| E12(v11) | 카메라 화면(`tests/e2e/e12-camview.spec.ts`, 19.5): ① 시작 화면 기본 `작게`가 눌려 있고, `크게`를 누르고 새로고침 → `크게`(`catchword.cameraView`), `?camview=hidden`이 저장값보다 우선 ② 가짜 카메라(E5와 같은 chromium 인자·권한): `?camview=small`로 손 확인까지 → `#app[data-camview=small]`, `#camera-video` 사각형이 19.3-2 식(손 확인 ×1.4)과 ±2px, 왼쪽 아래, 설명 띠·`#camera-badge`와 겹치지 않음. `?camview=hidden` → 영상 `opacity` 0이고 `video.currentTime`이 늘어남 + 디버그 훅 검사 횟수 > 10. `?camview=large` → 영상이 창 전체(지금과 같음) ③ 화면 4종에서 놀이 창 사각형이 설명 띠·`#pause-btn`·`#camera-badge`와 겹치지 않음(재생 모드 + `miniRect` 값으로) ④ 터치 모드: `getUserMedia` 0회(E7과 같음), 시작 화면 줄은 보임. |
+| E13(v11b) | 놀이 배경(`tests/e2e/e13-playbg.spec.ts`, 20.8): ① 터치 모드 한 판(`?input=pointer&seed=7&test=1&clock=manual`): 놀이 중 `#play-bg` 보임, `[data-slot]` 10개, 정답 1번 → `[data-slot][data-on]` 1개, 오답 → 그대로, 정답 10개 → 10개 ② 결과 화면 축소판 글자 `n / 10` = `state()` 맞힌 문제 수, 화면 4종 스크롤 없음 ③ 가짜 카메라 `?camview=large` → `#play-bg` 안 보임, `?camview=hidden` → 보임 ④ `reducedMotion: 'reduce'` → 구름 `animation-name` `none` ⑤ 요청이 모두 같은 출처. |
 
 ### 12.3 실제 손 녹화 재생(선택, S7)
 - 태블릿에서 `?debug=1&record=1`로 열어 [녹화] → 사람이 손을 펴고 쥐기 10번 등을 한 뒤 [저장] → `HandFrame[]` JSON이 기기에 내려받아짐(손 좌표만). 사용자가 이 파일을 맥으로 옮겨 `tests/fixtures/replays/`에 두면, 단위 테스트가 "쥠 10번 → 잡기 10회, 편 채로 흔들기 → 잡기 0"을 확인한다. 파일이 없으면 이 테스트는 건너뛴다(skip, 실패 아님).
@@ -998,7 +1016,7 @@ interface HandSource { start(): Promise<void>; poll(now: number): HandFrame | nu
 ### 12.4 사람이 태블릿에서 확인(자동으로 확인할 수 없는 것) — Review가 목록을 만들고 사용자/코디네이터가 수행
 iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또는 `npm run dev:https`:
 1. 카메라 허락 창이 뜨고 앞 카메라가 켜짐. 거부 후 문구와 [터치로 하기].
-2. 거울: 오른손을 오른쪽으로 → 커서도 오른쪽. 커서가 화면 속 내 손바닥 위에 있음.
+2. 거울: 오른손을 오른쪽으로 → 커서도 오른쪽. 커서가 화면 속 내 손바닥 위에 있음. (v11: 카메라 화면 "크게"에서. "작게"·"숨기기"는 손 그림이 손 자리를 따라가는지 → 16번)
 3. 1m·1.5m·2m 거리에서 펴기·쥐기 각 10회: 잡기 인식 ≥ 9/10, 편 손을 빨리 흔들 때 잘못된 잡기 0. (어린이 손으로 꼭 한 번.)
 4. 역광(창문 등지기)·어두운 교실에서 3번 반복.
 5. 뒤에 다른 사람이 서 있을 때 그 손으로 잡히지 않음.
@@ -1012,6 +1030,8 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
 13. (v7) 맥 발음 확인 — ① 맥 Chrome `?debug=1`: 고른 목소리 `Google US English (en-US, remote, G)`, 한 판 들어 보고 윈도 PC와 비슷한 원어민 억양인지(한국어 억양·콩글리쉬가 아닌지) ② 같은 맥 Chrome에서 와이파이를 끈 채 새로고침 → 첫 설명이 약 1.5초 안에 Samantha로 들리고 디버그에 `인터넷 목소리 끔`, 그 뒤 문제는 바로 Samantha ③ 맥 Safari: Samantha(또는 내려받은 고품질 목소리) — 5.9.3 경로로 Samantha 고품질(또는 Ava)을 내려받고 Safari를 다시 연 뒤 디버그에 `(Enhanced)`/`(Premium)`·등급 A가 나오는지(나오지 않으면 Safari가 고품질 목소리를 페이지에 주지 않는 것 — 보고) ④ iPad Safari: 같은 확인 + 5.9.3 iPad 경로가 맞는지 ⑤ 윈도 Chrome: `Microsoft David`(U1 — 이전과 같음), 윈도 Edge: Aria — 둘 다 이전과 같은 목소리·소리인지 ⑥ 학교 와이파이에서 Google 시작이 1.5초 안에 되는지(디버그에 `인터넷 목소리 끔`이 뜨지 않는지 — 뜨면 그 망에서 늦은 것, `REMOTE_START_TIMEOUT_MS` 조정 근거) ⑦ 어느 기기에서도 한국어 목소리(유나 등)로 영어를 읽는 일이 없는지.
 14. (v8) 문제 순서 — 배포 주소에서 ① 5~6학년·Easy로 3판 연속: 같은 정답 단어가 다시 나오지 않음(결과 복습표 사진) ② 새로고침 뒤 1판: 앞 3판 단어가 나오지 않음 ③ `?debug=1`의 `문제 더미: 5-6 …/87 남음`이 판마다 10씩 줄어듦 ④ `?seed=7&debug=1`로 열어 한 판: 디버그 더미 줄에 `저장 안 함`이 없고 남은 수가 10 줄어듦(seed가 무시되고 보통처럼 더미를 씀) ⑤ iPad Safari 사생활 보기에서도 한 판이 정상으로 끝남.
 15. (v6, 17.11·17.12 U7) 새 디자인 — iPad Safari·안드로이드 Chrome에서 1m·1.5m·2m 떨어져 ① 설명 띠와 카드 낱말이 읽히는지 — **세로 화면에서 설명이 두 줄로 줄어들 때도**(v6b R3: 긴 설명이 두 줄로 바뀌는 일이 v6에서 늘었다 — 까닭은 띠·카드 글자 굵기 900이고, 글자 크기는 거의 그대로(349문항 중 1문항만 작아짐, Review 22.3; v10 바로잡음)) ② 창가 역광·어두운 교실에서 카드·커서·반응 글자가 보이는지 ③ `?debug=1` 그리기 fps가 v6 전과 비슷한지(10절) ④ 흐르는 빛·팝이 거슬리지 않는지 ⑤ 시작 화면이 가로·세로에서 스크롤 없이 보이는지 ⑥ **(v6b M1) START·AGAIN 카드 가장자리(바로 바깥)에 편 손을 가만히 두었을 때 노란 고리가 깜빡이지 않고, 카드가 떨리지 않는지**. 사진을 남긴다.
+16. (v11, 19.6·19.8 P7) iPad Safari·안드로이드 Chrome, 1m·1.5m·2m: ① "작게"에서 손을 뻗고 쥘 때 "내 손으로 잡는 느낌"이 "크게"와 비교해 어떤지(학생 3~5명에게 둘 다 해 보게 하고 물어봄 — 어느 쪽이 편한지, 얼굴이 작게 나와 덜 부끄러운지) ② 손 그림이 늦거나 떨리지 않는지, 손가락이 카드 글자를 가려 불편하지 않은지, 쥔 손 그림이 실제 쥠과 같은 때 바뀌는지 ③ 작은 창에서 자기 자리를 알아볼 수 있는지(손 확인 1.4배 포함), 창 속 점이 자기 손에 있는지 ④ **"숨기기"에서 손 인식이 멈추지 않는지**(`?debug=1` 인식 Hz가 "작게"와 비슷한지 — 19.3-1 숨기는 방법 [추정] 확인) ⑤ 새 버튼이 "누를 수 있는 것"으로 바로 보이는지(처음 보는 학생에게 "어디를 누르면 시작해요?"), 누를 때 반응이 느껴지는지 ⑥ `?debug=1` 그리기 fps가 v11 전과 같거나 나은지(10절). 사진을 남긴다.
+17. (v11b, 20.9·20.10 Q6) iPad Safari·안드로이드 Chrome, 1m·1.5m·2m: ① 풍경·스티커 위로 지나가는 카드 낱말이 v11(밤색)만큼 읽히는지(특히 밝은 스티커 — 무지개·풍선·불꽃놀이 위) ② 구름 움직임이 카드 읽기를 방해하지 않는지 ③ 학생 3~5명: 스티커를 모으려는 마음이 생기는지, 정답 순간의 효과(반응 글자·입자·스티커 팝)가 너무 많지 않은지 ④ 결과 화면 축소판이 무엇인지 알아보는지 ⑤ `?debug=1` 그리기 fps가 v11과 같은지(10절).
 
 ---
 
@@ -1093,7 +1113,7 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
 | 3 | 소리 | ① 효과음 + 영어 읽어 주기(설명·정답 단어) ② 효과음만 ③ 없음 | **①, 시작 화면에서 끌 수 있게** (교실에서 시끄러우면 끔) |
 | 4 | 한 판 방식·오답 처리 (**v2 덧붙임: 사용자가 "오답 감점"으로 바꾸기로 함 — 14.1 V10~V12**) | ① 10문제 고정, 오답은 감점 없이 그 카드만 사라짐 ② 90초 시간제 ③ 목숨 3개(오답·놓침마다 하나) | **①** — 끝이 분명하고 2분 안에 끝나 팔이 덜 힘들다. 틀려도 다시 시도할 수 있어 저학년도 끝까지 한다. |
 | 5 | 손 개수 | ① 두 손 다 잡기 가능 ② 한 손만 | **① 두 손** — 아이가 어느 손을 써도 된다. 뒤에 있는 사람 손은 크기로 걸러 낸다(3.5). |
-| 6 | 카메라 화면 | ① 거울 영상을 배경 전체에 흐리게 ② 영상은 숨기고 커서만 | **①** — 자기 손이 카드 위에 보여야 "허공에서 잡기"가 바로 이해된다. |
+| 6 | 카메라 화면 | ① 거울 영상을 배경 전체에 흐리게 ② 영상은 숨기고 커서만 | **①** — 자기 손이 카드 위에 보여야 "허공에서 잡기"가 바로 이해된다. **→ v11(사용자 승인 2026-12-02, 14.8 K5 ①)로 기본값이 바뀜**: 기본 = "작게"(게임 바탕 + 큰 만화 손 + 왼쪽 아래 작은 카메라 창). 위 ①은 "크게"로 남아 시작 화면 "카메라 화면" 줄에서 고를 수 있고, "숨기기"도 있다(19.3). |
 | 7 | 한국어 뜻 표시 | ① 정답 직후 + 결과 복습표에만 ② 게임 중에도 카드에 표시 ③ 표시 안 함 | **①** — 게임 중에는 영어 설명만 보고 고르게 하고, 잡은 뒤에 뜻을 확인한다. |
 | 8 | 손 인식 파일 | ① 우리 사이트에 함께 올림(첫 접속 약 22.5MB) ② 외부 CDN에서 받음 | **①** — 학교 망 차단에 덜 걸리고, 영상·요청이 밖으로 나가지 않음을 보장하기 쉽다. |
 | 9 | 문항 목록 | ① 부록 A 161문항 그대로 ② 사용자가 빼거나 고칠 단어를 알려 줌 | **①** (훑어보고 바꾸고 싶은 낱말이 있으면 알려 주시면 Plan이 고친 뒤 시작) |
@@ -1198,6 +1218,40 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
 | G7 | 적용 시점 | ① 지금 다른 서브에이전트가 고치는 테스트 작업이 끝나 배포된 뒤 다음 Build로 ② 함께 | **①** — `styles.css`·`canvasRenderer.ts`를 크게 바꾸므로 테스트 실패 원인이 섞이지 않게 |
 
 - Plan이 정한 세부(바꾸고 싶으면 알려 주면 17절을 고침): 색 값(17.3), 하드 섀도 거리, 망점 원 자리, 부제·점수·New record! 기울임 각도, 난이도 칩 색, 커서 두 번째 손 색 `#7fd4ff`, 카메라 덮개 세기 0.45 유지, 설명·카드 글자 크기 식 유지(굵기만 900).
+
+
+### 14.8 v11(버튼 새 입체 방식 + 카메라 화면) 사용자 확인 — 2026-12-02 모두 추천안대로 승인("추천대로 승인") (19절, 시안 `docs/design/v11/index.html`)
+(결정됨 — K1~K8 모두 ①. 더 물을 갈림길 없음 — 바로 Build(19.8 P1~P6). 게임 규칙·점수·난이도·문항·손 판정 기준·판정 여유는 바뀌지 않는다.)
+
+| # | 갈림길 | 선택지 | **추천** |
+|---|---|---|---|
+| K1 | 버튼 모습(그림자 받침 대신) | ① 안쪽 베벨 스티커 — 두 겹 테두리(검정 + 안쪽 흰 2px) + 노란 버튼 위 광택 띠 + 아래 안쪽 그늘, 누르면 0.96배 + 눌려 들어감 ② 평면 톤 — 면 색 + 검은 테두리만, 누르면 0.96배 + 진한 색 ③ 아이콘 블록 — ②에 아이콘을 검은 네모로 묶고 고른 칸에 ✓ | **①** — 게임 버튼의 흔한 구조이고 "살짝 입체인 버튼"이 누를 수 있다는 강한 표시(NN/g). 입체가 모두 버튼 상자 안에 있어 받침 0, 흰 칼선 테두리가 스티커 느낌을 지킨다(19.1·19.2) |
+| K2 | 버튼이 아닌 상자의 그림자(설명 띠·점수·콤보·안내 스티커·정답 알려 주기·일시정지/오류 창·복습표·부제·손 확인 안내·준비 고리) | ① 모두 없앰 — 테두리·면 색으로만(스티커의 안쪽 광택 1줄은 남김) ② 그대로 둠(버튼만 없앰) ③ 아주 옅은 그림자로 | **①** — 버튼에서 그림자를 뺐는데 다른 상자에만 남으면 "그림자 있는 것 = 누르는 것"이 거꾸로 되어 헷갈린다(NN/g: 버튼 아닌 것을 버튼처럼 꾸미지 말 것). 광원·입체 규칙이 한 가지로 정리된다 |
+| K3 | START·AGAIN 큰 카드(손으로 잡는 카드) | ① 버튼과 같은 안쪽 베벨, 겨냥 = 노란 고리 + 검은 선만(긴 그림자 없음) ② 그대로(하드 섀도 + 겨냥 때 긴 그림자) | **①** — 누를(잡을) 수 있는 것은 모두 같은 모습. 겨냥 표시는 떨어지는 카드와 같은 말이 된다. 판정 사각형은 그대로 |
+| K4 | 큰 글자의 하드 섀도(제목 `Catch the Word!`·결과 점수·3·2·1·Great!/Try again!·떠오르는 점수) | ① 그대로 둠 ② 외곽선만 남기고 그림자 뺌 | **①** — 상자 받침이 아니라 포스터 글자 효과이고, 카메라·밤색 위에서 반응 글자가 읽히게 돕는다(17.6-5). 사용자 요청 "메뉴 버튼의 받침" 범위 밖 |
+| K5 | 카메라 화면 기본값 | ① 작게 ② 크게(지금 방식) ③ 숨기기 | **① 작게** — 얼굴 부담을 줄이면서 "화면 안에 잘 들어왔나"는 볼 수 있다(확인용 작은 창 — Bailenson 권고). 크게·숨기기는 시작 화면에서 고르면 기억 |
+| K6 | 작은 창 자리 | ① 왼쪽 아래 ② 오른쪽 아래(카메라 켜짐 표시는 왼쪽 아래로 옮김) ③ 위쪽(설명 띠 안) | **① 왼쪽 아래** — 오른쪽 아래에는 카메라 켜짐 표시, 오른쪽 위에는 일시정지 버튼이 이미 있다. 위쪽은 설명 띠 글자 폭을 줄여 두 줄 규칙(E6)을 흔든다. 같은 자리를 쓴 아동 카메라 게임 선례(QuiQui, 2002). 카드는 창 위로 지나가 가려지지 않는다(19.3) |
+| K7 | 큰 손 그림 | ① 21점을 따라 손가락마다 움직이는 만화 장갑(최소 크기 보장, 판정 결과에 따라 쥔 손 표시) ② 정해진 손 그림 두 장(편 손·쥔 손)을 손 크기·기울기에 맞춰 크게 ③ 지금 커서(고리 + 작은 손 아이콘)만 | **①** — "내가 움직인다"는 느낌은 움직임이 제때·같은 자리로 따라올 때 가장 강하다(19.1). 손가락 하나하나가 따라와 진짜 손 영상에 가장 가깝다. 계산은 이미 있는 21점 그대로 |
+| K8 | 놀이 중 카메라 화면 바꾸기 | ① 시작 화면에서만 ② 일시정지 창에도 고르기 줄 | **①** — 놀이 화면 버튼·문구를 늘리지 않는다. 한 판은 2분 안에 끝나고 [처음으로]로 바로 돌아갈 수 있다 |
+
+- Plan이 정한 세부(바꾸고 싶으면 알려 주면 19절을 고침): 작은 창 크기(높이 `clamp(120, 0.19·H, 200)`px, 화면과 같은 비), 손 확인 때 1.4배, 손 그림 최소 크기(`0.075·min(W,H)`), 손바닥 고리 반지름 22, 버튼 그늘 두께 4/6/8px, 누름 0.96배, 새 문구 "카메라 화면"·"작게"·"크게"·"숨기기".
+
+
+### 14.9 v11b(놀이 화면 배경 그림) 사용자 확인 — 2026-12-02 모두 추천안대로 승인("추천대로 승인") (20절, 시안 `docs/design/v11b/index.html`)
+(결정됨 — J1~J8 모두 ①. 더 물을 갈림길 없음 — v11(19.8) 커밋 뒤 바로 Build(20.10 Q1~Q5). 게임 규칙·점수·판정·카드 크기·띠 식은 바뀌지 않는다.)
+
+| # | 갈림길 | 선택지 | **추천** |
+|---|---|---|---|
+| J1 | 배경 방식 | ① 1+3 "해 질 녘 마을에 스티커 붙이기"(흐르는 풍경 + 정답마다 스티커) ② 1 흐르는 풍경만 ③ 3 스티커 판만 ④ 2 주제별 배경 ⑤ 4 공책 낙서 ⑥ 5 반응하는 배경 ⑦ 지금 그대로(밤색) | **①** — 20.2 점수 13/14로 가장 높음. 처음부터 밋밋하지 않고, 한 판 안의 목표가 그림으로 보이고, 카드 읽기 손해가 거의 없다(카드 몸통 대비 가운데값 14.2:1) |
+| J2 | 움직임 세기 | ① 구름(4개)만 아주 천천히(화면 한 폭 150초), 나머지 정지 ② 언덕까지 여러 겹 패럴랙스 ③ 모두 정지 | **①** — 살아 있는 느낌은 주고, 카드가 떨어지는 방향과 엇갈리는 움직임·GPU 메모리를 가장 적게(20.6). 움직임 줄이기면 어느 안이든 정지 |
+| J3 | 스티커 붙는 규칙 | ① 맞힌 문제마다 1개(틀리거나 놓치면 빈칸 남음) ② 문제마다 1개(맞히든 못 맞히든) ③ 끝나면 모두 채워 줌 | **①** — 결과 "맞힌 문제" 수와 같은 뜻이라 헷갈리지 않는다. 빈칸은 감점이 아니라 "다음엔 다 채우기" 목표 |
+| J4 | 결과 화면에 완성 그림 | ① 점수 아래 축소판 + "오늘 붙인 스티커 n / 10"(새 문구 2개) ② 보여 주지 않음 | **①** — 한 판의 결과가 그림으로 남아 저학년에게 점수보다 잘 읽힌다. 화면 2종 스크롤 없음 확인 |
+| J5 | 배경을 그리는 곳 | ① 카메라 "작게"·"숨기기" + 터치·재생 모드 ② 카메라 "작게"·"숨기기"만(터치는 지금 밤색) | **①** — 카메라 없는 놀이 바탕이 지금도 하나(밤색)라, 같은 그림으로 바꾸면 규칙이 하나. "크게"는 어느 안이든 그리지 않음(진짜 영상이 바탕) |
+| J6 | 스티커 순서 | ① 정해진 순서 10개(별·풍선·연·새·무지개·나무·집·깃발·꽃·불꽃놀이) ② 판마다 무작위 | **①** — 마지막이 불꽃놀이라 "완성" 느낌, 테스트가 쉽다 |
+| J7 | 2 주제별 배경 | ① 이번에는 넣지 않음(다음 사이클 후보) ② 이번에 함께 | **①** — 배경이 정답 주제를 알려 주는 힌트가 되어 난이도(5.3·18절)를 흔들고, 장면 5개라 양이 많다(20.2) |
+| J8 | 5 반응하는 배경 | ① 넣지 않음 ② 콤보 때 햇살만 넣음 | **①** — 반응 글자·콤보 스티커·입자가 이미 같은 일을 한다. 읽는 순간 바탕 밝기가 바뀌지 않게 |
+
+- Plan이 정한 세부(바꾸고 싶으면 알려 주면 20절을 고침): 풍경 색(20.4-1, 스티커·달·창 외 휘도 ≤ 0.15), 스티커 자리·크기(20.4-3), 빈칸 점선 세기 .34, 팝 240ms, 결과 축소판 크기·문구.
 
 ---
 
@@ -1375,6 +1429,21 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
 - 2026-11-27 **사용자 요청 v10**: 원문 **"남은 작은 일들도 고쳐줘"**(Review 20절 권장 1·2, 23절 권장 1, 지침 `docs/briefs/fix-brief-v10-small.md`). → S1 `vh-body-09 chin` ↔ `vh-body-11 beard`를 avoid로(양방향, 부록 D·`veryhard.json`) — 설명으로는 chin만 맞지만 beard의 뜻 "턱수염"에 "턱"이 있어 망설일 수 있음. body 주제 11개라 같은 주제 후보는 chin·beard 각 10 → 9로 3장 고르기에 문제 없음. S2 spec의 Very Hard 같은 주제 채움 "100%" → **99.7%**(문항 추가 없음). S3 17.5-3, S4 12.4-15 ① 문장을 사실대로.
   - Plan 확인(2026-11-27, 저장소 `avoidIndex`·`isExcluded`로 Very Hard 119문항마다 같은 주제 오답 후보 수를 셈): 3장 미만은 `vh-time-04 decade`(2개) 하나뿐 — S1 전·후 같음. 같은 주제 수는 `pickDistractors`에서 min(후보, 3)로 정해지고, 판마다 심화 4/48·중학 6/71이 더미로 고르게 나오므로 기대 채움 = 1 − (1장 × 4/48) / 30장 = 1 − 1/360 = **99.72%**(Review 20.4 흉내 99.7%와 같음). Normal·Hard는 한 단계 위가 중학뿐이고 avoid가 chin·beard(심화) 사이만이라 숫자 변화 없음.
 
+- 2026-12-02 **Plan v11(버튼 새 입체 방식 + 카메라 화면 작게) — 사용자 승인(2026-12-02, "추천대로 승인")**(지침 `docs/briefs/plan-brief-v11-ui.md`):
+  - **사용자 요청 원문**: "1.메뉴 버튼의 그림자 입체 받침은 모두 없애고, 다른 방식으로 디자인을 멋지게 하기(전문가들이 실제로 게임이나 웹 제작시 쓰는 방식을 검색, 분석해서 적용해) 2.현재 게임은 카메라로 비춘 내 모습이 게임의 전체 배경에 그대로 나오는데, 그것보다는 카메라는 화면 아래 구석에 작게 나오는 방식으로 해서 게임을 진행하는 것은 어떨까? 얼굴이 크게 나오는거에 부담을 느끼는 학생들이 있어. 그런데 직접 내 손으로 잡는 느낌은 내 모습이 배경 전체에 다 비치는게 좋기는 한데 네 의견을 제안해줘"
+  - 코디네이터 의견(사용자에게 이미 전함): 2번 "손만 크게, 얼굴은 작게" — 게임 바탕 + 21점 큰 만화 손 + 아래 구석 작은 카메라 창 + 시작 화면 카메라 화면 고르기(작게/크게/숨기기, 기본 작게). 1번 — 메뉴 버튼 하드 섀도를 모두 없애고 실제 게임·웹 방식으로.
+  - Plan 판단: 2번은 코디네이터 의견에 **동의**하고 다섯 곳을 다듬음 — 작은 창 = 화면 전체의 축소판(같은 비·cover·거울 + 창 속 손 점), 카드와 겹침은 "창을 카드 아래 층에 두어 가리지 않음"으로(배치 식 그대로), "숨기기"는 손 확인 때도 영상 없음, 손 확인 때만 창 1.4배, "크게" = 지금 그대로(손 그림 없음). 1번은 "안쪽 베벨 스티커"를 추천(후보 3안). 갈림길 14.8 K1~K8(모두 [추천]).
+  - 1번의 해석: "메뉴 버튼" = 화면의 모든 누르는 버튼(시작 화면 버튼·고르기 칸, 일시정지 버튼·창 버튼, 결과·오류 버튼). 버튼이 아닌 상자·START/AGAIN·큰 글자는 사용자 결정이 필요해 K2~K4로 물음.
+  - Plan 확인(2026-12-02, HEAD `4112b38`을 scratchpad에 따로 빌드 — `dist/`·`src/`·`tests/` 손대지 않음): 지금 화면과 시안을 1180×820·820×1180에서 찍음, 새 줄이 든 시작 화면 화면 4종 × 학년 3 × 난이도 4 = 48/48 스크롤 없음·어절 끊김 0, 새 상태들의 글자 대비 WCAG 식(가장 낮은 것 흰 글자/코발트 5.9:1), 작은 창 사각형과 HUD·버튼·표시의 겹침을 화면 4종에서 계산(19.3-2), 시안 HTML 외부 요청 0.
+- 2026-12-02 **사용자 승인**(v11): 14.8 K1~K8을 모두 추천안대로(사용자 원문: **"추천대로 승인"**). → K1 안쪽 베벨 스티커, K2 버튼이 아닌 상자의 그림자 모두 없앰(스티커 안쪽 광택 1줄만), K3 START·AGAIN도 같은 베벨·겨냥은 고리만, K4 큰 글자 text-shadow 그대로, K5 카메라 기본값 "작게"(14절 6번 기본값을 바꿈 — 옛 방식은 "크게"로 남음), K6 작은 창 왼쪽 아래, K7 21점을 따라 움직이는 만화 장갑 손, K8 카메라 화면은 시작 화면에서만 고름.
+- 2026-12-02 **Plan v11 승인 반영**: 19절·14.8 표시를 승인으로, 19절은 ①만 Build 값으로 남김(다른 안은 근거), 본문 연결 — 0·3.2·6.2·9·10·11·12.1·12.2(E6·E11 덧붙임, E12 새)·12.4(2번 주석, 16 새)·14절 6번·17절(하드 섀도 규칙 → 19.2, 카메라 바탕·커서 → 19.3). 값·규칙은 19절 그대로. → 바로 Build(19.8 P1).
+- 2026-12-02 **Plan v11b(놀이 화면 배경 그림) — 사용자 승인(2026-12-02, "추천대로 승인")**(지침 `docs/briefs/plan-brief-v11b-bg.md`):
+  - **사용자 요청 원문**: "게임 배경을 좀 재밌는 그림들로 넣는 방안 어떻게 생각해? 좋은 방식의 제안을 3가지 이상 알려줘. 카메라로 모습이 전체 나올 때와 달리 밋밋한 배경이 되니 그것도 아쉬운점이 있어" → (코디네이터 제안 뒤) "먼저 시작해" → "배경 시안을 제시해줘"
+  - 코디네이터 제안(사용자에게 이미 전함): 1 천천히 흐르는 풍경, 2 주제별 배경, 3 채워지는 스티커 판, 4 교실 공책 낙서, 5 반응하는 배경 — 추천 1 + 3, 2는 다음 단계.
+  - Plan 판단: 코디네이터 추천 1 + 3에 **동의**, 다듬은 것 — 움직임은 구름만(J2), 스티커는 맞힌 문제마다·빈칸은 점선(J3), 마지막 스티커 불꽃놀이(J6), 결과 화면 축소판(J4), 숨기기·터치 모드도 같은 배경(J5). 2는 "배경이 정답 주제를 알려 주는 힌트" 문제로 이번에 넣지 않음(J7). 갈림길 14.9 J1~J8(모두 [추천]).
+  - Plan 확인(2026-12-02, HEAD `4112b38` 빌드를 scratchpad에 따로 — `dist/`·`src/`·`tests/` 손대지 않음, Build가 v11을 고치는 중): 후보 5개 + 추천 3장면 + 결과를 1180×820·820×1180에서 찍음, 배경만 찍어 카드 몸통 대비를 잼(20.2), 구름 움직임·움직임 줄이기 확인, 결과 화면 2종 스크롤 없음, 시안 페이지 외부 요청 0.
+- 2026-12-02 **사용자 승인**(v11b): 14.9 J1~J8을 모두 추천안대로(사용자 원문: **"추천대로 승인"**). → J1 1+3 "해 질 녘 마을에 스티커 붙이기", J2 구름만 천천히(150초), J3 맞힌 문제마다 스티커 1개, J4 결과 화면 완성 그림 축소판 + "오늘 붙인 스티커 n / 10", J5 작게·숨기기·터치·재생 모드에 같은 배경("크게"는 그리지 않음), J6 정해진 순서 10개(마지막 불꽃놀이), J7 주제별 배경은 이번에 넣지 않음, J8 반응하는 배경 넣지 않음.
+- 2026-12-02 **Plan v11b 승인 반영**: 20절·14.9 표시를 승인으로, 20절은 정한 안만 Build 값으로 남김(다른 후보는 근거), 본문 연결 — 0·5.8·6.2·9·10·11·12.1·12.2(E13 새)·12.4-17(새)·17.5-9. 19절은 바꾸지 않음. → v11 커밋 뒤 바로 Build(20.10 Q1).
 ---
 
 ## 16. v4 — Very Hard 모드 + 전체 난이도 올리기 [사용자 승인 2026-11-26]
@@ -1467,6 +1536,7 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
 - **기준 화면**: 2026-11-27 저장소 HEAD(`795ef69`, v9 반영 — 배포본과 같은 코드)를 scratchpad에 따로 빌드해 찍었다. 시안은 `docs/design/v6/`(17.14).
 - **바꾸는 것은 "모습"뿐이다.** 게임 규칙·점수·난이도 값·문항·손 판정·화면 문구(글자 하나까지)·화면 흐름·버튼 수·배치 식(5.4 `bandH`·카드 크기·글자 크기 식)·두 줄 설명 규칙·외부 요청 0은 **그대로**다. 문구를 바꾸고 싶은 곳은 없다(갈림길에도 문구 변경 없음).
 - **사용자 승인 2026-11-27("추천대로 승인", 14.7 G1~G7 모두 ①).** Plan이 6.2 대비 줄·11절(파일)·12.2(E11)·12.4-15를 이 절에 맞게 이었다. 이 절이 v6 UI의 기준이다 — 바로 Build(17.12 U1~U6).
+- **v11로 바뀐 것(사용자 승인 2026-12-02, 14.8 K1~K8 모두 ① — 기준은 19절)**: 이 절의 **하드 섀도 규칙(`--hard-1/2/3`, 오른쪽 아래 받침, "누르면 그림자 위치까지 내려앉음")은 더 쓰지 않는다.** 버튼·고르기 칸·일시정지 버튼·START/AGAIN은 19.2 "안쪽 베벨 스티커"(두 겹 테두리 + 노란 버튼 광택 띠 + 아래 안쪽 그늘, 누르면 0.96배 + 눌려 들어감 — 고르기 칸·START/AGAIN은 크기 그대로), 버튼이 아닌 상자(설명 띠·점수·콤보·안내 스티커·정답 알려 주기·일시정지/오류 창·복습표·부제·손 확인 안내·New record!·준비 고리)는 바깥 그림자 없음(스티커의 안쪽 광택 1줄 `--gloss`만), `--hard-1/2/3` 토큰은 지운다. 큰 글자의 `text-shadow`(제목·결과 점수·3·2·1·반응 글자·떠오르는 점수)는 그대로(K4 ①). 카메라 모드의 바탕·커서·손 확인 화면은 카메라 화면 설정에 따라 19.3("크게" = 이 절 그대로). 아래 17.2·17.3·17.5·17.6·17.7의 해당 문장에 "→ 19.2"·"→ 19.3"을 달았다. 색·글꼴·배치·문구 등 나머지는 이 절 그대로.
 
 ### 17.1 지금 화면 진단 (ui-design-foundation 9장 진단표, 각 0~2점)
 | # | 항목 | 지금 | 근거(지금 화면 스크린샷 `docs/design/v6/now/`) | v6 목표 |
@@ -1492,8 +1562,8 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
   - 기존 화면 개선 순서(0장 B): 진단표 → 토큰(색·글꼴·간격·그림자)부터 → 지금/새 디자인 나란히.
   - 한 화면 한 주인공(4장): 시작 = 제목 포스터, 놀이 = 떨어지는 카드, 결과 = 점수. 놀이 화면 위 정보는 3개(난이도·문제 번호·점수) 그대로(5장 "상단 정보 3개 이하").
   - 색 하나가 이끈다: **노랑 = "지금 할 것"**(시작 버튼·점수 스티커·겨냥 빛)으로만. 고른 칸은 코발트, 오답·감점은 빨강, 정답은 초록 — 역할마다 한 색.
-  - 입체와 빛(3장): **광원은 왼쪽 위 하나** → 모든 하드 섀도는 오른쪽 아래로, 3단계(`--hard-1/2/3`). 층은 바탕 / 떠 있는 카드·판 / 잠깐 뜨는 것(반응 글자·창) 3단계. 노란 버튼·스티커 윗면에 광택(inset 1줄). **흐르는 빛은 화면당 하나**(시작 화면 [카메라로 시작], 결과 화면 [다시 하기]), 7초에 한 번, 글자 위를 지나도 0.65 흰빛·짧게(읽기 방해 최소). 선택·겨냥된 것이 가장 밝다(겨냥 카드 = 노란 고리 + 더 긴 그림자).
-  - 게임 손맛(5장): 버튼 누르면 그림자 위치까지 내려앉기(100ms), 반응 글자 통 튀어나오기(160ms 넘침 곡선), 점수 스티커 숫자 팝, 정답 카드 짧은 팝. **흔들림(trauma)·멈춤(hit stop)은 넣지 않는다** — 화면 흔들림은 커서와 카드 위치가 어긋나 보이게 해 "잡는 곳" 감각을 흐리고, 멈춤은 게임 시간(판정)에 손대는 일이라 범위 밖.
+  - 입체와 빛(3장): **광원은 왼쪽 위 하나** → 모든 하드 섀도는 오른쪽 아래로, 3단계(`--hard-1/2/3`). (v11: 상자 바깥 그림자 없음 → 19.2) 층은 바탕 / 떠 있는 카드·판 / 잠깐 뜨는 것(반응 글자·창) 3단계. 노란 버튼·스티커 윗면에 광택(inset 1줄). **흐르는 빛은 화면당 하나**(시작 화면 [카메라로 시작], 결과 화면 [다시 하기]), 7초에 한 번, 글자 위를 지나도 0.65 흰빛·짧게(읽기 방해 최소). 선택·겨냥된 것이 가장 밝다(겨냥 카드 = 노란 고리 + 더 긴 그림자).
+  - 게임 손맛(5장): 버튼 누르면 그림자 위치까지 내려앉기(100ms — v11: 0.96배 + 눌려 들어감 → 19.2), 반응 글자 통 튀어나오기(160ms 넘침 곡선), 점수 스티커 숫자 팝, 정답 카드 짧은 팝. **흔들림(trauma)·멈춤(hit stop)은 넣지 않는다** — 화면 흔들림은 커서와 카드 위치가 어긋나 보이게 해 "잡는 곳" 감각을 흐리고, 멈춤은 게임 시간(판정)에 손대는 일이라 범위 밖.
   - 접근성(6장): 대비 4.5:1(큰 글자 3:1), 누를 곳 44px 이상(이 게임은 52~76px), 포커스 보임, 움직임 줄이기, 정답·오답은 색 + 아이콘(✓·✕) + 글자(Great!·Try again!).
   - AI 티 없애기(7장): 남색 그라데이션·전부 가운데 정렬을 버리고, 시작 화면을 **왼쪽 포스터 + 오른쪽 고르기 판**의 비대칭으로, 순백·순흑 대신 톤 있는 흰색(`#fffdf7`)·검정(`#141414`), 숫자는 `tabular-nums`, 손으로 붙인 듯한 기울임은 화면당 1~2개(부제 스티커, 점수 스티커·New record!).
 - **ui-style-bold-retro에서 가져온 것**: 팔레트(종이·잉크·빨강·코발트·노랑·밤색), "빨강·노랑 위 글자는 검정, 코발트 위만 흰 글자", 테두리 3px + 하드 섀도 4~12px + 모서리 4~8px(큰 카드 14px), 포스터 제목(아주 크게, 줄 간격 0.92, 강조 낱말 색 채움 + 검은 외곽선 글자), 망점 원(인쇄물 느낌 — 시작 화면 제목 뒤 한 개), 광택 코팅 스티커, 딱딱하고 빠른 움직임(80~160ms), 레트로 창 제목줄(줄무늬 + 작은 네모 3개).
@@ -1538,7 +1608,7 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
 | 간격(4px 단위) | `--s1` 4 · `--s2` 8 · `--s3` 12 · `--s4` 16 · `--s5` 24 · `--s6` 32 · `--s7` 48 |
 | 테두리 | `--line` 3px(버튼·칸·창·스티커), `--line-2` 4px(낱말 카드·설명 띠 아래), `--line-3` 5px(START·AGAIN 큰 카드) — 모두 `--ink` |
 | 모서리 | `--r-1` 6px(칩·스티커), `--r-2` 10px(버튼·카드·창), `--r-3` 14px(큰 버튼·큰 카드·정답 알려 주기) |
-| 하드 섀도(흐림 0, 오른쪽 아래) | `--hard-1` 3px 4px(칸·작은 스티커), `--hard-2` 5px 6px(버튼·안내), `--hard-3` 9px 11px(큰 버튼·창·표·START/AGAIN 큰 카드). **떨어지는 낱말 카드(캔버스)에는 쓰지 않는다**(사용자 결정 2026-11-27 "떨어지는 단어들은 그림자 없이 만들어줘") |
+| 하드 섀도(흐림 0, 오른쪽 아래) — **v11에서 없앰** | **v11(사용자 승인 2026-12-02): 쓰지 않음, 토큰도 지움 → 19.2 토큰으로 바꿈.** 옛 값: `--hard-1` 3px 4px(칸·작은 스티커), `--hard-2` 5px 6px(버튼·안내), `--hard-3` 9px 11px(큰 버튼·창·표·START/AGAIN 큰 카드). **떨어지는 낱말 카드(캔버스)에는 쓰지 않는다**(사용자 결정 2026-11-27 "떨어지는 단어들은 그림자 없이 만들어줘") |
 | 광택 | `--gloss: inset 0 3px 0 rgba(255,255,255,.55)` — 노란 버튼·스티커·New record!만 |
 | 움직임 | 빠름 100ms(누름), 보통 160ms(튀어나오기, `cubic-bezier(.34,1.56,.64,1)`), 강조 400ms(카운트다운 숫자 팝), 흐르는 빛 7초 주기 |
 
@@ -1554,7 +1624,7 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
 - 외부 요청 0 유지 방법: `@font-face`·`<link>`·`@import`를 새로 넣지 않는다. 배경 무늬(망점·줄무늬)는 모두 CSS 그라데이션, 아이콘은 지금처럼 인라인 SVG, 이미지 파일 없음. E1(모든 요청 같은 출처)이 그대로 지킨다. 시안 HTML(`docs/design/v6/**`)도 외부 요청 0(Plan이 file://로 열어 확인).
 
 ### 17.5 화면별 바뀌는 점 (DOM은 `src/styles.css`, 캔버스는 `src/render/*`)
-**공통**: `body`·`html` 바탕 `--paper`, `color-scheme: light`, `index.html` `theme-color` `#f3ead8`. 모든 `button:focus-visible`에 코발트 4px 바깥선(간격 3px). 버튼 = 3px 검은 테두리 + `--hard-2`, 누르면 그림자 위치까지 내려앉음(100ms). 고른 칸(`aria-pressed=true`) = 코발트 채움 + 흰 글자 + **바깥 그림자를 거두고 안쪽 그늘**(색 + 그림자 모양 두 가지로 구분). 고른 칸은 **움직이지 않는다** — E6가 난이도 4칸의 top이 같은지 재므로 transform으로 내려앉히지 않는다(시안에서 처음에 내려앉혔다가 E6 재기에서 걸려 고침).
+**공통**: `body`·`html` 바탕 `--paper`, `color-scheme: light`, `index.html` `theme-color` `#f3ead8`. 모든 `button:focus-visible`에 코발트 4px 바깥선(간격 3px). 버튼 = 3px 검은 테두리 + `--hard-2`, 누르면 그림자 위치까지 내려앉음(100ms). (**v11 → 19.2**: 바깥 그림자 없이 안쪽 베벨, 누르면 0.96배 + 눌려 들어감. 고른 칸 = 코발트 + 위 안쪽 그늘 `--press-in`, 여전히 움직이지 않음.) 고른 칸(`aria-pressed=true`) = 코발트 채움 + 흰 글자 + **바깥 그림자를 거두고 안쪽 그늘**(색 + 그림자 모양 두 가지로 구분). 고른 칸은 **움직이지 않는다** — E6가 난이도 4칸의 top이 같은지 재므로 transform으로 내려앉히지 않는다(시안에서 처음에 내려앉혔다가 E6 재기에서 걸려 고침).
 
 1. **시작**(시안 `compare-start-*`, `new-start-1024x768` 등 4종)
    - 가로: CSS grid 2열(왼쪽 0.82fr 포스터 / 오른쪽 1.18fr 고르기 판) — 왼쪽: 제목(흰 글자 + 6px 검은 외곽선 + 7px 8px 하드 섀도, **`Word!`만 빨강**), 그 아래 부제를 기울인(−1.5°) 종이 스티커로, 서는 방법 줄. 오른쪽: 학년·소리(라벨은 칸 위 작은 글씨), 난이도 4칸 한 줄 + 한 줄 설명(왼쪽 4px 검은 막대), [카메라로 시작](노랑, 큰 버튼, 흐르는 빛) + [터치로 하기](종이). 맨 아래 두 열을 가로지르는 개인정보 상자(점선 테두리 — 영수증처럼 "안내"임을 보여 줌).
@@ -1564,12 +1634,12 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
    - DOM 변경은 하나: `h1.title` 안을 `Catch the ` + `<span class="accent">Word!</span>`로(textContent는 `Catch the Word!` 그대로 — E1 `toHaveText`). 나머지는 CSS grid 영역(`grid-area`)으로 지금 자식 순서를 그대로 둔 채 배치한다.
    - **확인(Plan, 2026-11-27)**: 시안 CSS를 지금 빌드에 덧씌워 E6와 같은 재기로 화면 4종(1024×768·1180×820·768×1024·820×1180) × 학년 3 × 난이도 4 = **48/48 통과** — 스크롤 없음(문서 높이 ≤ 창 높이, 모든 자식이 창 안), 난이도 4칸 한 줄·높이 ≥ 56px(62~68px)·창 안, `.subtitle`·`#difficulty-desc`·`.stand-hint`·`#privacy`·`#privacy-voice`·`#band-note` 어절 가운데 줄바꿈 0(`docs/design/v6/new/start-fit.json`).
 2. **준비**: 종이 바탕, 스피너는 종이 고리 + 노란 1/4 + 검은 외곽선, `steps(8)`로 딱딱 도는 레트로 움직임(움직임 줄이기면 2.4초로 느리게). 진행률 글자 `tabular-nums`.
-3. **손 확인·3·2·1**(카메라가 보여야 하므로 **바탕 없음** — 지금과 같음)
-   - 안내 글(`#hc-text`) = 종이 스티커(검은 테두리·하드 섀도), 힌트(`#hc-hint`) = 노란 스티커(비었으면 `visibility:hidden` — 자리 유지).
-   - START·AGAIN 큰 카드 = 종이 + 5px 검은 테두리 + `--hard-3`, 겨냥되면 노란 8px 고리 + 검은 3px 바깥선 + 그림자가 길어짐. **떠오름(자리 옮김) 없음**(v6b, 코디네이터 결정 M1 ② 2026-11-27 — Review 22절 M1): 카드는 겨냥돼도 제자리에 있어 **그린 자리 = 판정 사각형**이고, 겨냥·쥐기 판정 방식(`grabCardRect()`)은 v9와 같다(카드 자리는 v6 배치대로 — 위 안내 스티커가 커져 START 카드가 v9보다 약 11px 아래, 1180×820에서 top 337.6 → 348.6px, 크기 360×160 같음; v10 Review 23절 권장 1-①). 고리·그림자는 `box-shadow`만 바뀌므로 판정 사각형(`getBoundingClientRect`)에 들지 않는다. (떠오름이 있으면 판정 사각형도 3px 옮겨져, 판정 여유 가장자리에 둔 손에서 겨냥이 켜졌다 꺼지기를 되풀이했다.)
+3. **손 확인·3·2·1**(카메라가 보여야 하므로 **바탕 없음** — 지금과 같음. v11: 카메라 화면 "작게"·"숨기기"는 게임 바탕 + 큰 손 + 작은 창 → 19.3-4)
+   - 안내 글(`#hc-text`) = 종이 스티커(검은 테두리·하드 섀도 — v11: 그림자 없음 → 19.2), 힌트(`#hc-hint`) = 노란 스티커(비었으면 `visibility:hidden` — 자리 유지).
+   - START·AGAIN 큰 카드 = 종이 + 5px 검은 테두리 + `--hard-3`, 겨냥되면 노란 8px 고리 + 검은 3px 바깥선 + 그림자가 길어짐. (**v11 → 19.2**: `--hard-3` 대신 안쪽 베벨, 겨냥 = 노란 고리 + 검은 선만, 긴 그림자 없음.) **떠오름(자리 옮김) 없음**(v6b, 코디네이터 결정 M1 ② 2026-11-27 — Review 22절 M1): 카드는 겨냥돼도 제자리에 있어 **그린 자리 = 판정 사각형**이고, 겨냥·쥐기 판정 방식(`grabCardRect()`)은 v9와 같다(카드 자리는 v6 배치대로 — 위 안내 스티커가 커져 START 카드가 v9보다 약 11px 아래, 1180×820에서 top 337.6 → 348.6px, 크기 360×160 같음; v10 Review 23절 권장 1-①). 고리·그림자는 `box-shadow`만 바뀌므로 판정 사각형(`getBoundingClientRect`)에 들지 않는다. (떠오름이 있으면 판정 사각형도 3px 옮겨져, 판정 여유 가장자리에 둔 손에서 겨냥이 켜졌다 꺼지기를 되풀이했다.)
    - 카운트다운 숫자 = 노랑 + 검은 외곽선(보이는 두께 5px) + 10px 12px 하드 섀도.
 4. **놀이 — 설명 띠(HUD)**(`compare-play-*`)
-   - 띠 높이·글자 크기 식·두 줄 규칙은 그대로. 바탕 남색 → **종이 `--paper-2` + 아래 4px 검은 선 + 6px 반투명 그림자**, 설명 글자 **검정 900**(어두운 띠 위 흰 글자 → 밝은 띠 위 검은 글자: 카메라 영상이 어떤 색이든 띠 대비가 18:1로 고정).
+   - 띠 높이·글자 크기 식·두 줄 규칙은 그대로. 바탕 남색 → **종이 `--paper-2` + 아래 4px 검은 선 + 6px 반투명 그림자**(v11: 그림자 없앰, 아래 4px 검은 선만 → 19.2), 설명 글자 **검정 900**(어두운 띠 위 흰 글자 → 밝은 띠 위 검은 글자: 카메라 영상이 어떤 색이든 띠 대비가 18:1로 고정).
    - 오른쪽 묶음(정보 3개 + 버튼): 난이도 칩(난이도별 색 + 검은 테두리 — 글자로도 구분), 문제 번호 = 검은 꼬리표 `1 / 10`(흰 글자, tabular), **점수 = 노란 스티커**(−2° 기울임, 광택, 숫자 28px, 점수가 바뀌면 1.15배 팝 240ms — `hud.ts`가 `bump` 클래스를 붙였다 뗌), 일시정지 = 56px 종이 버튼(검은 테두리·하드 섀도). 묶음 폭은 지금과 비슷하게(약 300px) — 설명 글이 쓸 폭을 줄이지 않게 꼬리표·스티커 안쪽 여백을 작게 잡았다.
 5. **놀이 — 낱말 카드(캔버스 `drawCards`)** — 크기·위치·글자 크기 식·판정 사각형은 그대로, 그리는 모양만:
    - **그림자 없음**(사용자 결정 2026-11-27 "떨어지는 단어들은 그림자 없이 만들어줘"): 떨어지는 낱말 카드는 기본·겨냥·오답·정답·흐려짐 **모든 상태에서 하드 섀도를 그리지 않는다**. 순서: ① 몸통 `--paper-2` 채움 ② 4px `--ink` 테두리 ③ 글자 `--ink` 900. 모서리 16 → 10px. (버튼·설명 띠·START/AGAIN 큰 카드·스티커·창의 그림자는 그대로.)
@@ -1578,15 +1648,15 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
    - **정답**(지금: 연초록 바탕): `--green` 채움 + 검은 글자 + 오른쪽 위 ✓ 동그라미(노랑), 윗부분 22%에 흰 광택 띠(0.45), 잡은 순간 1 → 1.08 → 1 팝(160ms). 영어 낱말 + 한국어 뜻 두 줄 배치는 지금과 같음.
    - **흐려짐**: 지금처럼 투명도만.
    - 글자 굵기를 900으로 바꾸므로 **글자 폭을 재는 `makeMeasure`와 그리는 쪽이 같은 상수**를 쓰게 한다(`CARD_FONT_WEIGHT = 900`, `canvasRenderer.ts`에서 내보냄). 그래야 E6 "카드 글자 폭 ≤ 카드 폭 − 24"가 실제 그린 글자와 맞는다. 시안에서 11자 낱말(temperature·anniversary)도 900으로 들어감(글자 줄이기 식이 그대로 맞춤).
-6. **놀이 — 커서(`drawCursors`)**: 반지름 30px 그대로. 바깥 검은 12px 고리 → 안쪽 종이 6px 고리 → 쥠 정도(C)만큼 손 색 6px 호(지금처럼 위에서 시계 방향). 가운데 손 모양을 **둥근 장갑 모양(손 색 채움 + 검은 2.5px 외곽선)**으로, 쥔 손은 둥근 네모 + 마디 선 3개. 손 색 1 `#ffd400`, 2 `#7fd4ff`. 화면 밖이면 투명도 0.35(그대로). 어떤 배경에서도 검은 고리 + 흰 고리 두 겹이라 보인다.
+6. **놀이 — 커서(`drawCursors`)** (v11: 카메라 화면 "크게"·터치 모드에서만 이 커서. "작게"·"숨기기"는 큰 만화 손 + 손바닥 고리 반지름 22 → 19.3-3): 반지름 30px 그대로. 바깥 검은 12px 고리 → 안쪽 종이 6px 고리 → 쥠 정도(C)만큼 손 색 6px 호(지금처럼 위에서 시계 방향). 가운데 손 모양을 **둥근 장갑 모양(손 색 채움 + 검은 2.5px 외곽선)**으로, 쥔 손은 둥근 네모 + 마디 선 3개. 손 색 1 `#ffd400`, 2 `#7fd4ff`. 화면 밖이면 투명도 0.35(그대로). 어떤 배경에서도 검은 고리 + 흰 고리 두 겹이라 보인다.
 7. **놀이 — 반응(DOM)**
    - Great!/Good job! = 초록, Try again! = 빨강, 모두 검은 외곽선(보이는 두께 3px) + 6px 7px 하드 섀도 + −4° 기울임, 0.6 → 1 넘침 곡선 160ms로 튀어나옴(자리·시간은 지금 그대로).
-   - Combo ×3! = 노란 스티커(+3° 기울임, 광택). 정답 알려 주기(`The answer is …`) = 종이 카드 + 4px 테두리 + `--hard-3`, 정답 낱말은 코발트 + 노란 밑줄. 안내 알약(`조금 더 가까이…`) = 노란 스티커.
+   - Combo ×3! = 노란 스티커(+3° 기울임, 광택). 정답 알려 주기(`The answer is …`) = 종이 카드 + 4px 테두리 + `--hard-3`(v11: 없음 → 19.2), 정답 낱말은 코발트 + 노란 밑줄. 안내 알약(`조금 더 가까이…`) = 노란 스티커.
    - 떠오르는 점수 `+142`(초록)·`−20`(빨강) = 40px + 검은 외곽선 + 3px 4px 하드 섀도. 시작 높이 계산(띠 아래)·0.8초·60px는 그대로.
 8. **놀이 — 입자(`effects.ts`)**: 색을 팔레트(노랑·빨강·코발트·초록·종이)로, 네모마다 검은 1.5px 테두리(`strokeRect`). 개수 상한 120·수명·물리 그대로.
-9. **놀이 바탕**: 카메라 모드 덮개 `rgba(20,20,20,.45)`. 터치·재생 모드 바탕 = `--night` + 아주 옅은 망점(7%) + 왼쪽 아래 옅은 노란 원(10%) — 모두 정적 CSS.
-10. **일시정지**(`compare-paused-*`): 바탕 `rgba(20,20,20,.55)`. 판 = **레트로 창**: 종이 바탕, 3px 테두리, `--hard-3`, 위 30px 제목줄(검정/노랑 줄무늬 + 작은 네모 3개 — 글자 없음, 새 문구 없음), 제목 32px 900. 버튼은 지금처럼 [계속하기](노랑)·[처음으로](종이).
-11. **결과**(`compare-result-*`): 종이 바탕(망점). 가로 = 왼쪽 점수 포스터(조합 = 검은 꼬리표, `Score` 라벨 + 큰 점수 노랑·검은 외곽선·하드 섀도, 맞힌 문제·최고 점수, **New record! = 빨강 스티커 −5°**, 도전 권유 = 점선 상자 코발트 글자, [다시 하기](노랑·흐르는 빛)·[처음으로]) + 오른쪽 복습표(종이 카드·3px 테두리·`--hard-3`, 머리 줄 검정 바탕 흰 글자, 줄 구분 1.5px, 단어 = 코발트 + 점선 밑줄(누르면 읽어 줌을 알림), ○ 초록 / △ 금색 / × 빨강 진한 글자, 점수 칸 tabular). 세로 = 위에 점수 포스터를 두 칸(왼쪽 큰 점수, 오른쪽 기록·버튼), 아래 복습표. 카메라 모드에서 AGAIN 큰 카드가 보일 때 바탕은 `--paper` 0.92(손 커서는 맨 위 층이라 그대로 보임).
+9. **놀이 바탕**: 카메라 모드 덮개 `rgba(20,20,20,.45)`(v11: "크게"일 때. "작게"·"숨기기" = 터치 모드와 같은 게임 바탕, 노란 원만 오른쪽 아래 → 19.3-1. v11b: 이 게임 바탕(작게·숨기기·터치·재생)은 해 질 녘 마을 그림으로 바뀜 → 20.4). 터치·재생 모드 바탕 = `--night` + 아주 옅은 망점(7%) + 왼쪽 아래 옅은 노란 원(10%) — 모두 정적 CSS.
+10. **일시정지**(`compare-paused-*`): 바탕 `rgba(20,20,20,.55)`. 판 = **레트로 창**: 종이 바탕, 3px 테두리, `--hard-3`(v11: 없음 → 19.2), 위 30px 제목줄(검정/노랑 줄무늬 + 작은 네모 3개 — 글자 없음, 새 문구 없음), 제목 32px 900. 버튼은 지금처럼 [계속하기](노랑)·[처음으로](종이).
+11. **결과**(`compare-result-*`): 종이 바탕(망점). 가로 = 왼쪽 점수 포스터(조합 = 검은 꼬리표, `Score` 라벨 + 큰 점수 노랑·검은 외곽선·하드 섀도, 맞힌 문제·최고 점수, **New record! = 빨강 스티커 −5°**, 도전 권유 = 점선 상자 코발트 글자, [다시 하기](노랑·흐르는 빛)·[처음으로]) + 오른쪽 복습표(종이 카드·3px 테두리·`--hard-3`(v11: 없음 → 19.2), 머리 줄 검정 바탕 흰 글자, 줄 구분 1.5px, 단어 = 코발트 + 점선 밑줄(누르면 읽어 줌을 알림), ○ 초록 / △ 금색 / × 빨강 진한 글자, 점수 칸 tabular). 세로 = 위에 점수 포스터를 두 칸(왼쪽 큰 점수, 오른쪽 기록·버튼), 아래 복습표. 카메라 모드에서 AGAIN 큰 카드가 보일 때 바탕은 `--paper` 0.92(손 커서는 맨 위 층이라 그대로 보임).
 12. **오류**(`compare-error-*`): 종이 바탕 + 레트로 창(제목줄 줄무늬 **빨강**), 문구 검정, 오류 이름은 `ui-monospace` 13px `--ink-2`. 버튼 2개 그대로.
 13. **카메라 켜짐 표시**: 검은 꼬리표 + 흰 2px 테두리 + 빨간 네모 점(지금은 빨간 동그라미 — 레트로 각진 모양). 자리·문구 그대로.
 
@@ -1596,16 +1666,16 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
   2. 설명 띠를 **밝은 종이 + 검은 글자**로 — 카메라가 창가 역광이든 어두운 교실이든 띠 대비 18:1 고정. 지금 남색 띠(0.94)는 위쪽 카메라가 비치지 않지만 흰 글자/남색이라 결과는 비슷하고, 종이 띠는 "카드와 같은 종이"라 읽는 곳이 한눈에 묶인다.
   3. 카드 = 불투명 종이 + 4px 검은 테두리(**그림자 없음** — 사용자 결정 2026-11-27): 밝은 창문 위에서는 검은 테두리가, 어두운 칠판·책장 위에서는 종이 몸통이 경계를 만든다.
      - **판단(Plan, 2026-11-27): 검은 테두리만으로 충분하다** — 카드 경계가 "밝은 몸통 + 검은 선" 두 겹이라 배경이 밝든 어둡든 한쪽이 큰 대비를 만들고, 카메라 위에 덮개 0.45가 깔려 배경이 아무리 밝아도 종이(`#fffdf7`)보다 어두우므로 몸통 자체가 늘 배경에서 떠 보인다. 그림자가 하던 "떠 있는 느낌"만 줄고 읽기·찾기에는 손해가 없다 [추정 — 12.4-15 ②에서 실제 교실 영상으로 확인]. 시안(`compare-play-*`)의 카드에는 결정 전 그림자가 그려져 있다 — 그림자만 빼고 보면 된다.
-  4. 커서 = 검은 고리 + 흰 고리 두 겹(어느 배경에서도 한 겹은 대비가 남).
+  4. 커서 = 검은 고리 + 흰 고리 두 겹(어느 배경에서도 한 겹은 대비가 남). v11 손 그림도 검은 외곽 + 손 색 두 겹(19.3-3).
   5. 반응 글자 = 색 채움 + 검은 외곽선 + 하드 섀도(글자 뒤 배경이 무엇이든 윤곽이 남음).
 - 카메라 덮개 세기(0.45)는 그대로 — 더 어둡게 하면 아이가 자기 손을 덜 보고, 더 밝게 하면 반응 글자가 묻힌다(14절 6번 "흐리게"의 뜻 유지).
 - 확인 못 한 것: 실제 교실 영상·역광에서의 모습(시안의 카메라 장면은 그린 그림) → 12.4 사람 확인 15번(17.11).
 
 ### 17.7 접근성
 - 글자 대비: 17.3 표 — 모든 글자 짝 4.5:1 이상(가장 낮은 것: 빨강 위 검정 5.5:1, 종이 위 코발트 5.8:1). 흰 글자는 코발트·검정 위에서만. **전환(고르는 순간) 중에도 4.5:1 이상**이어야 한다(v6b, Review 22절 R1 — 고르기 칸의 배경만 서서히 바뀌고 글자색은 바로 바뀌어 순간 대비가 1.02:1까지 떨어졌다. 글자색도 함께 전환하거나 배경 전환을 뺀다 — Build가 고름).
-- 색만으로 구분하지 않기: 고른 칸 = 색 + 그림자 모양, 난이도 = 영어 글자 + 별 SVG(지금처럼), 정답/오답 카드 = 색 + ✓/✕ 동그라미 + Great!/Try again! 글자, 복습표 = ○△× 모양 + 색, 감점 숫자 = `−` 부호.
+- 색만으로 구분하지 않기: 고른 칸 = 색 + 그림자 모양(v11: 눌려 들어간 위 안쪽 그늘 → 19.2), 난이도 = 영어 글자 + 별 SVG(지금처럼), 정답/오답 카드 = 색 + ✓/✕ 동그라미 + Great!/Try again! 글자, 복습표 = ○△× 모양 + 색, 감점 숫자 = `−` 부호.
 - 누를 곳: 고르기 칸 52px 이상(세로 56), 난이도 62px 이상(E6 기준 56 넘음), 버튼 56px, 큰 버튼 76px, 일시정지 56px.
-- 포커스: 모든 `button:focus-visible` 코발트 4px 바깥선. 키보드 Tab 순서는 DOM 순서 그대로(CSS grid로 자리만 옮겨 순서 = 학년 → 소리 → 난이도 → 시작 버튼 — 지금과 같음).
+- 포커스: 모든 `button:focus-visible` 코발트 4px 바깥선. 키보드 Tab 순서는 DOM 순서 그대로(CSS grid로 자리만 옮겨 순서 = 학년 → 소리 → (v11: 카메라 화면 →) 난이도 → 시작 버튼 — 지금과 같음).
 - 움직임 줄이기(`prefers-reduced-motion: reduce`): 흐르는 빛 없음, 버튼·칸·반응 글자 전환 없음(바로 나타남), 점수 팝·카드 팝·오답 기울임 없음, 오답 흔들림 진폭 0(✕ 동그라미와 빨강으로 알림), 스피너 2.4초, 떠오르는 점수는 위로 움직이지 않고 제자리에서 사라짐. 렌더러는 `matchMedia('(prefers-reduced-motion: reduce)')`를 한 번 읽고 바뀌면 다시 읽는다.
 - 깜빡임: 초당 3회 넘는 깜빡임 없음(흐르는 빛 7초에 1번).
 
@@ -1886,6 +1956,365 @@ iPad Safari 1대 + 안드로이드 Chrome 1대(가능하면), 배포 주소 또�
 
 ---
 
+## 19. v11 — 버튼 새 입체 방식 + 카메라 화면 작게 [사용자 승인 2026-12-02, "추천대로 승인"]
+
+- **사용자 요청(원문, 2026-12-02)**:
+  > 1.메뉴 버튼의 그림자 입체 받침은 모두 없애고, 다른 방식으로 디자인을 멋지게 하기(전문가들이 실제로 게임이나 웹 제작시 쓰는 방식을 검색, 분석해서 적용해)
+  > 2.현재 게임은 카메라로 비춘 내 모습이 게임의 전체 배경에 그대로 나오는데, 그것보다는 카메라는 화면 아래 구석에 작게 나오는 방식으로 해서 게임을 진행하는 것은 어떨까? 얼굴이 크게 나오는거에 부담을 느끼는 학생들이 있어. 그런데 직접 내 손으로 잡는 느낌은 내 모습이 배경 전체에 다 비치는게 좋기는 한데 네 의견을 제안해줘
+- 지침 `docs/briefs/plan-brief-v11-ui.md`. 시안 `docs/design/v11/index.html`(19.9).
+- **바꾸지 않는 것**: 게임 규칙·점수·난이도·문항·손 판정 기준(4절)·판정 여유(4.5 `m`)·좌표 변환식(3.3 — 영상을 어디에 그리든 판정은 지금처럼 "화면 전체에 cover로 깐 거울 영상" 기준)·카드 배치 식(5.4)·설명 띠 높이·글자 크기 식·외부 요청 0·기존 문구(글자 하나까지). 새 문구는 시작 화면 "카메라 화면" 줄의 4개뿐(19.3-5).
+- **사용자 승인 2026-12-02("추천대로 승인", 14.8 K1~K8 모두 ①).** Build가 만들 값은 각 갈림길의 **① 하나뿐**이다. 이 절에 남은 ②③ 등 다른 안은 고른 근거로만 남긴다(만들지 않음). Plan이 본문(0·3.2·6.2·9·10·11·12.1·12.2·12.4·14절 6번·17절)을 이 절에 이었다(19.8 P0 끝남). 이 절이 v11 버튼·카메라 화면의 기준이고, **17절의 하드 섀도 규칙을 대신한다.**
+- 기준 화면: 저장소 HEAD `4112b38`(배포본 `216363d`와 같은 앱 코드)을 scratchpad에 따로 빌드해 찍었다(19.9).
+
+### 19.1 조사 요약 (모두 2026-12-02 열람, 주소는 부록 C 끝 "v11" 줄)
+**1번 — 그림자 받침 없이 버튼을 입체·고급스럽게**
+| 출처 | 배운 것 | 이 게임에 |
+|---|---|---|
+| NN/g 시선 추적 연구 "Flat UI Elements Attract Less Attention and Cause Uncertainty" | 누를 수 있다는 표시(signifier)가 약한 납작한 화면은 같은 일에 시간이 약 22% 더 들고 시선 고정이 약 25% 많았다. 강한 표시의 예로 "살짝 입체인 버튼"(광택·베벨)을 든다. 납작함이 아니라 **약한 표시**가 문제라고 한다 | 그림자를 빼도 "입체 단서"는 남겨야 한다 → 버튼 상자 **안**에 입체(베벨)를 그린다 |
+| NN/g "Beyond Blue Links: Making Clickable Elements Recognizable" | 납작한 버튼도 둥근 네모 모양·분명한 테두리·아이콘 + 글자·**모든 버튼을 같은 모습으로**·버튼 아닌 것을 버튼처럼 꾸미지 않기로 알아보게 한다 | 모든 버튼에 같은 처리, 버튼이 아닌 상자는 버튼과 다른 모습(K2) |
+| 게임 UI 버튼 구조(Roblox 개발자 포럼 "double stroke" — 게임 Evade의 버튼, 게임 UI 일러스트 강좌들) | 모바일 게임 버튼의 흔한 구조 = 바깥 검은 선 + 안쪽 밝은 선(두 겹 테두리) + 위쪽 밝은 띠 + 아래 안쪽 어둠. 모두 버튼 모양 안에 그린다 | 그대로 채택(① 안쪽 베벨 스티커). 종이 스티커의 "흰 칼선 테두리"와 같은 모습이라 17절 "포스터 스티커"와 맞는다 |
+| Josh W. Comeau "Building a Magical 3D Button" | 버튼 뒤에 색 띠(edge)·그림자 층을 두고 앞면을 내렸다 올림. 누름은 아주 짧게(34ms), `transform`으로 | 뒤에 깔린 색 띠는 또 하나의 "받침"이라 **버리고**, "누르면 바로, `transform`으로, 짧게"만 가져옴 |
+| Emil Kowalski "7 practical animation tips" | 누를 때 `scale(0.97)`쯤 줄이면 "듣고 있다"는 느낌, UI 움직임은 300ms 아래로 | 누름 = `scale(0.96)`, 100ms(17.3 "빠름" 그대로) |
+| Material Design 3 "Tone-based surfaces"(검색 요약만 — 쪽 본문이 그려지지 않아 직접 읽지 못함) | M3는 높이(elevation)를 그림자 대신 **면의 색 톤**으로 나타내고, 그림자는 일부 버튼에만 남김 | ② 평면 톤 후보의 근거. 다만 톤 차이만으로는 1~2m 떨어진 아이에게 약하다 |
+
+- **고른 방식(K1 ① 정함) "안쪽 베벨 스티커"**: 바깥 3px 검은 테두리(그대로) + **안쪽 흰 2px 테두리** + 노란 버튼만 **위 광택 띠**(흰 50%, 위 20% 높이, 흐림 0 — 정답 카드의 광택 띠와 같은 말) + **아래 안쪽 그늘**(검정 20%, 4/6/8px). 누르면 `scale(0.96)` + 그늘이 위로(눌려 들어감) + 광택 띠 꺼짐. **고른 칸**은 "눌려 들어간 모양"(코발트 + 위 안쪽 그늘)이라 색 + 모양으로 구분된다. 모든 효과가 버튼 상자 **안**에 있어 바깥 받침이 0이다.
+- **버린 것과 이유**: 뒤에 깔린 색 띠(3D edge — 받침의 다른 모양), 흐린 그림자·머티리얼 elevation(그림자이고 `blur`는 태블릿에서 느림, 17.8), 유리 효과(`backdrop-filter` — 느리고 카메라 위 대비가 흔들림), 반짝이는 2000년대식 전체 그라데이션(17절 평면 인쇄물 느낌과 어긋남), 테두리만 있는 유령 버튼(NN/g의 "약한 표시"), 네온 빛(흐림).
+- **17절 "포스터 스티커"와의 관계**: 네오브루탈의 세 기둥(굵은 검은 선·원색 면·하드 섀도) 중 하드 섀도만 빠진다. 굵은 검은 선·원색 면·기울인 스티커·망점은 그대로이고, 안쪽 흰 테두리가 "칼선으로 오린 비닐 스티커"를 닮아 방향이 유지된다(시안 `compare/compare-start-*`).
+
+**2번 — 얼굴 노출을 줄이면서 "내 손으로 잡는 느낌" 지키기**
+| 출처 | 배운 것 | 이 게임에 |
+|---|---|---|
+| Bailenson(2021) "Nonverbal Overload"(스탠퍼드, 4쪽 "An All Day Mirror") | 자기 모습을 오래 보면 자기 평가가 늘어 스트레스가 될 수 있다(거울 연구, 실시간 영상으로 자신을 본 사람의 부정 감정 연구를 인용). 같은 연구실의 권고(검색 요약): **화면 안에 잘 들어왔는지 확인한 뒤 자기 화면 숨기기**, 창을 작게 | 기본 = 작은 창(확인용), 숨기기도 고를 수 있게 |
+| Fauville 외(2023, 9,787명 설문 — 검색 요약) | 자기 모습을 보며 생기는 "거울 불안"이 화상 회의 피로와 관련 | 얼굴이 크게 나오는 것에 부담을 느끼는 학생이 있다는 사용자 관찰과 맞는다 |
+| Hämäläinen·Höysniemi(2002) QuiQui's Giant Bounce — 4~9세용 카메라·소리 게임(1~3쪽, 그림 1) | 실제 영상을 화면에 쓰는 "video avatar" 대신 **아이 움직임을 따라 하는 만화 캐릭터**를 화면 가득 그리고, **웹캠 영상은 왼쪽 아래 작은 창**에 둔 화면(그림 1). 집·학교 같은 실제 환경용 | 화면 구조를 거의 그대로 채택(게임 그림 크게 + 작은 창 왼쪽 아래) |
+| Kinect for Windows 1.8 사람-화면 지침(Interaction Controls, 검색 요약 — 쪽이 열리지 않음) | 작은 "User Viewer" 창으로 센서가 본 사람을 보여 주고, 손은 **손 모양 커서**가 쥐면 주먹 모양으로 바뀜. 물리 버튼이 없으니 시각·소리 피드백이 가장 중요 | 큰 손 그림이 편 손 ↔ 쥔 손으로 바뀜, 작은 창 = 확인용 |
+| NN/g "Kinect Gestural UI: First Impressions" | 플레이어는 화면의 **아바타**와 게임에 몰두해 구석 알림을 놓칠 정도. 실제 동작과 닮은 몸짓(외부 일관성)이 좋다 | 아바타(손 그림)만으로도 몰입이 된다 |
+| Meta Horizon "Hands best practices" | 손 그림은 상황에 맞게(필요하면 숨김), 잡기에는 그 자리의 시각·소리 피드백이 "결정적" | 손 그림 + 겨냥 고리 + 지금 효과음 그대로 |
+| 손 그림과 행위 주체감 연구들(검색 요약: Cambridge AI EDAM 손 사실감 5단계 연구, 움직임 일치 연구 등) | "내가 움직인다"는 느낌(agency)은 **움직임이 제때·같은 자리로 따라오는지**가 주로 정하고, 손이 얼마나 사실적인지는 결과가 엇갈린다. 사실적인 손은 "내 손 같다"(ownership)를 올린다 | 손 그림은 **21점을 그대로 따라 손가락 하나하나가 움직이는 장갑** — 같은 프레임·같은 변환이라 늦음 0 |
+| Nex Playground 안전·개인정보(아동용 카메라 게임기) | 동작 인식은 기기 안에서만, 영상 저장 없음, 끝나면 카메라 덮개 | 9절 그대로(영상은 기기 밖으로 안 나감) |
+
+### 19.2 1번 — 버튼 새 입체 방식 (K1 ① 정함, 시안 `compare/buttons-candidates.png`·`buttons.html`)
+**새 토큰**(`src/styles.css` `:root` — 시안 `docs/design/v11/v11.css` 맨 위와 같음. `--hard-1/2/3`은 지금 `box-shadow`에서만 쓰이므로 토큰째 지운다(K2 ①). 글자의 `text-shadow`는 토큰을 쓰지 않는 값이라 그대로 둔다(K4 ①))
+| 토큰 | 값 | 쓰는 곳 |
+|---|---|---|
+| `--ring-in` | `inset 0 0 0 2px rgba(255,255,255,.55)` | 색 버튼(노랑) 안쪽 밝은 테두리 |
+| `--ring-in-paper` | `inset 0 0 0 2px #fff` | 종이 버튼·칸·START/AGAIN 안쪽 흰 테두리 |
+| `--base-1` / `--base-2` / `--base-3` | `inset 0 -4px 0 / -6px / -8px rgba(20,20,20,.2)` | 아래 안쪽 그늘: 칸·일시정지 / 버튼 / 큰 버튼·START/AGAIN |
+| `--press-in` | `inset 0 4px 0 rgba(20,20,20,.28)` | 누르는 순간(`:active`)·고른 칸(`aria-pressed=true`) |
+| `--gloss-strip` | `linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.5)) 50% 5px / calc(100% - 16px) 20% no-repeat` | 노란 버튼만 — `background: var(--gloss-strip), var(--yellow)`(배경색은 그대로 노랑이라 E11 ① 대비 재기가 바뀌지 않음) |
+| `--press-scale` | `0.96` | 버튼·일시정지 누름(고르기 칸·START/AGAIN은 크기 그대로 — 아래) |
+
+**대비(Plan이 WCAG 식으로 계산, 2026-12-02)**: 검정 글자 / 광택 띠 위 노랑 15.2:1, 아래 그늘 위 노랑 8.5:1, 그늘 위 종이 11.8:1, 흰 글자 / 코발트 5.9:1(그늘 위 8.6:1), 후보 ②③의 누른 노랑 `#e8be00` 10.3:1 — 모두 4.5:1 이상.
+
+**하드 섀도를 쓰는 곳 전부**(지금 `src/styles.css` — `grep -n "hard-\|box-shadow\|text-shadow"`로 찾음)
+| 줄(지금) | 선택자 | 무엇 | 지금 | v11(정함) |
+|---|---|---|---|---|
+| 296~315 | `.pause-btn` | **버튼** — 놀이 화면 일시정지 `#pause-btn` | `--hard-1`, 누르면 `translate(3px,4px)` | `--ring-in-paper` + `--base-1`, 누르면 `scale(.96)` + `--press-in` |
+| 502~528 | `.seg` | **버튼** — 시작 화면 학년 `[data-band]`·소리 `[data-sound]`·난이도 `.seg-diff[data-difficulty]`·새 카메라 화면 `[data-camview]` | `--hard-1`, 고른 칸 `inset 3px 4px 0 rgba(0,0,0,.3)` | `--ring-in-paper` + `--base-1`, 고른 칸 = 코발트 + `--press-in`, 누름 = `--press-in`만(**크기·자리 그대로** — E6가 난이도 4칸 top을 잼, 17.5 공통 규칙 유지) |
+| 539~561 | `.btn` | **버튼** — 보조(종이) `#btn-touch`(시작·오류), `#btn-home`(일시정지·결과), 디버그 `#debug-record` | `--hard-2`, 누르면 `translate(5px,6px)` | `--ring-in-paper` + `--base-2`, 누르면 `scale(.96)` + `--press-in` |
+| 563~567 | `.btn-primary` | **버튼** — `#btn-resume`, `#btn-again`, `#btn-retry` | `--hard-2` + `--gloss` | `--gloss-strip` + 노랑, `--ring-in` + `--base-2`, 누르면 광택 띠 꺼짐 |
+| 574~584 | `.btn-big` | **버튼** — `#btn-camera`(흐르는 빛 그대로) | `--hard-3` + `--gloss`, 누르면 `translate(9px,11px)` | `--ring-in` + `--base-3`, 누르면 `scale(.96)` |
+| 723~752 | `.grab-card`(`#start-card`, `#again-card`) | 손으로 잡는 큰 카드(K3) | `--hard-3`, 겨냥 = 노란 8px + 검정 3px + `12px 14px 0 11px` 긴 그림자 | `--ring-in-paper` + `--base-3`, 겨냥 = 노란 8px + 검정 3px **고리만**(떨어지는 카드와 같은 말). `:active` 변화 없음(그린 자리 = 판정 사각형, v6b M1) |
+| 204~218 | `.band` | 버튼 아님(설명 띠, K2) | 아래 `0 6px 0 rgba(20,20,20,.35)` | 없음 — 아래 4px 검은 선만 |
+| 256~271 | `.score` | 버튼 아님(점수 스티커, K2) | `--hard-1` + `--gloss` | `--gloss`만 |
+| 355~366 | `.combo` | 버튼 아님(콤보 스티커) | `--hard-2` + `--gloss` | `--gloss`만 |
+| 373~387 | `.reveal` | 버튼 아님(정답 알려 주기 카드) | `--hard-3` | 없음 |
+| 411~427 | `.hint` | 버튼 아님(안내 스티커) | `--hard-2` + `--gloss` | `--gloss`만 |
+| 659~670 | `.spinner` | 버튼 아님(준비 고리) | `--hard-1` | 없음 |
+| 692~716 | `.hc-text`, `.hc-hint` | 버튼 아님(손 확인 스티커) | `--hard-2` / `--hard-1` + `--gloss` | 없음 / `--gloss`만 |
+| 764~778 | `.card-panel` | 버튼 아님(일시정지·오류 창) | `--hard-3` | 없음(줄무늬 제목줄·3px 테두리 그대로) |
+| 938~949 | `.new-record` | 버튼 아님(스티커) | `--hard-1` + `--gloss` | `--gloss`만 |
+| 956~962 | `.result-table-wrap` | 버튼 아님(복습표) | `--hard-3` | 없음 |
+| 1311~1324 | `.screen-start .subtitle` | 버튼 아님(부제 스티커) | `--hard-1` | 없음 |
+| 336·338, 754~762, 916~925, 1133~1144, 1295~1305 | `.feedback`, `.countdown`, `.big-score b`, `.score-pop`, `.screen-start .title` | 큰 글자(K4) | `text-shadow` 하드 섀도 | 그대로(K4 ①) |
+- 캔버스: 떨어지는 카드는 이미 그림자 없음(17.5-5), 커서·입자도 그림자 없음 — 바뀌지 않는다.
+- 단어 다시 듣기 `.word-btn`(복습표)은 글자 링크 모양이라 그림자가 원래 없다 — 그대로.
+- 포커스: `button:focus-visible` 코발트 4px 바깥선(3px 띄움) 그대로 — 바깥 그림자가 없어져 오히려 더 잘 보인다.
+- 움직임 줄이기: 전환 없음(지금 목록 그대로), **누름 크기 변화도 없음**(그늘만 바뀜).
+
+**후보 세 가지**(근거로 남김 — K1에서 ①로 정함, Build는 ①만 만든다. `compare/buttons-candidates.png`에 지금과 나란히)
+| | ① 안쪽 베벨 스티커 **[정함]** | ② 평면 톤(고르지 않음) | ③ 아이콘 블록(고르지 않음) |
+|---|---|---|---|
+| 모습 | 두 겹 테두리 + 위 광택 띠(노랑) + 아래 안쪽 그늘 | 면 색 + 검은 테두리만(머티리얼 "톤") | ②에 더해 아이콘을 버튼 왼쪽 검은 네모에 묶고, 고른 칸에 ✓ |
+| "누를 수 있음" | 강함(게임 버튼의 흔한 구조, NN/g "살짝 입체") | 약해짐(색·테두리만) | 중간(아이콘 + 글자 묶음, ✓) |
+| 고른 칸 구분 | 색 + 눌려 들어간 그늘 | 색 + 안쪽 흰 고리 | 색 + ✓ 글자 |
+| 누름 | 0.96 + 그늘이 위로 | 0.96 + 진한 색 | 0.96 + 진한 색 |
+| 17절과 어울림 | 스티커 칼선 느낌 — 잘 맞음 | 맞지만 밋밋 | 포스터 느낌은 있으나 아이콘 없는 버튼과 모양이 둘로 나뉨 |
+
+### 19.3 2번 — 카메라 화면 (정함: 코디네이터 의견에 **동의** + 다섯 곳을 다듬음 — K5~K8 모두 ①)
+**판단**: 코디네이터 의견 "손만 크게, 얼굴은 작게"에 동의한다. 근거는 19.1 — 자기 얼굴을 오래 크게 보는 것은 부담이 될 수 있고(거울 연구), "내 손으로 잡는 느낌"은 실제 영상보다 **손 그림이 제때·같은 자리에서 움직이는지**가 크게 정한다. 같은 구조(만화 캐릭터 크게 + 웹캠 작은 창 왼쪽 아래)가 2002년 4~9세 카메라 게임에서 이미 쓰였다. Plan이 다듬은 것:
+1. **작은 창 = 화면 전체의 축소판**: 창의 가로세로 비를 화면과 같게 하고 영상을 같은 거울·cover로 넣는다. 그래서 창 속 손의 자리 ↔ 큰 화면 손 그림의 자리가 **같은 비율**이다(창 위에 손 색 점을 찍어 "이 손을 보고 있어요"를 보여 줌 — Kinect User Viewer와 같은 역할).
+2. **카드와 겹침은 "가리지 않음"으로 푼다**: 카드는 놀이 영역 전체(가로 0.06W~0.94W, 끝까지)로 떨어지므로 어느 구석에 두어도 왼쪽(또는 오른쪽) 칸 카드가 마지막 약 15% 구간에서 창 위를 지난다. 카드 배치 식(5.4)을 바꾸지 않으려고 **창을 카드 캔버스 아래 층**에 둔다 — 카드는 늘 창 위에 온전히 보이고, 창이 잠깐 가려질 뿐이다. 설명 띠·일시정지 버튼·안내 스티커·카메라 켜짐 표시·반응 글자와는 화면 4종에서 겹치지 않는다(19.3-3 표).
+3. **"숨기기"는 정말 숨긴다**: 손 확인 때도 영상을 보이지 않는다(얼굴을 전혀 보고 싶지 않은 학생). 자리 맞추기는 큰 손 그림과 지금 거리 안내(3.5 "조금 더 가까이…")로 한다.
+4. **손 확인(준비)에서만 창을 1.4배**: 처음 자리 잡을 때만 조금 크게 — "확인한 뒤에는 작게"(Bailenson 권고).
+5. **"크게" = 지금과 똑같음**(전체 배경 + 덮개 0.45 + 지금 커서). 손 그림은 그리지 않는다(진짜 손이 보이므로 — 겹치면 진짜 손을 가림).
+
+**19.3-1 놀이 화면 구조(카메라 모드, "작게"·"숨기기")** — 쌓는 순서(아래 → 위)
+| 층(z) | 무엇 | 지금 | v11 |
+|---|---|---|---|
+| 0 | `#camera-dim` | 덮개 `rgba(20,20,20,.45)`(z 1) | **게임 바탕** = 터치 모드 바탕(`--night` + 망점 7%)과 같음, 옅은 노란 원만 오른쪽 아래(88% 88%)로 — 작은 창과 겹치지 않게. "작게"에서 z 0 |
+| 1 | `#camera-video` | 화면 전체(z 0) | "작게": 왼쪽 아래 작은 창(19.3-2). "숨기기": 보이지 않음(아래) |
+| 2 | `#stage` 카드 캔버스 | 그대로 | 그대로(창 위로 지나감) |
+| 3 | `#hud` 설명 띠 | 그대로 | 그대로 |
+| 4 | `#screens` | 그대로 | 그대로 |
+| 5 | `#cursor-layer` | 고리 + 작은 손 아이콘 | **큰 만화 손**(19.3-4) + 손바닥 고리(반지름 22) + 작은 창 속 손 색 점 |
+| 6 | `#camera-badge` | 오른쪽 아래 "카메라 켜짐" | 그대로(세 방식 모두 — 숨기기여도 카메라가 켜져 있음을 알림, 9절) |
+- **숨기기**: `#camera-video`를 `opacity: 0; width: 2px; height: 2px; left: 0; bottom: 0; pointer-events: none`로 둔다. **`display: none`·`visibility: hidden`은 쓰지 않는다** — 일부 브라우저(특히 iPad Safari)가 그리지 않는 영상의 새 프레임을 멈출 수 있다 [추정 → 12.4-16 ④에서 확인]. MediaPipe는 `videoWidth/Height`와 프레임만 읽으므로 CSS 크기와 상관없다 [확인: 지금 `mediapipeSource.ts`가 `detectForVideo(video, t)`로 영상 요소를 넘김].
+- **판정·좌표는 그대로**: `mapToScreen`(3.3)은 화면 크기 `W×H`와 영상 크기만 쓴다. 영상을 작게 그려도 "손이 화면 어디에 있나"는 지금과 같다 — 카메라 앞에서 손을 오른쪽 위로 뻗으면 손 그림도 화면 오른쪽 위로 간다. offscreen 규칙(cover로 잘린 곳)도 그대로.
+
+**19.3-2 작은 창 — 자리·크기·모양** (K6 ① 왼쪽 아래 — 정함)
+- 크기: 높이 `miniH = clamp(120, 0.19·H, 200)` px, 너비 `miniW = miniH · W / H`(화면과 같은 비). 손 확인 화면에서는 둘 다 ×1.4. 자리: 왼쪽 `max(16px, safe-area-left)`, 아래 `max(16px, safe-area-bottom)`.
+- 안: 영상 `object-fit: cover; transform: scaleX(-1)`(지금 3.2와 같음) — 창 비 = 화면 비라 잘리는 부분도 화면 전체와 같다.
+- 모양: 3px 검은 테두리 + 안쪽 흰 2px(`inset 0 0 0 2px #fff` — 버튼과 같은 "스티커 칼선"), 모서리 `--r-2`(10px), 그림자 없음. 왼쪽 위에 검은 꼬리표(26×22px) + 카메라 아이콘(지금 `ICONS.camera`) — 글자 없음.
+- 창 속 점: 손 트랙마다 지름 14px 손 색 원 + 검은 3px 테두리, 자리 = 창 왼쪽 위 + 손바닥 중심 × (miniW / W). 화면 밖(offscreen) 손은 투명도 0.35.
+- 보이는 화면: 손 확인·3·2·1·놀이·일시정지. 시작·준비·결과·오류에서는 숨긴다(결과 표·버튼과 겹치지 않게). 일시정지에서는 어두운 막 위(z 6) — "손을 화면에 보여 주세요"(손 없음 자동 일시정지)일 때 자기 자리를 볼 수 있게.
+- 재생 모드(`?input=replay`, 검증용)는 영상이 없으므로 창을 숨긴다(손 그림은 그림). 터치 모드는 지금 그대로(영상 없음·커서는 마우스일 때만).
+- **화면 4종 겹침 확인(Plan 계산 — 창 사각형 vs 각 요소)**
+| 화면 | 놀이 창(x, y, w×h) | 손 확인 창 | 겹치지 않는 것 |
+|---|---|---|---|
+| 1180×820 | 16, 648, 224×156 | 16, 586, 314×218 | 설명 띠(위 131px까지), 일시정지(오른쪽 위), 안내 스티커(가운데 아래, 폭 약 320), 카메라 켜짐(오른쪽 아래), 반응 글자(가운데 66%), 콤보(가운데 80%), START 카드(가운데 360×160) |
+| 820×1180 | 16, 964, 139×200 | 16, 884, 195×280 | 같음 |
+| 1024×768 | 16, 606, 195×146 | 16, 548, 272×204 | 같음(START 카드 x 332~692) |
+| 768×1024 | 16, 814, 146×194 | 16, 736, 204×272 | 같음(안내 스티커 x 약 224~544) |
+- 떨어지는 카드는 창 위로 지나간다(위 다듬은 점 2). 디버그 표시(`?debug=1`, 왼쪽 아래)는 창과 겹칠 수 있다 — 디버그 전용이라 그대로 둔다.
+
+**19.3-3 큰 만화 손(장갑)** (K7 ① 정함, 시안 `new/new-play-small-*`, `new/new-play-fist-small-*`)
+- 데이터: 지금 `Track.screenLandmarks`(21점, 3.3 변환 그대로 — 디버그 뼈대가 이미 씀)를 `Track.pos − Track.raw`만큼 옮겨 쓴다(손 그림이 평활한 커서와 같이 움직여 떨림이 줄고, 손바닥 중심 = 판정 점 = 고리 자리). 새 판정·새 계산 없음.
+- 크기: `unit = |점0 − 점9|`(화면 px). `unit < 0.075·min(W,H)`(1180×820에서 61.5px)이면 손바닥 중심을 축으로 그만큼 키운다(멀리 서서 손이 작게 잡혀도 1~2m에서 보이게). 키워도 판정 점은 그대로.
+- 모양(그리는 순서): ① 검은 외곽 — 손바닥 다각형(점 0·1·2·5·9·13·17) 채움 + 선 폭 14px, 손가락 5개 폴리라인(1~4, 5~8, 9~12, 13~16, 17~20) 선 폭 `w + 14`(둥근 끝·둥근 이음) ② 손 색 — 같은 모양을 손 색으로, 손가락 폭 `w` = unit × (엄지 .36, 검지 .34, 중지 .35, 약지 .33, 새끼 .28) ③ 손목 소매 — 점 0에 종이색 둥근 네모(폭 1.0u, 높이 .34u, 손목→점9 방향에 수직, 4px 검은 선) ④ 손바닥 중심 고리 — 반지름 22, 검정 11px + 종이 5px + 쥠 정도(C)만큼 손 색 6px 호(지금 커서와 같은 규칙, 반지름만 30 → 22).
+- 손 색: 1번 손 `#ffd400`, 2번 손 `#7fd4ff`(지금 그대로). 화면 밖이면 투명도 0.35(그대로).
+- **편 손 ↔ 쥔 손**: 손가락 모양은 21점을 그대로 따르므로 실제로 쥐면 그림도 쥐어진다. 그 위에 **판정 결과**(`gesture.confirmed === 'CLOSED'`)를 그대로 보여 준다 — 쥔 손 = 외곽선 14 → 18px + 검지~새끼 둘째 마디(점 6·10·14·18)에 짧은 마디 선 + 고리 가득. 판정 규칙(4절)은 바꾸지 않는다.
+- 비용: 손 하나에 다각형 2번 + 폴리라인 10번 + 사각형 1번 + 원 3번 — 손 2개여도 카드 4장 그리기와 비슷하다. `shadowBlur`·`filter` 없음.
+- 알려진 단점: 손이 카드 위에 있으면 손가락이 카드 글자 일부를 가린다(진짜 영상의 손도 같다). 카드는 겨냥되면 노란 고리로 표시되고, 아이는 손을 뻗기 전에 이미 낱말을 읽었다 [추정 → 12.4-16 ②].
+
+**19.3-4 손 확인(준비) 화면** (시안 `new/new-handcheck-small-*`)
+- "작게": 게임 바탕 + 위 안내 스티커(지금 문구) + 가운데 START 카드(K3 모양) + 큰 손 그림 + **왼쪽 아래 창 1.4배**. 거리 안내(`hc-hint`)는 지금 그대로.
+- "숨기기": 같은데 창 없음. "크게": 지금 그대로(전체 영상).
+
+**19.3-5 카메라 화면 고르기(시작 화면)**
+- 자리: 고르기 판의 학년·소리 다음 줄(`.options` 안, 소리 줄 뒤 — Tab 순서 학년 → 소리 → 카메라 화면 → 난이도 → 시작). 모양은 소리 줄과 같은 `.seg`, 라벨 앞에 카메라 아이콘.
+- **새 문구 4개**(`strings.ts`): 라벨 `카메라 화면`, 칸 `작게` / `크게` / `숨기기`. `data-camview="small|large|hidden"`, `aria-pressed`.
+- 저장: `localStorage` `catchword.cameraView`(`STORAGE_KEYS.cameraView`) = `small|large|hidden`, 없거나 이상한 값이면 **`small`**(K5 ①). 교실 태블릿에서 선생님이 한 번 고르면 유지. 9절 저장 목록에 더한다(개인을 알아볼 정보 아님).
+- URL `?camview=small|large|hidden`이 있으면 그것이 우선(저장도 함 — `?difficulty=`와 같은 규칙, e2e용).
+- 터치 모드에서도 줄은 보인다(카메라로 할 때 쓰일 값 — 터치 놀이에는 영향 없음).
+- 화면 4종 스크롤 없음: 시안으로 E6와 같은 재기 **48/48 통과**(화면 4종 × 학년 3 × 난이도 4 — 문서 높이 ≤ 창 높이, 난이도 4칸 한 줄·높이 ≥ 56, 새 줄 3칸 한 줄·높이 ≥ 52, 새 줄 포함 어절 끊김 0, `new/start-fit.json`).
+- 놀이 중 바꾸기(일시정지 창)는 넣지 않는다(K8 ① — 버튼·문구가 늘고 지금 일시정지 창이 단순해서 좋음).
+
+**19.3-6 결과 화면**: "작게"·"숨기기"에서는 바탕을 **불투명 종이**(지금 카메라 모드 0.92 대신)로 — 카메라가 비치지 않는다. 손 그림은 맨 위 층이라 AGAIN 카드를 잡을 수 있다. "크게"는 지금 그대로.
+
+**19.3-7 성능(10절 목표 유지)**: 작은 창은 `#camera-video`의 CSS 크기만 바꾼 것 — 새 캔버스 복사·`drawImage` 없음, 화면 전체 영상을 합성하던 것보다 합성 면적이 작다. "작게"·"숨기기"에서 전체 덮개(0.45 반투명)가 불투명 바탕이 된다. 손 그림 비용은 19.3-3. 창 크기는 화면 크기·화면 이름이 바뀔 때만 계산(프레임마다 레이아웃 읽기 없음, 17.8). 인식 해상도·주기(10절) 그대로.
+
+**19.3-8 개인정보(9절)**: 영상은 지금처럼 기기 안에서만 쓰고 저장·전송하지 않는다 — 창 크기만 바뀐다. "카메라 켜짐" 표시는 세 방식 모두 그대로. 시작 화면 개인정보 문구 그대로. 숨기기여도 카메라는 켜져 있으므로(손 인식) 표시를 끄지 않는다.
+
+**19.3-9 손 크기·거울 안내**: 3.5 거리 안내, 4절 판정, 2손 규칙, 뒤 사람 걸러내기 모두 그대로.
+
+### 19.4 바뀌는 파일
+| 파일 | 바뀌는 것 |
+|---|---|
+| `src/styles.css` | 19.2 토큰·버튼 규칙(K1)·버튼 아닌 상자(K2)·START/AGAIN(K3), 카메라 화면 규칙(`#app[data-camview]`, 작은 창 꼬리표, 결과 바탕, 숨기기), 움직임 줄이기 |
+| `src/config.ts` | `STORAGE_KEYS.cameraView` `'catchword.cameraView'`, `CAMVIEW` = `{ DEFAULT: 'small', MINI_H_RATIO: 0.19, MINI_H_MIN: 120, MINI_H_MAX: 200, MINI_GAP: 16, HANDCHECK_SCALE: 1.4, GLOVE_MIN_UNIT_RATIO: 0.075, GLOVE_RING_R: 22 }`(깊게 얼림). `HAND`(4.6) 값은 그대로 |
+| `src/app/camView.ts`(새, 순수) | `CamView` 타입, `parseCamView(s)`(이상한 값 → null), `miniRect(vp, screen)`(19.3-2 식), `miniDot(pos, vp, rect)` |
+| `src/app/params.ts` | `?camview=`(이상한 값 무시) |
+| `src/platform/storage.ts` | `loadCamView()`(기본 small)·`saveCamView()` |
+| `src/app/App.ts` | 설정 읽기·저장, `#app` `data-camview`, 화면이 바뀌거나 크기가 바뀔 때 작은 창 사각형을 `#camera-video` 인라인 크기로(카메라 모드·영상 있음·보이는 화면일 때만), 재생 모드 창 숨김, 그리기에서 "크게"·터치 = 지금 `drawCursors`, "작게"·"숨기기"(카메라·재생) = `drawGloves` + 창 속 점 |
+| `src/render/glove.ts`(새, 순수) | `gloveShape(screenLandmarks, pos, raw, minUnit)` → 옮기고 키운 21점, unit, 손목 방향 각도(21점이 아니거나 NaN이면 null) |
+| `src/render/canvasRenderer.ts` | `drawGloves(ctx, gloves)`(19.3-3), `drawMiniDots` |
+| `src/ui/screens.ts` | 시작 화면 "카메라 화면" 줄(`onCamView` 처리기) |
+| `src/ui/strings.ts` | 새 문구 4개(19.3-5) |
+| `index.html` | 바뀌지 않음(`#camera-video` 하나를 그대로 씀) |
+| 테스트 | 19.5 |
+- **바꾸지 않는 것**: `src/game/*`, `src/hand/*`(mapping·fist·gestureState·handTracks — 판정·좌표), `HAND`·`GAME` 값, 기존 문구, 기존 id·클래스(`#camera-video`, `#camera-dim`, `#start-card`, `#again-card`, `.grab-card`, `.seg`, `[aria-pressed]` 등 — 테스트가 기댐).
+
+### 19.5 바뀌는·새 테스트
+- **단위**
+  - `camView.test.ts`(새): `parseCamView` — `small|large|hidden`만, 대소문자·빈 값·`big` → null. `miniRect` — 화면 4종(19.3-2 표의 x·y·w·h를 테스트 안에서 식으로 따로 계산해 비교), 손 확인 ×1.4, 결과·시작·오류 → null, 창 비 = 화면 비(±0.01). `miniDot` — 화면 가운데 → 창 가운데, 화면 오른쪽 아래 → 창 오른쪽 아래.
+  - `glove.test.ts`(새): 21점이 아니면·NaN이면 null, `pos − raw`만큼 모든 점이 옮겨짐, `unit`이 최소보다 작으면 손바닥 중심을 축으로 키움(손바닥 중심 = `pos` 그대로, 점0~점9 거리 = 최소), 크면 그대로, 같은 입력 = 같은 결과(입력 배열을 바꾸지 않음).
+  - `params.test.ts`: `?camview=hidden` → `hidden`, `?camview=xx` → null.
+  - `storage.test.ts`: 기본 `small`, 저장·다시 읽기, 이상한 저장값 → `small`, 저장이 막혀도 예외 없음.
+  - `strings.test.ts`: 새 문구 4개가 19.3-5와 같음.
+- **e2e**
+  - **E6(덧붙임)**: 시작 화면 4종 × 학년 3 × 난이도 4에 새 줄이 있어도 스크롤 없음·새 줄 3칸 한 줄·높이 ≥ 52·새 줄 어절 끊김 0(시안 48/48).
+  - **E11(덧붙임)**: ⑥ **바깥 받침 없음** — 시작·일시정지·결과·오류 화면의 모든 `.btn`, `.seg`, `.pause-btn`, `.grab-card`의 계산된 `box-shadow`를 쉼표로 나눠, 각 조각이 `inset`이거나 x·y 거리가 0(겨냥 고리)인지(오른쪽 아래로 밀린 바깥 그림자 0개) ⑦ (K2 ①) `.band`, `.card-panel`, `.reveal`, `.result-table-wrap`, `.hc-text`, `.subtitle`의 `box-shadow`가 `none` ⑧ 기존 ④(고른 칸과 안 고른 칸의 `box-shadow`가 다름)는 그대로 통과해야 한다.
+  - **E12(새, `tests/e2e/e12-camview.spec.ts`)**: ① 시작 화면 기본 `작게`가 눌려 있고, `크게`를 누르고 새로고침 → `크게`(`catchword.cameraView`), `?camview=hidden`이 저장값보다 우선 ② **가짜 카메라**(E5와 같은 chromium 인자·권한): `?camview=small`로 손 확인까지 → `#app[data-camview=small]`, `#camera-video` 사각형이 19.3-2 식(손 확인 ×1.4)과 ±2px, 왼쪽 아래, 설명 띠·`#camera-badge`와 겹치지 않음. `?camview=hidden` → 영상 `opacity` 0이고 `video.currentTime`이 늘어남 + 디버그 훅 검사 횟수 > 10(프레임이 멈추지 않음). `?camview=large` → 영상이 창 전체(지금과 같음) ③ 화면 4종에서 놀이 창 사각형이 설명 띠·`#pause-btn`·`#camera-badge`와 겹치지 않음(재생 모드 + `miniRect` 값으로) ④ 터치 모드: `getUserMedia` 0회(E7과 같음), 시작 화면 줄은 보임.
+  - E1(외부 요청 0)·E2·E3(재생 모드 판정 — 손 그림은 그리기만 바뀜)·E4·E5·E7·E8·E9·E10은 기대값이 바뀌지 않는다.
+- 캔버스 손 그림은 그린 결과를 재는 테스트가 없다 — Review가 코드와 스크린샷으로, 기기에서는 12.4-16.
+
+### 19.6 사람 확인 — 12.4-16으로 옮겨 적음(2026-12-02)
+16. (v11) iPad Safari·안드로이드 Chrome, 1m·1.5m·2m: ① "작게"에서 손을 뻗고 쥘 때 "내 손으로 잡는 느낌"이 "크게"와 비교해 어떤지(학생 3~5명에게 둘 다 해 보게 하고 물어봄 — 어느 쪽이 편한지, 얼굴이 작게 나와 덜 부끄러운지) ② 손 그림이 늦거나 떨리지 않는지, 손가락이 카드 글자를 가려 불편하지 않은지, 쥔 손 그림이 실제 쥠과 같은 때 바뀌는지 ③ 작은 창에서 자기 자리를 알아볼 수 있는지(손 확인 1.4배 포함), 창 속 점이 자기 손에 있는지 ④ **"숨기기"에서 손 인식이 멈추지 않는지**(`?debug=1` 인식 Hz가 "작게"와 비슷한지 — 19.3-1 숨기는 방법 [추정] 확인) ⑤ 새 버튼이 "누를 수 있는 것"으로 바로 보이는지(처음 보는 학생에게 "어디를 누르면 시작해요?"), 누를 때 반응이 느껴지는지 ⑥ `?debug=1` 그리기 fps가 v11 전과 같거나 나은지(10절). 사진을 남긴다.
+
+### 19.7 사용자 확인 → 14.8 (2026-12-02 모두 추천안대로 승인 — 결정됨)
+
+### 19.8 Build 단계 (사용자 승인 2026-12-02 — 바로 시작. 각 단계 끝에 `npm run typecheck && npm test`, 마지막에 `npm run check`)
+- **누가 하나**: P0 = Plan(본문 잇기 — **2026-12-02 끝남**: 0·3.2·6.2·9·10·11·12.1·12.2·12.4-16·14절 6번·17절), P1~P6 = Build, P7 = 사람. Build는 19.4 표의 파일과 19.5 테스트만 고친다. `spec.md`·`docs/design/**`·`src/game/*`·`src/hand/*`는 고치지 않는다. 14.8에서 정한 ①만 만든다(시안 CSS·흉내 코드는 참고만 — 앱에 넣지 않음).
+| 단계 | 할 일 | 완료 기준 |
+|---|---|---|
+| P1 버튼(K1·K3) | 19.2 토큰, 버튼·고르기 칸·일시정지·START/AGAIN, 누름·움직임 줄이기 | E6·E11(①~⑥) 통과, 시작·일시정지·결과·오류 스크린샷을 시안과 나란히 |
+| P2 버튼 아닌 상자(K2·K4) | 띠·스티커·창·표 그림자 처리 | E2·E11 ⑦ 통과 |
+| P3 설정 | `config`·`camView.ts`·`params`·`storage`·`strings`·시작 화면 줄 | 단위 테스트(camView·params·storage·strings), E6·E12 ① |
+| P4 화면 배치 | `App`·`styles` — `data-camview`, 작은 창 사각형, 층 순서, 숨기기, 결과 바탕, 재생 모드 | E12 ②③④, E3·E5 통과 |
+| P5 손 그림 | `glove.ts`·`drawGloves`·창 속 점 | `glove.test` 통과, 재생 모드 스크린샷(편 손·쥔 손·두 손·화면 밖) |
+| P6 마감 | 움직임 줄이기 전부, `npm run check` | 전부 통과(E1~E12) |
+| P7 기기 확인(사람, 배포 뒤) | 19.6 → 12.4-16 | Build 완료 조건 아님 |
+
+### 19.9 시안 파일 (`docs/design/v11/`) — Plan이 직접 열어 확인함
+- `index.html` — 모든 그림을 한 쪽에서(오프라인, 외부 요청 0 — Plan이 file://로 열어 요청 0·깨진 그림 0·링크 51개 모두 있음 확인).
+- `compare/overview-now-vs-new.png` — 지금 vs v11 한 장(시작·놀이). `compare/buttons-candidates.png`(+ `buttons.html`) — 버튼 후보 ①②③과 지금. `compare/camview-modes-<land|port>.png` — 작게·크게·숨기기 나란히. `compare/compare-<start|handcheck|play|paused|result>-<land|port>.png` — 지금(왼쪽) vs 시안(오른쪽).
+- `now/now-*.png` — 지금 화면, `new/new-*.png` — 시안(`play-small|large|hidden`, `play-fist-small`, `handcheck-small`, `paused-small`, `result`, `start`, `start-<화면 4종>`), `new/start-fit.json` — 48/48.
+- 원본: `v11.css`, `mock-v11.js`(카드·장갑·작은 창·고르기 줄을 DOM/SVG로 흉내 — 손 21점은 손으로 만든 편 손·쥔 손 모양), `mock-camera-mini.css`(작은 창 속 그린 교실 장면 — v6 `mock-camera.css`와 같은 장면), `capture.cjs`(찍기·재기), `compare.py`(나란히 붙이기).
+- 찍은 방법: HEAD를 scratchpad에 `npx vite build --outDir <scratch>/plan-v11/dist`, `scripts/serve-dist.mjs --port 4186`, Playwright 1180×820·820×1180, `?input=pointer&seed=7&test=1&clock=manual`(5~6학년 Hard). 시안의 카메라 장면·손 위치는 그린 것이고, 카드 자리·글자 맞춤·화면 문구는 실제 게임 그대로다.
+- 시안에서 보이는 한계: 장갑이 겨냥한 카드 글자 일부를 가린다(19.3-3 단점), 터치 모드 바탕의 옅은 노란 원이 밤색 위에서 갈색으로 보인다(v6 그대로 — 바꾸지 않음).
+
+---
+
+## 20. v11b — 놀이 화면 배경 그림 [사용자 승인 2026-12-02, "추천대로 승인"]
+
+- **사용자 요청(원문, 2026-12-02)**:
+  > 게임 배경을 좀 재밌는 그림들로 넣는 방안 어떻게 생각해? 좋은 방식의 제안을 3가지 이상 알려줘. 카메라로 모습이 전체 나올 때와 달리 밋밋한 배경이 되니 그것도 아쉬운점이 있어
+  > (코디네이터 제안 뒤) 먼저 시작해 → 배경 시안을 제시해줘
+- 지침 `docs/briefs/plan-brief-v11b-bg.md`. 시안 `docs/design/v11b/index.html`(20.12).
+- **사용자 승인 2026-12-02("추천대로 승인", 14.9 J1~J8 모두 ①).** Build가 만들 것은 **1+3 "해 질 녘 마을에 스티커 붙이기"(20.3~20.4) 하나뿐**이다. 20.2의 다른 후보(2·3 단독·4·5)와 각 갈림길의 ②③은 고른 근거로만 남긴다(만들지 않음). Plan이 본문(0·5.8·6.2·9·10·11·12.1·12.2·12.4·17.5-9)을 이 절에 이었다. 19절(v11) 값은 그대로이고, 이 절은 19절 위에 놀이 바탕만 더한다. 이미 승인된 19절(v11 — 카메라 "작게" 기본, 게임 바탕 + 큰 장갑 손 + 왼쪽 아래 작은 창) 위에 얹는다.
+- **바꾸지 않는 것**: 게임 규칙·점수·판정·판정 여유·카드 크기·배치 식(5.4)·설명 띠 식·글자 크기·19절 값(작은 창·장갑 손·버튼)·기존 문구(글자 하나까지)·외부 요청 0. 새 문구는 결과 화면 2개뿐(20.4-4, J4 ①).
+- **Build 순서**: v11(19.8 P1~P6)이 커밋된 뒤 시작한다(같은 `styles.css`·`App.ts`·`screens.ts`를 고침).
+- 기준 화면: HEAD `4112b38` 빌드를 scratchpad에 따로 띄우고, v11 시안(`docs/design/v11/` CSS·흉내 코드) 위에 배경을 `docs/design/v11b/mock-bg.js`로 그려 찍었다(20.9). 카드 자리·글자·설명 띠·점수는 실제 게임 그대로(터치 모드 `seed=7`, 5~6학년 Hard, 정답만 잡음).
+
+### 20.1 어디에 그리나 (전제 확인)
+| 카메라 화면 / 입력 | 배경 그림 | 이유 |
+|---|---|---|
+| "크게"(전체 영상) | **그리지 않음** — 지금(19절)과 같다 | 진짜 영상이 바탕이다. 그림을 겹치면 내 손이 가린다 |
+| "작게"(기본) | 그림 | 밋밋한 밤색 바탕을 바꾸려는 요청 그대로 |
+| "숨기기" | **같은 그림**(작은 창만 없음, 시안 `combo-hidden-q1-*`) | 얼굴을 안 보이게 한 학생도 같은 놀이 화면을 본다. 두 방식의 차이는 "작은 창이 있나" 하나로 남는다 |
+| 터치·재생 모드 | 같은 그림(J5 ① 정함) | 지금도 카메라 없는 놀이 바탕 = 밤색이다(17.5-9). 같은 바탕을 쓰면 규칙이 하나 |
+- 보이는 화면: 손 확인·3·2·1·놀이·일시정지(어두운 막 아래). 시작·준비·결과·오류에서는 그리지 않는다(결과는 19.3-6 불투명 종이 — 대신 J4 ① 축소판).
+- 층: `#camera-dim`(z 0) 바로 위에 새 `#play-bg`(z 0, DOM 순서로 위) → 작은 창(z 1) → 카드 캔버스(z 2) → 설명 띠(z 3) → 화면(z 4) → 손 그림(z 5). 배경은 카드·작은 창·띠·버튼을 절대 가리지 않는다.
+
+### 20.2 후보 다섯 가지와 평가 — 근거로 남김(J1 ①로 정함) (시안 `compare/all-candidates-*.png`, 점수는 기준마다 0~2)
+**배경 읽기 재기(Plan, 2026-12-02)** — 배경만 찍은 그림에서 카드가 지나는 곳(설명 띠 아래, 작은 창 뺌)의 픽셀마다 종이 카드 몸통 `#fffdf7`과의 대비(WCAG 식, `compare.py` → `metric.json`). "3:1 미만" 자리에서는 카드 경계를 4px 검은 테두리 혼자 만든다(검정 vs 밝은 배경은 반대로 큰 대비).
+| 배경 | 가운데값 | 아래 5% | 3:1 미만 |
+|---|---|---|---|
+| 지금(v11 밤색) | 14.3 | 14.1 | 0% |
+| 1 흐르는 풍경 | 14.3 | 7.5 | 0.2% |
+| 2 주제별(집·부엌 장면) | 11.3 | 10.7 | 0% |
+| 3 스티커 판(6번, 5개 붙음) | 14.3 | 11.6 | 1.2~1.3% |
+| 4 공책 낙서 | **1.2** | 1.2 | **99.4%** |
+| 5 반응(콤보 순간 / 오답 순간) | 11.8 / 15.8 | 11.1 / 15.7 | 0% |
+| ★ 1+3 1번 / 6번 / 10번(완성) | 14.2 | 7.5 | 0.2 / 1.5 / 2.7~2.9% |
+(가로·세로 거의 같음. 1+3의 3:1 미만은 밝은 스티커(노랑·빨강·하늘색) 자리 — 카드가 그 위를 지날 때도 4px 검은 테두리 대비 15:1 이상.)
+
+| 기준 | 지금(밤색) | 1 흐르는 풍경 | 2 주제별 | 3 스티커 판 | 4 공책 낙서 | 5 반응 | **★ 1+3** |
+|---|---|---|---|---|---|---|---|
+| 1~2m 카드 글자 읽기 | 2 | 2 | 2 | 2 | **0** — 종이 카드가 종이 바탕 위(1.2:1), 테두리만 남음 | 1 — 콤보 때 바탕이 갑자기 밝아짐 | 2 |
+| 17절 "포스터 스티커"와 어울림 | 1 | 2 — 검은 윤곽 언덕·집, 망점 | 2 | 2 — 흰 칼선 스티커 | 1 — 결과·시작(종이)과 놀이 화면이 같아 보임 | 1 | 2 |
+| 태블릿 성능(10절) | 2 | 2 — 정지 그림 + 구름만 `transform`(J2 ①) | 1 — 문제마다 화면 전체 그림을 새로 그림(래스터 1회/문제) | 2 | 2 | 1 — 전체 화면 막을 켜고 끔 | 2 |
+| 만들 양(적을수록 2) | 2 | 1 | **0** — 장면 5개 | 1 | 2 | 2 | 1 |
+| 학습·재미 | 0 | 1 — 볼거리 | 1 — 주제와 그림 연결 | 2 — 한 판 안의 목표("다 채우기") | 0 | 1 — 콤보 보상 | 2 — 볼거리 + 목표 + 결과에 남는 그림 |
+| 밋밋함 해소(사용자 아쉬움) | 0 | 2 | 2 | 1 — 처음엔 빈 판 | 1 | 1 — 평소엔 그대로 | 2 |
+| 움직임 줄이기 | 2 | 2 — 구름 멈춤 | 2 | 2 — 팝 없음 | 2 | 1 — 밝아짐·흐려짐을 끄면 남는 것 없음 | 2 |
+| **합계(14점)** | 9 | 12 | 10 | 12 | 8 | 8 | **13** |
+- **1 흐르는 풍경**(`cand1-landscape-*`): 해 질 녘 하늘(밤색 계열 `#1a1633 → #3d2c5c`) + 별 + 달 + 구름 + 먼 언덕·가까운 언덕(검은 3px 윤곽) + 작은 집(노란 창)·나무 + 망점 7%. 모든 면이 어두운 색(휘도 ≤ 약 0.15)이라 종이 카드가 늘 뜬다.
+- **2 주제별**(`topic-scenes-land.png`): 15개 주제(7.5)를 5묶음 — 숲(animal·nature), 집·부엌(food·home·clothes), 마을(school·place·people·transport), 무대(music·sports·action·body), 밤하늘(time·feeling). **문제점**: 배경이 정답의 주제를 알려 준다. 다른 주제에서 온 오답 카드(5.3.2, 18절 "같은 주제 오답 수")를 배경만 보고 거를 수 있어 **난이도가 흔들린다**. 묶음을 넓혀도(집·부엌에 food·home·clothes) 이 힌트는 남는다. 이번에는 넣지 않는다(J7 ①).
+- **3 채워지는 스티커 판**(`cand3-stickers-*`): 밤색 바탕 + 10칸 판(점선 빈칸). 정답마다 스티커 하나.
+- **4 공책 낙서**(`cand4-notebook-*`): 줄 공책 + 연필 낙서(A·b·C·별·화살표). 밝은 바탕이라 카드 몸통이 묻히고(1.2:1) 노란 장갑 손도 약해진다. 결과·시작 화면의 종이와 같아 "놀이 중"이 덜 구분된다.
+- **5 반응하는 배경**(`reactive-states-*`): 지금 밤색 + 콤보 순간 노란 햇살(0.6초), 오답 순간 어두워짐(0.3초). 다음 카드를 읽는 바로 그때 바탕 밝기가 바뀌고, 오답 때 어두워짐은 벌처럼 느껴진다. 반응 글자·콤보 스티커·입자가 이미 같은 일을 한다(17.5-7·8).
+
+### 20.3 정함: 1 + 3 "해 질 녘 마을에 스티커 붙이기" (J1 ① 승인)
+- **이유**: ① 바탕이 늘 그림이라 "밋밋함"이 처음부터 풀린다(3 단독은 처음엔 빈 판). ② 정답마다 마을에 그림이 하나씩 생겨 **한 판 안의 목표**가 보인다 — 점수 숫자보다 저학년에게 바로 읽힌다. ③ 모두 정지 그림 + 구름만 아주 천천히라 성능·읽기 손해가 거의 없다(20.2 재기). ④ 스티커 모양이 17절 "포스터 스티커"(흰 칼선 + 검은 선 + 원색) 그대로다. ⑤ 결과 화면에 완성 그림 축소판이 남는다(J4 ①).
+- 코디네이터 추천(1 + 3)과 같다. Plan이 다듬은 것: 움직이는 것은 **구름(·새)만**(J2 ① — 언덕까지 여러 겹으로 흐르면 GPU 메모리가 커지고 카드가 떨어지는 방향과 엇갈리는 움직임이 늘어 산만하다), 빈칸은 **옅은 점선**(무엇을 채울지 미리 보임), 스티커는 **맞힌 문제마다**(J3 ①), 마지막(10번째)은 **불꽃놀이**(완성 느낌).
+
+### 20.4 정한 안 자세히 — Build 기준 (시안 `combo-steps-*.png`)
+**20.4-1 풍경(정지 그림)** — 화면 크기 `W×H`, 설명 띠 높이 `bandH`, 놀이 높이 `ph = H − bandH`로 그린다(가로·세로 모두 같은 식, 시안 `mock-bg.js`의 `landscapeLayers`).
+| 층 | 모양 | 색 |
+|---|---|---|
+| 하늘 | 세로 그러데이션 + 별 34개(반지름 1.2~2.8, 투명도 .55) + 초승달(오른쪽 위 `0.83W, bandH + 0.11ph`, 반지름 `0.04·min(W,H)`, 검은 3px 선) | `#1a1633 → #2b2350(60%) → #3d2c5c` |
+| 구름 4개 | 둥근 구름(검은 3px 선, 위쪽 옅은 빛 줄), 높이 `bandH + (0.16~0.42)·ph` | `#463d7c` |
+| 먼 언덕 | 물결(주기 2 + 5), 바닥선 `bandH + 0.56ph` | `#2c3466` + 검은 3px |
+| 가까운 언덕 + 마을 | 물결(주기 3), 바닥선 `bandH + 0.66ph`, 나무 5그루·집 4채(창 노랑 3채) | 언덕 `#22483f`, 나무 `#163f37`, 집 벽 `#7a3a33`/`#2f4f7a`/`#6a4a2a`/`#5a3060`, 지붕 `#2a2438` |
+| 앞 들판 | 물결(주기 2), 바닥선 `bandH + 0.80ph` | `#2a5e3c` + 검은 3px |
+| 망점 | 지금 놀이 바탕과 같은 7% 망점(16px) | `rgba(255,253,247,.07)` |
+- 크기 기준 `s = min(W,H)/820`(구름·집·나무가 화면 크기에 비례). 물결 주기는 정수라 왼쪽·오른쪽 끝이 맞물린다(구름 층을 이어 붙여도 이음매 없음).
+- **색 규칙**: 스티커와 달·노란 창을 뺀 모든 면은 상대 휘도 0.15 이하(종이 카드 대비 ≥ 5:1). Build는 위 색을 그대로 쓴다.
+
+**20.4-2 움직임(J2 ①)**: 구름 4개만 오른쪽 → 왼쪽으로 **화면 한 폭을 150초에**(약 8px/초 — 1180 폭 기준). 언덕·마을·별·달·스티커는 정지. 구현은 구름 하나하나를 작은 요소(SVG)로 두고 CSS `transform: translateX` 무한 반복(`animation … linear infinite`) — 합성 단계에서만 움직여 rAF·캔버스 비용 0. 화면 밖으로 나간 구름은 반대쪽에서 다시 들어온다. `prefers-reduced-motion: reduce`이면 움직임 없음(시안에서 확인: 보통 `bg-pan`, 줄이기 `none`). 일시정지 화면에서도 멈춘다(`animation-play-state: paused`).
+
+**20.4-3 스티커 10개(J3 ①·J6 ①)**
+| 순서 | 스티커 | 자리(가로 비율, 놀이 높이 비율) | 색 |
+|---|---|---|---|
+| 1 | 별 | 0.12, 0.17 | 노랑 |
+| 2 | 풍선 | 0.30, 0.30 | 빨강 |
+| 3 | 연 | 0.69, 0.20 | 하늘색 `#7fd4ff` |
+| 4 | 새 | 0.50, 0.10 | 종이 |
+| 5 | 무지개(1.25배) | 0.47, 0.50 | 빨강·노랑·초록 |
+| 6 | 나무 | 0.34, 0.80 | 초록 + 갈색 |
+| 7 | 집 | 0.60, 0.79 | 종이 벽·빨간 지붕·노란 문 |
+| 8 | 깃발 | 0.82, 0.68 | 코발트 |
+| 9 | 꽃 | 0.47, 0.93 | 분홍 `#ff8ab5` + 노랑 |
+| 10 | 불꽃놀이 | 0.87, 0.36 | 검은 살 + 노란 가운데 |
+- 자리 `x = 비율·W`, `y = bandH + 비율·ph`, 크기 `1.15·s`(스티커 한 변 약 60~70px). 왼쪽 아래 작은 창(19.3-2, 손 확인 1.4배 포함)과 화면 4종에서 겹치지 않는 자리다(20.7 단위 테스트로 확인).
+- **빈칸**: 같은 모양의 점선 윤곽(`rgba(255,253,247,.34)`, 2.6px, 점선 6/5) — 손 확인·3·2·1부터 보인다("무엇을 채울까"를 미리 봄).
+- **붙은 스티커**: 흰 칼선(종이 13px 두께 바깥선) + 원색 면 + 검은 3.2px 선. **붙는 순간** 0 → 1.15 → 1배 팝 240ms(17.5 점수 팝과 같은 곡선). 움직임 줄이기면 팝 없이 바로.
+- **언제 붙나**: 정답을 잡은 순간(`correct` 사건, 정답 효과와 같은 프레임) 다음 빈칸에 1개. 오답·놓침은 붙지 않고 빈칸이 남는다(감점이 아니다 — 빈칸 수 = 못 맞힌 문제 수). 붙은 수 = 결과 화면 "맞힌 문제" 수(5.8)와 늘 같다.
+- 시작 화면 [다시 하기]·AGAIN으로 새 판이면 모두 빈칸으로. 일시정지·이어하기에서는 그대로.
+
+**20.4-4 결과 화면 축소판(J4 ①)** (`shots/combo-result-*`): 점수 포스터의 "최고 점수" 줄 아래에 완성 그림 축소판(놀이 화면 전체를 가로 화면 0.15배·세로 화면 0.17배로 줄이고 설명 띠를 뺀 그림 — 1180×820에서 약 177×103px, 820×1180에서 약 139×175px, 3px 검은 테두리 + 안쪽 흰 2px, 움직임 없음) + 글자 **"오늘 붙인 스티커"** / **"{n} / 10"**(새 문구 2개 — `strings.ts`, n = 맞힌 문제 수). 시안에서 화면 2종 스크롤 없음 확인(문서 높이 = 창 높이). "크게"에서도 보여 준다(놀이 중 배경은 없었지만 스티커 수는 같다 — J5 참고).
+
+**20.4-5 손 확인·일시정지**: 손 확인·3·2·1은 풍경 + 빈칸 10개. 일시정지는 지금 어두운 막(`rgba(20,20,20,.55)`) 아래에 그대로(19.3-2 작은 창은 막 위).
+
+### 20.5 접근성
+- 대비: 배경은 글자를 담지 않는다. 카드·띠·버튼 글자 대비는 17·19절 그대로. 카드 몸통 vs 배경 가운데값 14.2:1(20.2).
+- 색만으로 구분하지 않기: 스티커 수는 결과 화면 숫자 `n / 10`으로도 보인다. 빈칸은 점선 모양.
+- 움직임 줄이기: 구름 정지, 스티커 팝 없음. 깜빡임 없음(초당 3회 넘는 변화 없음).
+- 배경 요소는 모두 `aria-hidden="true"`(꾸밈). 스크린 리더에는 결과 화면 문구만.
+
+### 20.6 성능 (10절 목표 유지)
+- 정지 그림은 인라인 SVG를 **화면 크기가 바뀔 때만** 다시 만든다(문제마다·프레임마다 다시 그리지 않음). 스티커는 붙을 때 그 칸 하나만 바꾼다.
+- 움직이는 것은 구름 4개(각 약 200×110px 작은 층)의 `transform`뿐 — 큰 화면 층을 움직이지 않는다(화면 2배 폭 층 3장을 흘리면 iPad 2배 화소에서 GPU 메모리 약 90MB [추정] → 구름만이면 수 MB).
+- `filter`·`backdrop-filter`·`shadowBlur` 없음(17.8). rAF 루프·캔버스에 더하는 일 없음.
+- 사람 확인 12.4-17 ⑤에서 `?debug=1` fps가 v11과 같은지 본다.
+
+### 20.7 바뀌는 파일
+| 파일 | 바뀌는 것 |
+|---|---|
+| `index.html` | `#camera-dim` 다음에 `<div id="play-bg" aria-hidden="true"></div>` |
+| `src/render/playBg.ts`(새, 순수 — DOM·window 안 씀) | `sceneSvg(W, H, bandH)` → 정지 풍경 SVG 문자열(20.4-1), `cloudSvgs(W, H, bandH)` → 구름 4개(자리·크기·SVG), `stickerSlots(W, H, bandH)` → 10칸 `{name, x, y, size}`, `stickerSvg(slot, state: 'empty'|'on')`. 같은 입력 = 같은 결과(난수 없음 — 별 자리는 고정 씨앗) |
+| `src/config.ts` | `PLAY_BG` = `{ CLOUD_LOOP_S: 150, STICKER_POP_MS: 240, STICKER_SCALE: 1.15, SLOTS: [...20.4-3 표] }`(깊게 얼림) |
+| `src/app/App.ts` | 보이는 화면·카메라 화면에 따라 `#play-bg` 켜고 끄기(20.1), 크기 바뀔 때 다시 만들기, `correct` 사건에서 다음 칸 붙이기 + 팝, 새 판에서 모두 빈칸, 일시정지 때 구름 멈춤 |
+| `src/styles.css` | `#play-bg` 층·숨김 규칙, 구름 `@keyframes`, 스티커 팝, 움직임 줄이기, 결과 축소판 |
+| `src/ui/screens.ts` | 결과 화면 축소판 + 글자(20.4-4) |
+| `src/ui/strings.ts` | `stickerTitle: '오늘 붙인 스티커'`, `stickerCount(n, total) → '{n} / {total}'` |
+| 테스트 | 20.8 |
+- **바꾸지 않는 것**: `src/game/*`, `src/hand/*`, `HAND`·`GAME` 값, 카드 그리기(`canvasRenderer.ts`), 19절의 작은 창·장갑 손, 기존 id·클래스·문구.
+
+### 20.8 바뀌는·새 테스트
+- **단위 `playBg.test.ts`(새)**: ① 화면 4종(1024×768·1180×820·768×1024·820×1180)에서 `stickerSlots` 10칸이 모두 놀이 영역 안(`y − size/2 ≥ bandH`, 화면 안)이고 작은 창 사각형(`miniRect`, 놀이·손 확인 1.4배 둘 다)과 겹치지 않음 ② 칸끼리 겹치지 않음 ③ `sceneSvg`·`stickerSvg`에 바깥 주소 없음(`http`, `//`, `href="`가 `#`로 시작하지 않는 것 0개) ④ 같은 입력 = 같은 문자열 ⑤ 20.4-1 색 규칙: `sceneSvg`의 `fill` 색 중 스티커·달·창(노랑)을 뺀 모든 색의 상대 휘도 ≤ 0.15.
+- **단위 `strings.test.ts`(덧붙임)**: 새 문구 2개가 20.4-4와 같음.
+- **e2e `e13-playbg.spec.ts`(새)**: ① 터치 모드 한 판(`?input=pointer&seed=7&test=1&clock=manual`): 놀이 중 `#play-bg` 보임, `[data-slot]` 10개, 정답 1번 잡기 → `[data-slot][data-on]` 1개, 오답 잡기 → 그대로, 정답 10개 → 10개 ② 결과 화면 축소판 글자 `n / 10` = `state()` 맞힌 문제 수, 화면 4종 스크롤 없음 ③ 가짜 카메라 `?camview=large` → `#play-bg` 안 보임(`display: none`), `?camview=hidden` → 보임 ④ `reducedMotion: 'reduce'` → 구름 `animation-name` `none` ⑤ 요청이 모두 같은 출처(E1과 같음).
+- 기존 E1~E12 기대값은 바뀌지 않는다(배경은 카드·띠·버튼 사각형과 글자에 영향 없음). E11 ①(대비)은 띠·버튼 글자만 잰다.
+
+### 20.9 사람 확인 — 12.4-17로 옮겨 적음(2026-12-02)
+17. (v11b) iPad Safari·안드로이드 Chrome, 1m·1.5m·2m: ① 풍경·스티커 위로 지나가는 카드 낱말이 v11(밤색)만큼 읽히는지(특히 밝은 스티커 — 무지개·풍선·불꽃놀이 위) ② 구름 움직임이 카드 읽기를 방해하지 않는지 ③ 학생 3~5명: 스티커를 모으려는 마음이 생기는지, 정답 순간의 효과(반응 글자·입자·스티커 팝)가 너무 많지 않은지 ④ 결과 화면 축소판이 무엇인지 알아보는지 ⑤ `?debug=1` 그리기 fps가 v11과 같은지(10절).
+
+### 20.10 Build 단계 (사용자 승인 2026-12-02 — v11 커밋 다음 바로 시작, 각 단계 끝에 `npm run typecheck && npm test`, 마지막에 `npm run check`)
+| 단계 | 할 일 | 완료 기준 |
+|---|---|---|
+| Q1 정지 풍경 | `playBg.ts`(`sceneSvg`), `index.html` `#play-bg`, `styles.css` 층·숨김 규칙(20.1), `App` 켜고 끄기·크기 바뀔 때 다시 만들기 | `playBg.test` ③④⑤, E12·E13 ③, 놀이 스크린샷을 시안 `combo-q1-*`과 나란히 |
+| Q2 구름 | `cloudSvgs`, 구름 `@keyframes`, 일시정지 멈춤, 움직임 줄이기 | E13 ④ |
+| Q3 스티커 | `stickerSlots`·`stickerSvg`, `correct` 사건에서 붙이기·팝, 새 판에서 비우기 | `playBg.test` ①②, E13 ① |
+| Q4 결과 축소판 | `screens.ts`·`strings.ts`(20.4-4) | `strings.test`, E13 ②, E6(결과 화면 스크롤 없음) |
+| Q5 마감 | `npm run check` | 전부 통과(E1~E13) |
+| Q6 기기 확인(사람, 배포 뒤) | 20.9 → 12.4-17 | Build 완료 조건 아님 |
+- Build는 20.7 표의 파일과 20.8 테스트만 고친다. `spec.md`·`docs/design/**`·`src/game/*`·`src/hand/*`는 고치지 않는다. 시안의 `mock-bg.js`·`bg.css`는 참고만(그대로 앱에 넣지 않음 — 특히 구름은 화면 폭 층이 아니라 구름 하나하나로, 20.6).
+
+### 20.11 사용자 확인 → 14.9 (2026-12-02 모두 추천안대로 승인 — 결정됨)
+
+### 20.12 시안 파일 (`docs/design/v11b/`) — Plan이 직접 열어 확인함
+- `index.html` — 모든 그림과 재기 표를 한 쪽에서(오프라인, Plan이 file://로 열어 외부 요청 0·깨진 그림 0·링크 43개 모두 있음 확인).
+- `compare/overview.png`(후보 6장 + 추천 3장면 한 장), `compare/all-candidates-<land|port>.png`(후보 모두), `compare/combo-steps-<land|port>.png`(추천 1번·6번·10번·결과), `compare/topic-scenes-land.png`(2번 다섯 장면), `compare/reactive-states-<land|port>.png`(5번 평소·콤보·오답).
+- `shots/*.png` — 낱장(가로 1180×820·세로 820×1180): `now-night`, `cand1-landscape`, `cand2-topic`, `cand3-stickers`, `cand4-notebook`, `cand5-reactive(-wrong)`, `combo-q1|q6|q10|result`, `combo-hidden-q1`, `scene-<forest|kitchen|town|stage|sky>`.
+- `metric.json` — 20.2 재기 값. 원본: `mock-bg.js`(배경 그리기), `bg.css`(층·구름·움직임 줄이기), `capture.cjs`(찍기 — 구름 움직임·움직임 줄이기 확인 포함, 페이지 외부 요청 0 기록), `compare.py`(붙이기·재기), `make-index.py`.
+- 찍은 방법: HEAD 빌드(`plan-v11b/dist`)를 `scripts/serve-dist.mjs --port 4190`으로 띄우고 `V11B_BASE=… node docs/design/v11b/capture.cjs` → `python3 docs/design/v11b/compare.py <재기 폴더>` → `python3 docs/design/v11b/make-index.py`.
+- 시안에서 보이는 한계: 작은 창 속 교실은 그린 그림, 구름 움직임은 정지 그림으로만 보임(움직임 자체는 `capture.cjs`가 `animation-name`으로 확인), 수동 시계라 반응 글자는 지움(10번 장면만 남김).
+
+---
+
 ## 부록 A. 문항 230개 (3~4학년군 143, 5~6학년군 87)
 - 열: id, word(정답), 학년군, topic, 한국어 뜻(ko), clue(설명), avoid(같이 오답으로 내지 않을 단어), base(목록에 그대로 없는 정답의 근거 어근).
 - 2026-11-26 Plan의 임시 검사기로 V4~V8 위반 0건 확인. 사람 눈 검사(H1~H4)는 Review가 한다.
@@ -2159,6 +2588,20 @@ a, about, above, across, act, add, address, adult, aeroplane, afraid, after, aft
 | (v7) iPad 손쉬운 사용 안내(VoiceOver 쪽 — 읽기 및 말하기 목소리 내려받기 경로는 이 쪽에 없어 확인 못 함) | https://support.apple.com/ko-kr/guide/ipad/ipad9a246898/ipados |
 | (v7) 사용자 맥 Chrome 158 목소리 목록(199개, en-US `Google US English` localService=false, 기본 목소리 `유나` ko-KR, Microsoft Online (Natural) 없음) — 코디네이터 확인 + Plan 다시 확인 | 배포 사이트 `?test=1&debug=1`, 2026-11-26 |
 | (v7) 같은 Chrome에서 발화 시작 시간(사용자 동작 뒤, 소리 0.01, 설명 "A big animal with a very long nose."): Google US English 448·232·293ms, Google UK English Female 298ms, Samantha 4ms, 목소리 없이 lang만 4ms. 사용자 동작 전 발화는 `onstart` 없이 0ms에 `onend`. Google 발화를 100ms 뒤 `cancel()` → `error: interrupted`, 이어 Samantha가 바로 시작 | Plan이 페이지에서 `speechSynthesis`로 잼, 2026-11-26 |
+| (v11, 2026-12-02 열람) NN/g 시선 추적 연구: 약한 클릭 표시 → 시간 약 22%·고정 약 25% 늘어남, 강한 표시 예 "살짝 입체(광택·베벨) 버튼" | https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/ |
+| (v11) NN/g 누를 수 있는 것 알아보게 하기(둥근 네모·테두리·아이콘 + 글자·같은 모습·버튼 아닌 것을 버튼처럼 꾸미지 않기) | https://www.nngroup.com/articles/clickable-elements/ |
+| (v11) Josh W. Comeau 3D 버튼(뒤 색 띠·그림자 층, 누름 34ms, `transform`) — 받침 방식이라 버림 | https://www.joshwcomeau.com/animation/3d-button/ |
+| (v11) Emil Kowalski 움직임 팁(누름 `scale(0.97)`, UI 움직임 300ms 아래) | https://emilkowal.ski/ui/7-practical-animation-tips |
+| (v11) 게임 버튼 "두 겹 테두리"(바깥 검정 + 안쪽 흰 선, 게임 Evade) | https://devforum.roblox.com/t/solved-help-with-replicating-double-gui-stroke/1946281 |
+| (v11) Material 3 톤 기반 표면(높이를 그림자 대신 색 톤으로) — 쪽 본문이 그려지지 않아 **검색 요약만** | https://m3.material.io/blog/tone-based-surface-color-m3 |
+| (v11) Bailenson(2021) "Nonverbal Overload" 4쪽 "An All Day Mirror"(자기 모습을 오래 보면 자기 평가·부정 감정, Duval·Wicklund 1972, Ingram 외 1988 인용) — PDF 직접 읽음 | https://vhil.stanford.edu/sites/g/files/sbiybj29011/files/media/file/bailenson-apa-nonverbal-overload.pdf |
+| (v11) 스탠퍼드 뉴스 "Zoom fatigue 네 가지 원인과 해결"(자리 확인 뒤 자기 화면 숨기기, 창 작게) — 403으로 막혀 **검색 요약만**. Fauville 외 2023(9,787명, 거울 불안) 같은 연구실 쪽도 검색 요약만 | https://news.stanford.edu/stories/2021/02/four-causes-zoom-fatigue-solutions , https://vhil.stanford.edu/publications/videoconferencing/video-conferencing-usage-dynamics-and-nonverbal-mechanisms |
+| (v11) Hämäläinen·Höysniemi(2002) QuiQui's Giant Bounce — 4~9세 카메라·소리 게임, 실제 영상 대신 따라 하는 만화 캐릭터 + 왼쪽 아래 작은 웹캠 창(그림 1) — PDF 1~3쪽 직접 읽음 | https://users.aalto.fi/~hamalap5/publications/UI4ALL2002j.pdf |
+| (v11) Kinect for Windows 1.8 사람-화면 지침(User Viewer 작은 창, 손 커서·쥐면 주먹 모양, 시각·소리 피드백) — 쪽이 응답하지 않아 **검색 요약만** | https://learn.microsoft.com/en-us/previous-versions/windows/kinect-1.8/dn188673(v=ieb.10) |
+| (v11) NN/g Kinect 첫인상(아바타에 몰두, 실제 동작과 닮은 몸짓) | https://www.nngroup.com/articles/kinect-gestural-ui-first-impressions/ |
+| (v11) Meta Horizon 손 추적 지침(손 그림은 상황에 맞게, 잡기 피드백은 결정적) | https://developers.meta.com/horizon/design/hands-best-practices/ |
+| (v11) Nex Playground 안전·개인정보(기기 안 처리, 영상 저장 없음, 카메라 덮개) | https://www.nexplayground.com/safety-privacy |
+| (v11) 가상 손 모양과 주체감·소유감(사실적 손 → 소유감↑, 주체감은 엇갈림, 움직임 일치가 주체감의 주된 원인) — Cambridge AI EDAM 손 사실감 연구 등, **검색 요약만** | https://www.cambridge.org/core/journals/ai-edam/article/understanding-the-effects-of-hand-design-on-embodiment-in-virtual-reality/CB88EFDCB5A7F1DA5416DFCB4D628E4E |
 | 형제 프로젝트 참고(읽기만): spec 형식, Vite 8/TS 6/Vitest 5, Pages 워크플로 | `/Users/sungchul/Desktop/play2/selectio game/`, `/Users/sungchul/Desktop/play2/game2/.github/workflows/pages.yml` |
 
 **확인하지 못한 것**: 2022 개정 교육과정의 초등 문장 길이 기준(V4의 8/10낱말은 추정), iPad Safari에서 GPU 대리 실행이 실제로 되는지·속도, 어린이 손에서의 임계값(4.6), GitHub Pages의 `.wasm` MIME과 캐시 시간, 트레일링 슬래시 넘겨주기 — 모두 S2·S7과 12.4에서 확인한다.

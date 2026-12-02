@@ -1,5 +1,5 @@
 // 화면 상태 기계(start → loading → handcheck → countdown → playing ⇄ paused → result, error)와 rAF 루프 하나(spec 11).
-import { GAME } from '../config.ts';
+import { CAMVIEW, GAME } from '../config.ts';
 import questionsData from '../data/questions.json';
 import veryhardData from '../data/veryhard.json';
 import clueExtra from '../data/vocab/clue-extra.json';
@@ -18,10 +18,12 @@ import { PointerInput } from '../hand/pointerInput.ts';
 import { expireTracks, initialTracks, updateTracks, type GrabEvent, type TracksState } from '../hand/handTracks.ts';
 import type { DistanceHint } from '../hand/mapping.ts';
 import type { HandFrame, HandSource, Point2 } from '../hand/tracker.ts';
-import { CanvasLayer, cachedCardFontSize, drawCards, drawCursors, makeMeasure, type DrawCard, type DrawCursor } from '../render/canvasRenderer.ts';
+import { CanvasLayer, cachedCardFontSize, drawCards, drawCursors, drawGloves, drawMiniDots, makeMeasure, type DrawCard, type DrawCursor, type DrawGlove } from '../render/canvasRenderer.ts';
+import { gloveShape } from '../render/glove.ts';
 import { Effects } from '../render/effects.ts';
 import { Hud } from '../ui/hud.ts';
 import { Screens } from '../ui/screens.ts';
+import { h, ICONS, svg } from '../ui/dom.ts';
 import { CHALLENGE_LINES, DIFFICULTY_LABELS, S, V2 } from '../ui/strings.ts';
 import type { Difficulty } from '../config.ts';
 import { Sfx } from '../audio/sfx.ts';
@@ -29,12 +31,14 @@ import { Speech } from '../audio/speech.ts';
 import { acquireWakeLock, releaseWakeLock } from '../platform/wakeLock.ts';
 import {
   loadBest,
+  loadCamView,
   loadDifficulty,
   loadSound,
   migrateBest,
   migrateRecentToBags,
   migrateVeryHardBag,
   saveBest,
+  saveCamView,
   saveDifficulty,
   saveSound,
 } from '../platform/storage.ts';
@@ -44,6 +48,7 @@ import { DebugOverlay } from '../debug/debugOverlay.ts';
 import { Recorder } from '../debug/recorder.ts';
 import { installTestHooks, type TestState } from '../debug/testHooks.ts';
 import type { Params } from './params.ts';
+import { miniDot, miniRect, type CamView } from './camView.ts';
 
 export type ScreenName = 'start' | 'loading' | 'handcheck' | 'countdown' | 'playing' | 'paused' | 'result' | 'error';
 export type Mode = 'camera' | 'pointer' | 'replay';
@@ -105,6 +110,8 @@ export class App {
   band: BandChoice;
   difficulty: Difficulty;
   sound: boolean;
+  /** v11 카메라 화면 작게·크게·숨기기(spec 19.3) */
+  camView: CamView;
   session: Session | null = null;
   private tracks: TracksState = initialTracks();
   private hint: DistanceHint = null;
@@ -127,6 +134,10 @@ export class App {
   private lastGrab: { pos: Point2; target: string | null; t: number } | null = null;
   private renderFps = 0;
   private loadingPct = 0;
+  /** v11 작은 창 테두리·카메라 꼬리표(영상 요소 위에 같은 사각형으로 겹침, spec 19.3-2) */
+  private readonly miniFrame: HTMLElement;
+  /** 지금 보이는 작은 창의 실제 사각형(창 속 점 자리). 창이 없으면 null */
+  private miniBox: Rect | null = null;
 
   constructor(params: Params) {
     this.params = params;
@@ -151,6 +162,10 @@ export class App {
     if (params.difficulty) saveDifficulty(params.difficulty);
     this.difficulty = params.difficulty ?? loadDifficulty();
     this.sound = loadSound();
+    // v11: ?camview=가 있으면 그것(저장도 함), 없으면 기억한 값, 그것도 없으면 small(spec 19.3-5)
+    if (params.camView) saveCamView(params.camView);
+    this.camView = params.camView ?? loadCamView();
+    this.els.app.dataset.camview = this.camView;
     this.applySound();
     this.seedBase = params.seed ?? randomSeed();
     if (params.debug) {
@@ -158,6 +173,10 @@ export class App {
       if (params.record) this.recorder = new Recorder(this.els.app);
     }
     this.els.badge.textContent = S.cameraOn;
+    this.miniFrame = h('div', { class: 'cam-mini-frame', id: 'cam-mini-frame', 'aria-hidden': 'true', hidden: true },
+      h('span', { class: 'cam-mini-tag' }, svg(ICONS.camera)),
+    );
+    this.els.video.after(this.miniFrame);
     // 카메라 트랙이 중간에 끊기면 오류 화면(busy). [다시 시도]는 카메라만 다시 연다(spec 3.1·8.2, review R3)
     this.camera.onEnded = () => {
       this.camera.close();
@@ -204,11 +223,59 @@ export class App {
     this.hud.show(hudOn);
     this.pointer.enabled = this.mode === 'pointer' && (s === 'playing');
     this.els.badge.hidden = !this.camera.active;
+    this.applyCamView();
   }
 
   private setMode(m: Mode): void {
     this.mode = m;
     this.els.app.dataset.mode = m;
+    this.applyCamView();
+  }
+
+  /**
+   * v11 카메라 화면(spec 19.3): 화면·방식·크기가 바뀔 때만 부른다(프레임마다 레이아웃을 읽지 않음, 17.8).
+   * - 크게·터치·재생: 인라인 크기를 지우고 지금 CSS 그대로(크게 = 화면 전체, 터치 = 영상 없음, 재생 = 창 없음).
+   * - 작게(카메라): 보이는 화면이면 왼쪽 아래 작은 창, 아니면 숨김.
+   * - 숨기기(카메라): 영상 요소를 없애지 않고 opacity 0·2px로 — 프레임이 멈추지 않아 손 인식이 계속된다(display:none·visibility:hidden 금지).
+   */
+  private applyCamView(): void {
+    const v = this.els.video.style;
+    const frame = this.miniFrame;
+    const rect = this.mode === 'camera' && this.camView === 'small' ? miniRect(this.vp, this.screen) : null;
+    const setBox = (st: CSSStyleDeclaration, r: Rect): void => {
+      st.left = `max(${r.x}px, env(safe-area-inset-left))`;
+      st.bottom = `max(${CAMVIEW.MINI_GAP}px, env(safe-area-inset-bottom))`;
+      st.top = 'auto';
+      st.right = 'auto';
+      st.width = `${r.w}px`;
+      st.height = `${r.h}px`;
+    };
+    if (this.mode !== 'camera' || this.camView === 'large') {
+      for (const k of ['left', 'bottom', 'top', 'right', 'width', 'height', 'opacity', 'pointerEvents'] as const) v[k] = '';
+      frame.hidden = true;
+      this.miniBox = null;
+      return;
+    }
+    if (rect) {
+      setBox(v, rect);
+      v.opacity = '';
+      v.pointerEvents = 'none';
+      setBox(frame.style, rect);
+      frame.hidden = false;
+      const b = this.els.video.getBoundingClientRect();
+      this.miniBox = { x: b.left, y: b.top, w: b.width, h: b.height };
+    } else {
+      v.left = '0px';
+      v.bottom = '0px';
+      v.top = 'auto';
+      v.right = 'auto';
+      v.width = '2px';
+      v.height = '2px';
+      v.opacity = '0';
+      v.pointerEvents = 'none';
+      frame.hidden = true;
+      this.miniBox = null;
+    }
   }
 
   showStart(): void {
@@ -233,6 +300,13 @@ export class App {
         this.sound = on;
         saveSound(on);
         this.applySound();
+      },
+      camView: this.camView,
+      onCamView: (v) => {
+        this.camView = v;
+        saveCamView(v);
+        this.els.app.dataset.camview = v;
+        this.applyCamView();
       },
       onCamera: () => {
         this.primeAudio();
@@ -750,6 +824,7 @@ export class App {
     this.cursorLayer.resize(this.vp);
     this.hud.resize(W, H);
     this.session?.setViewport(this.vp);
+    this.applyCamView();
     this.render(performance.now());
   }
 
@@ -810,7 +885,30 @@ export class App {
         bag: this.bagInfo(),
       });
     }
-    if (this.screen !== 'start' && this.screen !== 'loading' && this.screen !== 'error') drawCursors(cctx, cursors);
+    if (this.screen !== 'start' && this.screen !== 'loading' && this.screen !== 'error') {
+      // v11: 작게·숨기기(카메라·재생) = 큰 만화 손 + 작은 창 속 점, 크게·터치 = 지금 커서(spec 19.3)
+      if (this.mode !== 'pointer' && this.camView !== 'large') this.drawHands(cctx);
+      else drawCursors(cctx, cursors);
+    }
+  }
+
+  private drawHands(ctx: CanvasRenderingContext2D): void {
+    const minUnit = CAMVIEW.GLOVE_MIN_UNIT_RATIO * Math.min(this.vp.W, this.vp.H);
+    const gloves: DrawGlove[] = [];
+    const rings: DrawCursor[] = [];
+    for (const t of this.tracks.tracks) {
+      const C = t.fist?.C ?? 0;
+      const closed = t.gesture.confirmed === 'CLOSED';
+      const g = gloveShape(t.screenLandmarks, t.pos, t.raw, minUnit);
+      if (g) gloves.push({ id: t.id, pos: t.pos, pts: g.pts, unit: g.unit, angle: g.angle, C, closed, offscreen: t.offscreen });
+      else rings.push({ id: t.id, pos: t.pos, C, closed, offscreen: t.offscreen });
+    }
+    drawGloves(ctx, gloves, CAMVIEW.GLOVE_RING_R);
+    if (rings.length > 0) drawCursors(ctx, rings);
+    const box = this.miniBox;
+    if (box) {
+      drawMiniDots(ctx, this.tracks.tracks.map((t) => ({ id: t.id, pos: miniDot(t.pos, this.vp, box), offscreen: t.offscreen })));
+    }
   }
 
   // ───────────── 테스트 훅 ─────────────

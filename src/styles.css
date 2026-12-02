@@ -1,6 +1,8 @@
 /*
  * v6 UI "포스터 스티커"(spec 17절 — 볼드 레트로 A 네오브루탈 주 + B 레트로 창 제목줄 포인트).
- * 종이 바탕·검은 테두리·흐림 0 하드 섀도(광원 왼쪽 위 → 그림자 오른쪽 아래). 노랑은 "지금 할 것"에만, 고른 칸은 코발트.
+ * 종이 바탕·검은 테두리. 노랑은 "지금 할 것"에만, 고른 칸은 코발트.
+ * v11(spec 19.2): 상자 바깥 하드 섀도(받침)는 모두 없앴다. 버튼은 "안쪽 베벨 스티커"(두 겹 테두리 + 위 광택 띠 + 아래 안쪽 그늘),
+ * 버튼이 아닌 상자는 테두리·면 색만(K2). 큰 글자의 하드 섀도(text-shadow)는 포스터 글자 효과라 그대로(K4).
  * 외부 요청 0: @font-face·외부 링크·이미지 파일 없음 — 무늬는 CSS 그라데이션, 아이콘은 인라인 SVG(spec 17.4).
  */
 :root {
@@ -38,11 +40,19 @@
   --r-2: 10px;
   --r-3: 14px;
 
-  /* 하드 섀도 3단계(흐림 0) + 광택 */
-  --hard-1: 3px 4px 0 var(--ink);
-  --hard-2: 5px 6px 0 var(--ink);
-  --hard-3: 9px 11px 0 var(--ink);
+  /* 스티커 광택(안쪽 1줄) */
   --gloss: inset 0 3px 0 rgba(255, 255, 255, 0.55);
+
+  /* v11 버튼 입체(spec 19.2) — 모두 버튼 상자 "안"에 그린다(흐림 0, 바깥 받침 0) */
+  --ring-in: inset 0 0 0 2px rgba(255, 255, 255, 0.55); /* 색 버튼(노랑) 안쪽 밝은 테두리 */
+  --ring-in-paper: inset 0 0 0 2px #fff; /* 종이 버튼·칸·START/AGAIN 안쪽 흰 테두리 */
+  --base-1: inset 0 -4px 0 rgba(20, 20, 20, 0.2); /* 아래 안쪽 그늘: 칸·일시정지 */
+  --base-2: inset 0 -6px 0 rgba(20, 20, 20, 0.2); /* 버튼 */
+  --base-3: inset 0 -8px 0 rgba(20, 20, 20, 0.2); /* 큰 버튼·START/AGAIN */
+  --press-in: inset 0 4px 0 rgba(20, 20, 20, 0.28); /* 누르는 순간·고른 칸: 위 안쪽 그늘(눌려 들어감) */
+  /* 노란 버튼 위 광택 띠(흰 50%, 위 20%) — 배경색은 그대로 노랑 */
+  --gloss-strip: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) 50% 5px / calc(100% - 16px) 20% no-repeat;
+  --press-scale: 0.96;
 
   /* 간격(4px 단위) */
   --s1: 4px;
@@ -178,6 +188,72 @@ body {
   display: none;
 }
 
+/* ───── v11 카메라 화면(spec 19.3): 작게(기본)·크게(지금 그대로)·숨기기 ─────
+   App.applyCamView()가 #camera-video의 인라인 자리·크기를 정한다(작게 = 왼쪽 아래 작은 창, 숨기기 = opacity 0·2px).
+   영상은 같은 거울·cover(3.2) — 창 비 = 화면 비라 창은 화면 전체의 축소판이다. 판정·좌표(3.3)는 그대로. */
+/* 작게·숨기기(카메라·재생): 놀이 바탕 = 게임 바탕(터치 모드와 같은 밤색 + 망점), 옅은 노란 원만 오른쪽 아래로(작은 창과 안 겹치게) */
+#app[data-camview='small']:not([data-mode='pointer']) #camera-dim,
+#app[data-camview='hidden']:not([data-mode='pointer']) #camera-dim {
+  background:
+    radial-gradient(circle at 88% 88%, rgba(255, 212, 0, 0.1) 0 22vmin, transparent 22.2vmin),
+    radial-gradient(rgba(255, 253, 247, 0.07) 1.5px, transparent 1.8px) 0 0 / 16px 16px,
+    var(--night);
+}
+
+/* 작게: 쌓는 순서 = 바탕(z 0) → 작은 창(z 1) → 카드 캔버스(z 2, 창 위로 지나감) → 설명 띠(3) → 화면(4) → 손 그림(5) */
+#app[data-mode='camera'][data-camview='small'] #camera-dim {
+  z-index: 0;
+}
+
+#app[data-mode='camera'][data-camview='small'] #camera-video {
+  inset: auto;
+  z-index: 1;
+  border-radius: var(--r-2);
+}
+
+/* 작은 창 테두리: 3px 검은 테두리 + 안쪽 흰 2px(버튼과 같은 "스티커 칼선"), 그림자 없음. 영상 위에 같은 사각형으로 겹친다 */
+.cam-mini-frame {
+  position: fixed;
+  z-index: 1;
+  border: var(--line) solid var(--ink);
+  border-radius: var(--r-2);
+  box-shadow: inset 0 0 0 2px #fff;
+  pointer-events: none;
+}
+
+.cam-mini-frame[hidden] {
+  display: none;
+}
+
+/* 창 왼쪽 위 검은 꼬리표 + 카메라 아이콘(글자 없음) */
+.cam-mini-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px 0 6px 0;
+  background: var(--ink);
+  color: var(--paper-2);
+}
+
+.cam-mini-tag svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 일시정지(특히 손 없음 자동 일시정지)에서는 어두운 막 위로 — 자기 자리를 볼 수 있게. 창 속 점(손 그림 층)도 창 위로 */
+#app[data-mode='camera'][data-camview='small'][data-screen='paused'] #camera-video,
+#app[data-mode='camera'][data-camview='small'][data-screen='paused'] .cam-mini-frame {
+  z-index: 6;
+}
+
+#app[data-mode='camera'][data-camview='small'][data-screen='paused'] #cursor-layer {
+  z-index: 7;
+}
+
 /* 한국어 줄바꿈(review N1·N3): 화면의 한국어 문장은 src/ui/dom.ts keepWords()가 어절(띄어쓰기로 나뉜 덩어리)마다
    <span class="kw">(white-space: nowrap)로 감싸, 줄은 띄어쓰기에서만 바뀌고 어절 안에서는 끊기지 않는다(어절이 줄보다 길어도 끊지 않음).
    감싸지 않은 한국어(복습표·안내 등)는 아래 keep-all로 한글 낱말 가운데 줄바꿈을 막는다.
@@ -213,7 +289,6 @@ button:focus-visible {
   padding: 6px max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left));
   background: var(--paper-2);
   border-bottom: var(--line-2) solid var(--ink);
-  box-shadow: 0 6px 0 rgba(20, 20, 20, 0.35);
   pointer-events: auto;
 }
 
@@ -263,7 +338,7 @@ button:focus-visible {
   border-radius: var(--r-1);
   background: var(--yellow);
   color: var(--ink);
-  box-shadow: var(--hard-1), var(--gloss);
+  box-shadow: var(--gloss);
   font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
@@ -300,7 +375,7 @@ button:focus-visible {
   border-radius: var(--r-2);
   background: var(--paper-2);
   color: var(--ink);
-  box-shadow: var(--hard-1);
+  box-shadow: var(--ring-in-paper), var(--base-1);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -309,12 +384,13 @@ button:focus-visible {
     box-shadow var(--t-fast);
 }
 
+/* 누름: 0.96배 + 위 안쪽 그늘(눌려 들어감) — 받침 없음(spec 19.2) */
 .pause-btn:active {
-  transform: translate(3px, 4px);
-  box-shadow: none;
+  transform: scale(var(--press-scale));
+  box-shadow: var(--press-in);
 }
 
-/* 반응 글자: 채움 + 검은 외곽선 + 하드 섀도, 살짝 기울임.
+/* 반응 글자: 채움 + 검은 외곽선 + 하드 섀도(글자 효과 — v11 K4 그대로), 살짝 기울임.
    paint-order: stroke fill이라 외곽선의 바깥 절반만 보인다(보이는 두께 = 값의 절반). */
 .feedback,
 .combo {
@@ -360,7 +436,7 @@ button:focus-visible {
   border-radius: var(--r-2);
   background: var(--yellow);
   color: var(--ink);
-  box-shadow: var(--hard-2), var(--gloss);
+  box-shadow: var(--gloss);
   font-size: clamp(26px, 4vw, 44px);
   transform: translate(-50%, -50%) rotate(3deg) scale(0.6);
 }
@@ -381,7 +457,6 @@ button:focus-visible {
   border-radius: var(--r-3);
   background: var(--paper-2);
   color: var(--ink);
-  box-shadow: var(--hard-3);
   text-align: center;
   pointer-events: none;
 }
@@ -419,7 +494,7 @@ button:focus-visible {
   border-radius: var(--r-2);
   background: var(--yellow);
   color: var(--ink);
-  box-shadow: var(--hard-2), var(--gloss);
+  box-shadow: var(--gloss);
   font-weight: 900;
   font-size: 22px;
   opacity: 0;
@@ -455,11 +530,19 @@ button:focus-visible {
     var(--paper);
 }
 
-/* 카메라 모드 결과: AGAIN 카드를 손으로 잡을 수 있게 카메라가 아주 옅게 비침(커서는 맨 위 층) */
+/* 카메라 모드 결과: AGAIN 카드를 손으로 잡을 수 있게 카메라가 아주 옅게 비침(커서는 맨 위 층) — v11 "크게"만 */
 #app[data-mode='camera'] .has-result {
   background:
     radial-gradient(rgba(20, 20, 20, 0.07) 1.4px, transparent 1.7px) 0 0 / 14px 14px,
     rgba(243, 234, 216, 0.92);
+}
+
+/* v11 작게·숨기기: 결과 바탕은 불투명 종이 — 카메라가 비치지 않는다(손 그림은 맨 위 층이라 AGAIN을 잡을 수 있음, spec 19.3-6) */
+#app[data-mode='camera'][data-camview='small'] .has-result,
+#app[data-mode='camera'][data-camview='hidden'] .has-result {
+  background:
+    radial-gradient(rgba(20, 20, 20, 0.07) 1.4px, transparent 1.7px) 0 0 / 14px 14px,
+    var(--paper);
 }
 
 .has-paused {
@@ -507,24 +590,24 @@ button:focus-visible {
   border-radius: var(--r-2);
   background: var(--paper-2);
   color: var(--ink);
-  box-shadow: var(--hard-1);
+  box-shadow: var(--ring-in-paper), var(--base-1);
   font: 800 18px var(--font);
   cursor: pointer;
-  /* 바탕색·글자색은 전환하지 않는다(review 22 R1): 고르는 순간에도 글자 대비가 늘 4.5:1 이상 — 그림자 모양만 부드럽게 */
+  /* 바탕색·글자색은 전환하지 않는다(review 22 R1): 고르는 순간에도 글자 대비가 늘 4.5:1 이상 — 그늘 모양만 부드럽게 */
   transition: box-shadow var(--t-fast);
 }
 
-/* 고른 칸: 코발트로 채우고 바깥 그림자를 거둬 "눌려 들어간" 모양(색 + 그림자 + 안쪽 그늘로 구분).
-   칸 자체는 움직이지 않는다 — E6가 난이도 4칸의 top이 같은지 재므로 transform으로 내려앉히지 않는다. */
+/* 고른 칸: 코발트로 채우고 위 안쪽 그늘로 "눌려 들어간" 모양(색 + 모양으로 구분, spec 19.2).
+   칸 자체는 움직이지 않는다 — E6가 난이도 4칸의 top이 같은지 재므로 크기·자리를 바꾸지 않는다(누를 때도). */
 .seg[aria-pressed='true'] {
   background: var(--cobalt);
   color: #fff;
   border-color: var(--ink);
-  box-shadow: inset 3px 4px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: var(--press-in);
 }
 
 .seg:active {
-  box-shadow: none;
+  box-shadow: var(--press-in);
 }
 
 .start-actions {
@@ -536,7 +619,7 @@ button:focus-visible {
   margin-top: 8px;
 }
 
-/* 버튼: 3px 검은 테두리 + 하드 섀도, 누르면 그림자 위치까지 내려앉음(100ms) */
+/* 버튼(spec 19.2 "안쪽 베벨 스티커"): 3px 검은 테두리 + 안쪽 흰 2px + 아래 안쪽 그늘. 누르면 0.96배 + 위 안쪽 그늘(100ms) */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -547,7 +630,7 @@ button:focus-visible {
   border: var(--line) solid var(--ink);
   border-radius: var(--r-2);
   color: var(--ink);
-  box-shadow: var(--hard-2);
+  box-shadow: var(--ring-in-paper), var(--base-2);
   font: 900 20px var(--font);
   cursor: pointer;
   transition:
@@ -556,14 +639,20 @@ button:focus-visible {
 }
 
 .btn:active {
-  transform: translate(5px, 6px);
-  box-shadow: 0 0 0 var(--ink);
+  transform: scale(var(--press-scale));
+  box-shadow: var(--press-in);
 }
 
+/* 노란 버튼: 위 광택 띠 + 안쪽 밝은 테두리. 배경색은 노랑 그대로(대비 재기 같음), 누르면 광택 띠 꺼짐 */
 .btn-primary {
-  background: var(--yellow);
+  background: var(--gloss-strip), var(--yellow);
   color: var(--ink);
-  box-shadow: var(--hard-2), var(--gloss);
+  box-shadow: var(--ring-in), var(--base-2);
+}
+
+.btn-primary:active {
+  background: var(--yellow);
+  box-shadow: var(--press-in);
 }
 
 .btn-ghost {
@@ -576,11 +665,7 @@ button:focus-visible {
   padding: 14px 36px;
   font-size: 30px;
   border-radius: var(--r-3);
-  box-shadow: var(--hard-3), var(--gloss);
-}
-
-.btn-big:active {
-  transform: translate(9px, 11px);
+  box-shadow: var(--ring-in), var(--base-3);
 }
 
 /* 흐르는 빛: 화면당 대표 버튼 하나(#btn-camera, #btn-again)만, 7초에 한 번 */
@@ -665,7 +750,6 @@ button:focus-visible {
   border-top-color: var(--yellow);
   outline: 3px solid var(--ink);
   outline-offset: 0;
-  box-shadow: var(--hard-1);
   animation: spin 0.8s steps(8) infinite;
 }
 
@@ -697,7 +781,6 @@ button:focus-visible {
   border-radius: var(--r-2);
   background: var(--paper-2);
   color: var(--ink);
-  box-shadow: var(--hard-2);
   font-size: clamp(22px, 3.4vw, 36px);
   font-weight: 900;
 }
@@ -710,7 +793,7 @@ button:focus-visible {
   border-radius: var(--r-2);
   background: var(--yellow);
   color: var(--ink);
-  box-shadow: var(--hard-1), var(--gloss);
+  box-shadow: var(--gloss);
   font-size: 22px;
   font-weight: 900;
 }
@@ -720,7 +803,7 @@ button:focus-visible {
   visibility: hidden;
 }
 
-/* START·AGAIN 큰 카드 */
+/* START·AGAIN 큰 카드(손으로 잡는 카드) — 버튼과 같은 안쪽 베벨(spec 19.2 K3) */
 .grab-card {
   width: min(44vw, 360px);
   height: min(22vh, 160px);
@@ -728,7 +811,7 @@ button:focus-visible {
   border-radius: var(--r-3);
   background: var(--paper-2);
   color: var(--ink);
-  box-shadow: var(--hard-3);
+  box-shadow: var(--ring-in-paper), var(--base-3);
   font: 900 clamp(40px, 6vw, 72px) var(--font);
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -741,14 +824,15 @@ button:focus-visible {
   font-size: 40px;
 }
 
-/* 겨냥: 노란 8px 고리 + 검은 3px 바깥선 + 더 긴 그림자. 자리는 옮기지 않는다(review 22 M1) —
-   카드 사각형이 곧 잡기 판정 사각형(App.grabOnDomCard가 getBoundingClientRect로 읽음)이라,
-   옮기면 가장자리에서 "겨냥 → 비켜남 → 풀림"이 프레임마다 되풀이되어 깜빡인다. */
+/* 겨냥: 노란 8px 고리 + 검은 3px 바깥선만(떨어지는 카드와 같은 말, spec 19.2 K3 — 긴 그림자 없음).
+   자리·크기는 옮기지 않는다(review 22 M1, :active 변화도 없음) — 카드 사각형이 곧 잡기 판정 사각형
+   (App.grabOnDomCard가 getBoundingClientRect로 읽음)이라, 옮기면 가장자리에서 "겨냥 → 비켜남 → 풀림"이 프레임마다 되풀이되어 깜빡인다. */
 .grab-card.aimed {
   box-shadow:
+    var(--ring-in-paper),
+    var(--base-3),
     0 0 0 8px var(--yellow),
-    0 0 0 11px var(--ink),
-    12px 14px 0 11px var(--ink);
+    0 0 0 11px var(--ink);
 }
 
 .countdown {
@@ -774,7 +858,6 @@ button:focus-visible {
   border-radius: var(--r-2);
   background: var(--paper-2);
   color: var(--ink);
-  box-shadow: var(--hard-3);
 }
 
 .card-panel::before {
@@ -942,7 +1025,7 @@ button:focus-visible {
   border-radius: var(--r-1);
   background: var(--red);
   color: var(--ink);
-  box-shadow: var(--hard-1), var(--gloss);
+  box-shadow: var(--gloss);
   font-size: 28px;
   font-weight: 900;
   transform: rotate(-5deg);
@@ -958,7 +1041,6 @@ button:focus-visible {
   border: var(--line) solid var(--ink);
   border-radius: var(--r-2);
   background: var(--paper-2);
-  box-shadow: var(--hard-3);
 }
 
 .review {
@@ -1317,7 +1399,6 @@ button:focus-visible {
   border: var(--line) solid var(--ink);
   border-radius: var(--r-1);
   background: var(--paper-2);
-  box-shadow: var(--hard-1);
   font-size: clamp(17px, 1.9vw, 22px);
   font-weight: 900;
   transform: rotate(-1.5deg);
@@ -1471,6 +1552,11 @@ button:focus-visible {
   .grab-card,
   .pause-btn {
     transition: none;
+  }
+  /* 누름 크기 변화도 없음 — 그늘만 바뀐다(spec 19.2) */
+  .btn:active,
+  .pause-btn:active {
+    transform: none;
   }
   .score.bump {
     animation: none;

@@ -140,4 +140,12 @@ describe('strings (spec 6·8.2·9)', () => {
       '문제 더미: 3-4 120/143 · 5-6 57/87 남음',
     );
   });
+
+  it('v11 카메라 화면 새 문구 4개가 spec 19.3-5와 같다', () => {
+    expect(S.camViewLabel).toBe('카메라 화면');
+    expect(S.camViewSmall).toBe('작게');
+    expect(S.camViewLarge).toBe('크게');
+    expect(S.camViewHidden).toBe('숨기기');
+    expect(spec.includes('라벨 `카메라 화면`, 칸 `작게` / `크게` / `숨기기`')).toBe(true);
+  });
 });

@@ -42,7 +42,7 @@ test('E6 배치: 가장 긴 설명·가장 긴 단어가 넘치지 않음(설명
   for (const c of st.cards) expect(c.textW).toBeLessThanOrEqual(c.rect.w - 24);
 });
 
-test('E6 v2·v4·v9: 시작 화면이 4종 화면에서 스크롤 없이 들어가고(학년군 3종 × 난이도 4종의 한 줄 설명), 난이도 버튼 4개가 보이며 높이 ≥ 56px, 한국어가 낱말 가운데서 끊기지 않음', async ({ page }) => {
+test('E6 v2·v4·v9·v11: 시작 화면이 4종 화면에서 스크롤 없이 들어가고(학년군 3종 × 난이도 4종의 한 줄 설명), 난이도 버튼 4개가 보이며 높이 ≥ 56px, 카메라 화면 3칸이 한 줄·높이 ≥ 52px, 한국어가 낱말 가운데서 끊기지 않음', async ({ page }) => {
   test.setTimeout(180_000);
   await page.goto('./?test=1');
   for (const size of [{ width: 1024, height: 768 }, { width: 1180, height: 820 }, { width: 768, height: 1024 }, { width: 820, height: 1180 }]) {
@@ -79,7 +79,20 @@ test('E6 v2·v4·v9: 시작 화면이 4종 화면에서 스크롤 없이 들어�
       // 난이도 4칸이 한 줄(같은 높이)
       const tops = await page.locator('[data-difficulty]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
       expect(new Set(tops).size, `${tag} 한 줄`).toBe(1);
-      for (const sel of ['.subtitle', '#difficulty-desc', '.stand-hint', '#privacy', '#privacy-voice', ...(d === 'veryhard' ? ['#band-note'] : [])]) {
+      // v11(spec 19.3-5·19.5): 새 줄 "카메라 화면" 3칸이 한 줄·화면 안·높이 ≥ 52
+      const cam = await page.locator('button[data-camview]').evaluateAll((els) => els.map((e) => {
+        const r = e.getBoundingClientRect();
+        return { top: Math.round(r.top), h: r.height, x: r.x, right: r.right, bottom: r.bottom };
+      }));
+      expect(cam.length, tag).toBe(3);
+      expect(new Set(cam.map((c) => c.top)).size, `${tag} 카메라 화면 한 줄`).toBe(1);
+      for (const c of cam) {
+        expect(c.h, `${tag} 카메라 화면 칸 높이`).toBeGreaterThanOrEqual(52);
+        expect(c.x).toBeGreaterThanOrEqual(0);
+        expect(c.right).toBeLessThanOrEqual(size.width);
+        expect(c.bottom).toBeLessThanOrEqual(size.height);
+      }
+      for (const sel of ['.subtitle', '#difficulty-desc', '.stand-hint', '#privacy', '#privacy-voice', '#camview-row .opt-label', ...(d === 'veryhard' ? ['#band-note'] : [])]) {
         for (const [before, after] of await lineBreaks(page, sel)) {
           expect(/\s/.test(before), `${tag} ${sel}: "${before}" | "${after}"`).toBe(true);
         }
