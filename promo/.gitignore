@@ -1,0 +1,9 @@
+# 영상 결과물은 크기가 커서 올리지 않는다. 원본·잘라낸 프레임·마스크도 얼굴이 있어 올리지 않는다.
+*.mp4
+*.mov
+*.gif
+crops/
+masks/
+check/
+tools/segment
+__pycache__/
